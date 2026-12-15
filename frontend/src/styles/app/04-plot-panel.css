@@ -1,0 +1,440 @@
+/* plot panel */
+#info {
+  position: absolute;
+  top: calc(var(--hh) + 14px);
+  left: 14px;
+  bottom: calc(var(--fh) + 14px);
+  width: 440px;
+  max-width: calc(100vw - 28px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  z-index: 4;
+  display: none;
+  overflow: auto;
+}
+#info .hd {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 16px 20px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+#info .hd b {
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.09;
+  white-space: nowrap;
+}
+#info .hd small {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#info .hd .x {
+  margin-left: auto;
+  padding: 0;
+  background: none;
+  font: inherit;
+  align-self: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+#info .hd .x:hover {
+  background: var(--soft);
+}
+#info .hd .x .ico {
+  width: 16px;
+  height: 16px;
+}
+#info .bd {
+  padding: 18px 20px 20px;
+  font-size: 13px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  margin-bottom: 0;
+}
+.card {
+  padding: 12px 14px;
+}
+.card + .card {
+  border-left: 1px solid var(--line);
+}
+.card .v {
+  margin-top: 4px;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.card .c {
+  color: var(--muted);
+  font-size: 11px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr 1fr;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.grid .v {
+  margin-top: 4px;
+}
+.big {
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--blue-text);
+}
+.row {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row b {
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 6px;
+}
+.nb button[data-s] {
+  font: inherit;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  margin: 4px 4px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 12px;
+  cursor: pointer;
+  background: var(--surface);
+}
+.nb button[data-s]:hover {
+  background: var(--tint);
+  border-color: var(--blue-text);
+  color: var(--blue-text);
+}
+.nb .sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  margin: 6px 0 0;
+}
+.nb .sides div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+.nb .sides dt {
+  min-width: 40px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.nb .sides dd {
+  margin: 0;
+}
+.nb .sides-note,
+.sd .sd-help,
+.sd .sd-note {
+  display: block;
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.sd .sd-now {
+  font-size: 15px;
+  color: var(--blue-text);
+}
+.sd .sd-note.ok {
+  color: var(--st-clear);
+}
+.sd .sd-note.confirm {
+  color: var(--st-confirm);
+}
+.sd button {
+  font: inherit;
+  font-size: 12px;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.sd button:hover:not(:disabled) {
+  border-color: var(--blue-text);
+  color: var(--blue-text);
+}
+.sd button:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+.sd .sd-reset {
+  margin-left: 8px;
+}
+.sd .sd-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+.sd .sd-list button.on {
+  background: var(--tint);
+  border-color: var(--blue-text);
+  color: var(--blue-text);
+}
+.sd .sd-enter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.sd .sd-enter label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sd .sd-enter input {
+  width: 96px;
+  height: 28px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.sd .sd-enter input[aria-invalid="true"] {
+  border-color: var(--st-confirm);
+}
+.rw {
+  margin-top: 16px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--ink);
+  background: var(--surface);
+}
+.rw b.t {
+  display: block;
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+.rw .m {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 6px;
+}
+/* status of a check box and its tile: good = clear, warn = confirm, bad = adverse, na = not checked / not mapped */
+.rw.good {
+  border-left-color: var(--st-clear);
+}
+.rw.good b.t {
+  color: var(--st-clear);
+}
+.rw.warn {
+  background: var(--st-confirm-bg);
+  border-left-color: var(--st-confirm);
+}
+.rw.warn b.t {
+  color: var(--st-confirm);
+}
+.rw.bad {
+  background: var(--st-adverse-bg);
+  border-left-color: var(--st-adverse);
+}
+.rw.bad b.t {
+  color: var(--st-adverse);
+}
+.rw.na {
+  border-left-color: var(--st-none);
+}
+.rw.na b.t {
+  color: var(--st-none);
+}
+.rw.small b.t {
+  font-size: 15px;
+}
+.dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dl-btn {
+  font: inherit;
+  font-size: 12px;
+  min-height: 30px;
+  padding: 0 12px 0 30px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--surface) no-repeat 11px 50% / 13px 13px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M6 11l6 6 6-6M5 20h14'/%3E%3C/svg%3E");
+  color: var(--ink);
+  cursor: pointer;
+}
+.dl-btn:hover:not(:disabled) {
+  border-color: var(--blue-text);
+  color: var(--blue-text);
+}
+.dl-btn:disabled {
+  cursor: progress;
+  color: var(--muted);
+}
+.save-err {
+  display: block;
+  flex-basis: 100%;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--st-adverse);
+}
+.actions-title {
+  margin: 22px 0 12px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 96px;
+  padding: 14px 6px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  opacity: 0.55;
+}
+.act:disabled {
+  cursor: default;
+}
+.act .tone {
+  margin-top: -4px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.act.on.good .tone {
+  color: var(--st-clear);
+}
+.act.on.bad .tone {
+  color: var(--st-adverse);
+}
+.act.on.warn .tone {
+  color: var(--st-confirm);
+}
+.act.on.na .tone {
+  color: var(--st-none);
+}
+.act.on:not(:disabled) {
+  cursor: pointer;
+}
+.act .ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.act.ready {
+  opacity: 1;
+  cursor: pointer;
+  color: var(--ink);
+}
+.act.ready:hover {
+  background: var(--soft);
+}
+.act.ready:hover .ic {
+  transform: translateY(-2px);
+}
+.act.on {
+  opacity: 1;
+  color: var(--ink);
+}
+.act.on.good .ic {
+  background: var(--st-clear-bg);
+  border-color: var(--st-clear);
+  color: var(--st-clear);
+}
+.act.on.warn .ic {
+  background: var(--st-confirm-bg);
+  border-color: var(--st-confirm);
+  color: var(--st-confirm);
+}
+.act.on.bad .ic {
+  background: var(--st-adverse-bg);
+  border-color: var(--st-adverse);
+  color: var(--st-adverse);
+}
+.act.on.na .ic {
+  background: var(--st-none-bg);
+  color: var(--st-none);
+}
+.act#actReport .ic {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.note {
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+.maplibregl-ctrl-group {
+  border-radius: 0 !important;
+  box-shadow: var(--shadow) !important;
+  border: 1px solid var(--line);
+}

@@ -1,0 +1,11 @@
+pyarrow
+shapely>=2.0
+numpy
+# for tools/extract_gazette.py (Groq free plan reads extracted PDF text)
+pypdf
+# lets Python check HTTPS certificates like the browser (cgwb, tnwb, OpenStreetMap downloads)
+truststore>=0.9
+# reads the downloaded OpenStreetMap .osm.pbf file (tools/build_osm_from_pbf.py)
+osmium>=4.0
+# reads the SoilGrids GeoTIFFs (tools/build_soil.py)
+pillow

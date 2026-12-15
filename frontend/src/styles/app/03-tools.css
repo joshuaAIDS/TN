@@ -1,0 +1,77 @@
+/* layers & tools */
+#tools {
+  position: absolute;
+  top: calc(var(--hh) + 14px);
+  right: 14px;
+  width: 262px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  z-index: 4;
+  padding: 20px;
+  font-size: 13px;
+}
+#tools h3 {
+  margin: 0 0 14px;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.09;
+}
+.sec {
+  margin: 16px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 13px;
+  line-height: 1;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 11px var(--sans);
+  cursor: pointer;
+}
+.chip:hover {
+  background: var(--soft);
+}
+.chip.on {
+  background: var(--tint);
+  border-color: var(--blue-text);
+  color: var(--blue-text);
+}
+label.l {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+label.l:last-child {
+  border-bottom: 0;
+}
+label.l input {
+  accent-color: var(--blue);
+  margin: 0;
+}
+.sw {
+  width: 18px;
+  height: 3px;
+  display: inline-block;
+  flex: none;
+}

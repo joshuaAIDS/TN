@@ -1,0 +1,31 @@
+/* eCourts party search: match labels in the shared status colours, and the search form. */
+.ecmatch {
+  display: inline-block;
+  padding: 0 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ecmatch.high,
+.ecmatch.medium {
+  background: var(--st-adverse-bg);
+  color: var(--st-adverse);
+}
+.ecmatch.low {
+  background: var(--st-confirm-bg);
+  color: var(--st-confirm);
+}
+.ecmatch.none {
+  background: var(--st-none-bg);
+  color: var(--st-none);
+}
+.ecform {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+  margin: 10px 0;
+}
+.ecform select,
+.ecform input[type="text"] {
+  max-width: 100%;
+}

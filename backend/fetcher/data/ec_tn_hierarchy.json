@@ -1,0 +1,2251 @@
+{
+  "15": {
+    "label": "Chengalpattu",
+    "districts": {
+      "20004": {
+        "label": "Chengalpattu",
+        "sros": {
+          "20088:1": {
+            "label": "Acchirapakkam"
+          },
+          "20092:1": {
+            "label": "Chengleput Joint I"
+          },
+          "20093:1": {
+            "label": "Chengleput Joint II"
+          },
+          "20094:1": {
+            "label": "Cheyyur"
+          },
+          "20091:0": {
+            "label": "Chittamur_Closed"
+          },
+          "22605:1": {
+            "label": "Kelampakkam"
+          },
+          "20097:1": {
+            "label": "Madurandakam"
+          },
+          "22604:1": {
+            "label": "Navalur"
+          },
+          "20090:1": {
+            "label": "Salavakkam"
+          },
+          "20098:1": {
+            "label": "Sriperumpudur"
+          },
+          "20654:1": {
+            "label": "Sunguvarchattram"
+          },
+          "20095:1": {
+            "label": "Thirukazhukundram"
+          },
+          "20096:1": {
+            "label": "Thiruporur"
+          },
+          "20089:1": {
+            "label": "Uthiramerur"
+          }
+        }
+      },
+      "20005": {
+        "label": "Kancheepuram",
+        "sros": {
+          "20100:1": {
+            "label": "Kanchipuram Joint I"
+          },
+          "20101:1": {
+            "label": "Kanchipuram Joint II"
+          },
+          "20102:1": {
+            "label": "Kanchipuram Joint IV"
+          },
+          "22306:0": {
+            "label": "Periyakanchipuram"
+          },
+          "20103:1": {
+            "label": "Thamal"
+          },
+          "20111:1": {
+            "label": "Walajabad"
+          }
+        }
+      },
+      "50007": {
+        "label": "Tambaram",
+        "sros": {
+          "20060:1": {
+            "label": "Gooduvancheri"
+          },
+          "20057:1": {
+            "label": "Pallavaram"
+          },
+          "20065:1": {
+            "label": "Pammal"
+          },
+          "20653:1": {
+            "label": "Selaiyur"
+          },
+          "20053:1": {
+            "label": "Tambaram Joint 1"
+          },
+          "22601:1": {
+            "label": "Vandaloor"
+          }
+        }
+      }
+    }
+  },
+  "1": {
+    "label": "Chennai",
+    "districts": {
+      "20003": {
+        "label": "Chennai Central",
+        "sros": {
+          "20078:1": {
+            "label": "AnnaNagar"
+          },
+          "20087:1": {
+            "label": "Ashok Nagar"
+          },
+          "20083:1": {
+            "label": "Chennai Central Joint I"
+          },
+          "20085:1": {
+            "label": "Chennai Central Joint II"
+          },
+          "20079:1": {
+            "label": "Kodambakkam"
+          },
+          "20084:1": {
+            "label": "Mylapore"
+          },
+          "20082:1": {
+            "label": "Periamet"
+          },
+          "20081:1": {
+            "label": "Purasaivakkam"
+          },
+          "20080:1": {
+            "label": "Triplicane"
+          },
+          "20086:1": {
+            "label": "Villivakkam"
+          }
+        }
+      },
+      "20002": {
+        "label": "Chennai North",
+        "sros": {
+          "20067:1": {
+            "label": "Ambattur"
+          },
+          "22308:0": {
+            "label": "Chennai Central_Chennai North Joint I"
+          },
+          "20072:1": {
+            "label": "Chennai North Joint I"
+          },
+          "22307:0": {
+            "label": "Chennai South_Chennai North Joint I"
+          },
+          "20077:1": {
+            "label": "Konnur"
+          },
+          "20655:1": {
+            "label": "Madhavaram"
+          },
+          "22309:0": {
+            "label": "Muthialpet_Chennai North Joint I"
+          },
+          "20069:1": {
+            "label": "Royapuram"
+          },
+          "20071:1": {
+            "label": "Sembiam"
+          },
+          "20073:1": {
+            "label": "Sowcarpet"
+          },
+          "20074:1": {
+            "label": "Thiruvottiyur"
+          }
+        }
+      },
+      "20001": {
+        "label": "Chennai South",
+        "sros": {
+          "20051:1": {
+            "label": "Adayar"
+          },
+          "20052:1": {
+            "label": "Alandur"
+          },
+          "20054:1": {
+            "label": "Chennai South Joint I"
+          },
+          "20055:1": {
+            "label": "Chennai South Joint II"
+          },
+          "20061:1": {
+            "label": "Kunrathur"
+          },
+          "20066:1": {
+            "label": "Neelankarai"
+          },
+          "20062:1": {
+            "label": "Padappai"
+          },
+          "20056:1": {
+            "label": "Thiyagaraya nagar"
+          },
+          "20063:1": {
+            "label": "Velacheri"
+          },
+          "20059:1": {
+            "label": "Virugambakkam"
+          }
+        }
+      },
+      "50003": {
+        "label": "Thiruvalur",
+        "sros": {
+          "20068:1": {
+            "label": "Arani_Tiruvallur"
+          },
+          "20064:1": {
+            "label": "Avadi"
+          },
+          "20070:1": {
+            "label": "Gummidipoondi"
+          },
+          "20109:1": {
+            "label": "Manavalanagar"
+          },
+          "20099:1": {
+            "label": "Oothukkottai"
+          },
+          "20106:1": {
+            "label": "Pallipattu"
+          },
+          "20107:1": {
+            "label": "Perambakkam"
+          },
+          "20075:1": {
+            "label": "Ponneri"
+          },
+          "20058:1": {
+            "label": "Poonamallee"
+          },
+          "20110:1": {
+            "label": "Ramakrishna Rajupettai"
+          },
+          "20076:1": {
+            "label": "Redhills"
+          },
+          "20104:1": {
+            "label": "Thiruttani"
+          },
+          "20108:1": {
+            "label": "Thiruvalankadu"
+          },
+          "20105:1": {
+            "label": "Tiruvallur Joint 1"
+          },
+          "22603:1": {
+            "label": "Tiruvallur Joint 2"
+          }
+        }
+      }
+    }
+  },
+  "2": {
+    "label": "Coimbatore",
+    "districts": {
+      "20006": {
+        "label": "Coimbatore North",
+        "sros": {
+          "20112:1": {
+            "label": "Annur"
+          },
+          "20115:1": {
+            "label": "Coimbatore North Joint 1"
+          },
+          "20122:1": {
+            "label": "Ganapathy"
+          },
+          "20114:1": {
+            "label": "Gandhipuram"
+          },
+          "20121:1": {
+            "label": "Mettupalayam"
+          },
+          "20119:1": {
+            "label": "Periyanayakkan Palayam"
+          },
+          "22610:1": {
+            "label": "Sarkarsamakulam"
+          },
+          "20118:1": {
+            "label": "Thondamuthur"
+          },
+          "20124:1": {
+            "label": "Vadavalli"
+          }
+        }
+      },
+      "50006": {
+        "label": "Coimbatore South",
+        "sros": {
+          "20125:1": {
+            "label": "Anaimalai"
+          },
+          "20116:0": {
+            "label": "Coimbatore Joint II - Closed"
+          },
+          "22592:1": {
+            "label": "Coimbatore South Joint 1"
+          },
+          "22607:1": {
+            "label": "Karumathampatti"
+          },
+          "20128:1": {
+            "label": "Kinathukkadavu"
+          },
+          "20120:1": {
+            "label": "Madukkarai"
+          },
+          "20133:1": {
+            "label": "Negamam"
+          },
+          "20123:1": {
+            "label": "Peelamedu"
+          },
+          "20135:1": {
+            "label": "Pollachi"
+          },
+          "20117:1": {
+            "label": "Singanallur"
+          },
+          "20130:1": {
+            "label": "Sulur"
+          }
+        }
+      },
+      "20009": {
+        "label": "Erode",
+        "sros": {
+          "20156:1": {
+            "label": "Ammapettai_Erode"
+          },
+          "20143:1": {
+            "label": "Anthiyur"
+          },
+          "20152:1": {
+            "label": "Avalpoondurai"
+          },
+          "20150:1": {
+            "label": "Bhavani"
+          },
+          "20148:1": {
+            "label": "Chennimalai"
+          },
+          "20144:1": {
+            "label": "Erode Joint I"
+          },
+          "20146:1": {
+            "label": "Kodumudi"
+          },
+          "20151:1": {
+            "label": "Perundurai"
+          },
+          "20147:1": {
+            "label": "Sivagiri_Erode"
+          },
+          "20154:1": {
+            "label": "Surampatti"
+          },
+          "20149:1": {
+            "label": "Thingalur"
+          }
+        }
+      },
+      "20010": {
+        "label": "Gobichettipalayam",
+        "sros": {
+          "20161:1": {
+            "label": "Gobichettipalayam Joint I"
+          },
+          "20162:1": {
+            "label": "Gobichettipalayam Joint II"
+          },
+          "20159:1": {
+            "label": "Kavundapadi"
+          },
+          "20166:1": {
+            "label": "Nambiyur"
+          },
+          "20167:1": {
+            "label": "Punchaipuliyampatti"
+          },
+          "20163:1": {
+            "label": "Sathyamangalam"
+          },
+          "20164:1": {
+            "label": "Thalavadi"
+          },
+          "20165:1": {
+            "label": "Thookanaicken Palayam"
+          }
+        }
+      },
+      "20008": {
+        "label": "Ooty",
+        "sros": {
+          "20138:1": {
+            "label": "Coonoor_Uthagamandalam"
+          },
+          "20139:1": {
+            "label": "Goodaloor"
+          },
+          "20140:1": {
+            "label": "Kothagiri"
+          },
+          "20141:1": {
+            "label": "Uthagamandalam -Joint I"
+          },
+          "20142:1": {
+            "label": "Uthagamandalam -Joint II"
+          }
+        }
+      },
+      "20007": {
+        "label": "Thiruppur",
+        "sros": {
+          "20113:1": {
+            "label": "Avinasi"
+          },
+          "20155:1": {
+            "label": "Dharapuram"
+          },
+          "20129:1": {
+            "label": "Gomangalam"
+          },
+          "20153:1": {
+            "label": "Kangeyam"
+          },
+          "20127:1": {
+            "label": "Kaniyur"
+          },
+          "20160:1": {
+            "label": "Kunnathur"
+          },
+          "20157:1": {
+            "label": "Moolanur"
+          },
+          "20136:1": {
+            "label": "Nallur_Tiruppur"
+          },
+          "20134:1": {
+            "label": "Palladam"
+          },
+          "22598:1": {
+            "label": "Pongalur"
+          },
+          "20137:1": {
+            "label": "Thottipalayam"
+          },
+          "20131:1": {
+            "label": "Tiruppur Joint I"
+          },
+          "20132:1": {
+            "label": "Tiruppur Joint II"
+          },
+          "20126:1": {
+            "label": "Udumalpettai"
+          },
+          "20145:1": {
+            "label": "Uthukuli"
+          },
+          "20158:1": {
+            "label": "Vellakovil"
+          }
+        }
+      }
+    }
+  },
+  "3": {
+    "label": "Cuddalore",
+    "districts": {
+      "20014": {
+        "label": "Chidambaram",
+        "sros": {
+          "20204:1": {
+            "label": "Bhuvanagiri"
+          },
+          "20201:1": {
+            "label": "Chidambaram Joint I"
+          },
+          "20200:1": {
+            "label": "Kumarachi"
+          },
+          "20206:1": {
+            "label": "Mannargudi"
+          },
+          "20199:0": {
+            "label": "Oorathur_Closed"
+          },
+          "20203:1": {
+            "label": "Parangipettai"
+          },
+          "20205:1": {
+            "label": "Puduchattiram_Chidambaram"
+          },
+          "20202:1": {
+            "label": "Sethiyathope"
+          }
+        }
+      },
+      "20011": {
+        "label": "Cuddalore",
+        "sros": {
+          "20168:1": {
+            "label": "Cuddalore Joint I"
+          },
+          "20169:1": {
+            "label": "Cuddalore Joint II"
+          },
+          "20170:1": {
+            "label": "Kadampuliyur"
+          },
+          "20172:1": {
+            "label": "Kullanchavadi"
+          },
+          "20171:1": {
+            "label": "Kurinchi padi"
+          },
+          "20174:1": {
+            "label": "Nellikuppam"
+          },
+          "20175:1": {
+            "label": "Panrutti"
+          },
+          "20176:1": {
+            "label": "Pudupettai"
+          },
+          "20173:1": {
+            "label": "Thirunavalur"
+          },
+          "20177:1": {
+            "label": "Vadalur"
+          }
+        }
+      },
+      "20013": {
+        "label": "Kallakurichi",
+        "sros": {
+          "20193:1": {
+            "label": "Chinna selam"
+          },
+          "20189:1": {
+            "label": "Elavanasur"
+          },
+          "20190:1": {
+            "label": "Kallakurichi Joint I"
+          },
+          "20191:1": {
+            "label": "Kallakurichi Joint II"
+          },
+          "20198:1": {
+            "label": "Nagalur"
+          },
+          "20196:1": {
+            "label": "Rishivanthiyam"
+          },
+          "20192:1": {
+            "label": "Sankarapuram"
+          },
+          "20194:1": {
+            "label": "Thiyaga thurgam"
+          },
+          "20195:1": {
+            "label": "Vadakkananthal"
+          },
+          "20197:1": {
+            "label": "Vadaponparappi"
+          },
+          "22608:1": {
+            "label": "Vanapuram"
+          }
+        }
+      },
+      "20015": {
+        "label": "Tindivanam",
+        "sros": {
+          "20208:1": {
+            "label": "Avaloorpettai"
+          },
+          "20207:1": {
+            "label": "Avarapakkam"
+          },
+          "20212:1": {
+            "label": "Dindivanam Joint I"
+          },
+          "20213:1": {
+            "label": "Dindivanam Joint II"
+          },
+          "20209:0": {
+            "label": "Endiyur_Closed"
+          },
+          "20211:1": {
+            "label": "Gingee"
+          },
+          "20214:1": {
+            "label": "Marakkanam"
+          },
+          "20215:1": {
+            "label": "Mayilam"
+          },
+          "20210:1": {
+            "label": "Sathyamangalam_Dindivanam"
+          },
+          "20217:1": {
+            "label": "Valathi"
+          },
+          "20216:1": {
+            "label": "Vallam_Dindivanam"
+          },
+          "20218:1": {
+            "label": "Vanur"
+          }
+        }
+      },
+      "20012": {
+        "label": "Villupuram",
+        "sros": {
+          "20179:1": {
+            "label": "Ananthapuram"
+          },
+          "20178:1": {
+            "label": "Anniyur"
+          },
+          "20180:1": {
+            "label": "Aragandanallur"
+          },
+          "20187:1": {
+            "label": "Kandamangalam"
+          },
+          "20185:1": {
+            "label": "Manalurpettai"
+          },
+          "20182:1": {
+            "label": "Thirukovilur"
+          },
+          "20181:1": {
+            "label": "Thiruvennainallur"
+          },
+          "20186:1": {
+            "label": "Valavanur"
+          },
+          "20188:1": {
+            "label": "Vikkravandi"
+          },
+          "20183:1": {
+            "label": "Villupuram Joint I"
+          },
+          "20184:1": {
+            "label": "Villupuram Joint II"
+          }
+        }
+      },
+      "20016": {
+        "label": "Viruthachalam",
+        "sros": {
+          "20222:1": {
+            "label": "Kammapuram"
+          },
+          "20224:1": {
+            "label": "Mangalamapettai"
+          },
+          "20225:1": {
+            "label": "Nallur_Virudhachalam"
+          },
+          "22305:0": {
+            "label": "Oothangaalmangalam - Closed"
+          },
+          "20229:1": {
+            "label": "Pennadam"
+          },
+          "20226:1": {
+            "label": "Sirupakkam"
+          },
+          "20221:1": {
+            "label": "Thirumuttam"
+          },
+          "20220:1": {
+            "label": "Thittakudi"
+          },
+          "20223:1": {
+            "label": "Thozhuudhur"
+          },
+          "20227:1": {
+            "label": "Ulundurpettai"
+          },
+          "20228:1": {
+            "label": "Veppur_Viruddchalam"
+          },
+          "20219:1": {
+            "label": "Virudhachalam Joint I"
+          },
+          "22304:0": {
+            "label": "Virudhachalam Joint II - Closed"
+          }
+        }
+      }
+    }
+  },
+  "4": {
+    "label": "Madurai",
+    "districts": {
+      "20019": {
+        "label": "Dindugul",
+        "sros": {
+          "20248:1": {
+            "label": "Aathur_Dindugal"
+          },
+          "20249:1": {
+            "label": "Ayyampalayam"
+          },
+          "20250:1": {
+            "label": "Chinnalapatti"
+          },
+          "20257:1": {
+            "label": "Dindugal Joint I"
+          },
+          "20251:1": {
+            "label": "Dindugal Joint II"
+          },
+          "20253:1": {
+            "label": "Kannivadi"
+          },
+          "20252:1": {
+            "label": "Kodaikkanal"
+          },
+          "20254:1": {
+            "label": "Nagal nayakkampatti"
+          },
+          "20256:1": {
+            "label": "Natham"
+          },
+          "20255:1": {
+            "label": "Nilakkottai"
+          },
+          "20258:1": {
+            "label": "Sanarpatti"
+          },
+          "20259:1": {
+            "label": "Sendhurai_Dindigul"
+          },
+          "20260:1": {
+            "label": "Vathalagundu"
+          }
+        }
+      },
+      "20018": {
+        "label": "Madurai North",
+        "sros": {
+          "20239:1": {
+            "label": "Alanganallur"
+          },
+          "22587:1": {
+            "label": "Chettikulam(Madurai North)"
+          },
+          "20241:1": {
+            "label": "Karungalakkudi"
+          },
+          "20245:1": {
+            "label": "KARUPPAYOORANI"
+          },
+          "22589:1": {
+            "label": "Kathakkinaru"
+          },
+          "20246:1": {
+            "label": "Madurai North Joint I"
+          },
+          "20242:0": {
+            "label": "Melur - Closed"
+          },
+          "22591:1": {
+            "label": "Melur(East)"
+          },
+          "22588:1": {
+            "label": "Melur(West)"
+          },
+          "20652:0": {
+            "label": "Othakadai - Closed"
+          },
+          "22586:1": {
+            "label": "Podumbu"
+          },
+          "20244:1": {
+            "label": "Thallakualam"
+          },
+          "20243:1": {
+            "label": "Thamaraipatti"
+          },
+          "20247:1": {
+            "label": "Vadipatti"
+          },
+          "20240:1": {
+            "label": "VILANGUDI"
+          }
+        }
+      },
+      "20017": {
+        "label": "Madurai South",
+        "sros": {
+          "20231:1": {
+            "label": "Chekkanoorani"
+          },
+          "20290:1": {
+            "label": "CHELLAMPATTI"
+          },
+          "20236:1": {
+            "label": "Cholavanthan"
+          },
+          "20285:1": {
+            "label": "Ezhumalai"
+          },
+          "20234:1": {
+            "label": "Kallikudi"
+          },
+          "20233:1": {
+            "label": "Madurai South Joint 4"
+          },
+          "20232:1": {
+            "label": "Madurai South Joint I"
+          },
+          "20230:1": {
+            "label": "NAGAMALAI PUDUKOTTAI"
+          },
+          "20235:1": {
+            "label": "Peraiyur"
+          },
+          "22590:1": {
+            "label": "Samanatham"
+          },
+          "20237:1": {
+            "label": "Thirumangalam"
+          },
+          "20238:1": {
+            "label": "Thiruparankunram"
+          },
+          "20294:1": {
+            "label": "Usilampatti"
+          }
+        }
+      },
+      "20021": {
+        "label": "Palani",
+        "sros": {
+          "20271:1": {
+            "label": "Chathirapatti"
+          },
+          "20280:0": {
+            "label": "Edayakottai(camp)_Closed"
+          },
+          "20272:0": {
+            "label": "Eriyodu_Closed"
+          },
+          "20281:1": {
+            "label": "Kallimandayam"
+          },
+          "20276:1": {
+            "label": "Keeranur"
+          },
+          "20277:1": {
+            "label": "Kujiliamparai"
+          },
+          "20274:1": {
+            "label": "Ottanchathiram"
+          },
+          "20275:1": {
+            "label": "Palani Joint I"
+          },
+          "20273:1": {
+            "label": "Palani Joint II"
+          },
+          "20278:1": {
+            "label": "Vada madurai"
+          },
+          "20279:1": {
+            "label": "Veda senthur"
+          }
+        }
+      },
+      "20022": {
+        "label": "Periyakulam",
+        "sros": {
+          "20282:1": {
+            "label": "Andipatti"
+          },
+          "20283:1": {
+            "label": "Bodinayakkanur"
+          },
+          "20284:1": {
+            "label": "Chinnamanur"
+          },
+          "20288:1": {
+            "label": "Cumbum"
+          },
+          "20287:1": {
+            "label": "Kadamalaikundu"
+          },
+          "20289:1": {
+            "label": "Periyakulam Joint I"
+          },
+          "20286:1": {
+            "label": "Periyakulam Joint II"
+          },
+          "20291:1": {
+            "label": "Theni"
+          },
+          "20292:1": {
+            "label": "Thevaram"
+          },
+          "20293:1": {
+            "label": "Uthamapalayam"
+          }
+        }
+      }
+    }
+  },
+  "13": {
+    "label": "Ramanathapuram",
+    "districts": {
+      "20020": {
+        "label": "Karaikudi",
+        "sros": {
+          "20261:1": {
+            "label": "Aranthangi"
+          },
+          "20262:1": {
+            "label": "Devakkottai"
+          },
+          "20263:1": {
+            "label": "Karaikudi Joint II"
+          },
+          "20265:1": {
+            "label": "Karakudi Joint I"
+          },
+          "20264:1": {
+            "label": "Meemisal"
+          },
+          "20266:1": {
+            "label": "Ponnamaravathi"
+          },
+          "20267:1": {
+            "label": "Singampunari"
+          },
+          "20268:1": {
+            "label": "Thiruppathur_Karaikudi"
+          },
+          "20269:1": {
+            "label": "Thiruvadanai"
+          },
+          "20270:1": {
+            "label": "Thondi"
+          }
+        }
+      },
+      "20023": {
+        "label": "Ramanathapuram",
+        "sros": {
+          "20295:1": {
+            "label": "Abiramam"
+          },
+          "20304:1": {
+            "label": "Boghalur"
+          },
+          "20297:1": {
+            "label": "Kadaladi_Ramanathapuram"
+          },
+          "20298:1": {
+            "label": "Kamudhi"
+          },
+          "20299:1": {
+            "label": "Keelakkarai"
+          },
+          "20300:1": {
+            "label": "Mudhukulathur"
+          },
+          "20303:1": {
+            "label": "Perunazhi"
+          },
+          "20301:1": {
+            "label": "Rajasinga mangalam"
+          },
+          "20306:1": {
+            "label": "Ramanathapuram Joint I"
+          },
+          "20296:1": {
+            "label": "Ramanathapuram Joint II"
+          },
+          "20302:1": {
+            "label": "Rameshvaram"
+          },
+          "20305:1": {
+            "label": "Sayalkudi"
+          },
+          "20307:1": {
+            "label": "Velipattinam"
+          }
+        }
+      },
+      "20025": {
+        "label": "Sivagengai",
+        "sros": {
+          "20323:1": {
+            "label": "Ilayangudi"
+          },
+          "20325:1": {
+            "label": "Kalayarkoil"
+          },
+          "20327:1": {
+            "label": "Madakkupatti"
+          },
+          "20326:1": {
+            "label": "Manamadurai"
+          },
+          "20328:1": {
+            "label": "Nayinar kovil"
+          },
+          "20330:1": {
+            "label": "Paramakudi"
+          },
+          "20329:1": {
+            "label": "Sivagangai Joint I"
+          },
+          "20324:1": {
+            "label": "Sivagangai Joint II"
+          },
+          "20331:1": {
+            "label": "Thirupuvanam"
+          }
+        }
+      },
+      "20024": {
+        "label": "Virudhunagar",
+        "sros": {
+          "20308:1": {
+            "label": "Aruppukkottai"
+          },
+          "20309:1": {
+            "label": "Coonoor_virudhunagar"
+          },
+          "20311:1": {
+            "label": "Kariapatti"
+          },
+          "20312:1": {
+            "label": "KeelaRajakularaman"
+          },
+          "22600:1": {
+            "label": "M.Rettiyapetty"
+          },
+          "20314:1": {
+            "label": "Panthalkudi"
+          },
+          "20315:1": {
+            "label": "Rajapalayam"
+          },
+          "20316:1": {
+            "label": "Sathur"
+          },
+          "20317:1": {
+            "label": "Sethur"
+          },
+          "20318:1": {
+            "label": "Sivakasi"
+          },
+          "20319:1": {
+            "label": "Srivilliputhur"
+          },
+          "20321:1": {
+            "label": "Thiruchuli"
+          },
+          "20320:1": {
+            "label": "Thiruthangal"
+          },
+          "20322:1": {
+            "label": "Vathirairuppu"
+          },
+          "20332:1": {
+            "label": "Veerachozhan"
+          },
+          "20313:1": {
+            "label": "Virudhunagar Joint I"
+          },
+          "20310:1": {
+            "label": "Virudhunagar Joint II"
+          }
+        }
+      }
+    }
+  },
+  "5": {
+    "label": "Salem",
+    "districts": {
+      "20026": {
+        "label": "Dharmapuri",
+        "sros": {
+          "20339:1": {
+            "label": "Barur"
+          },
+          "20343:1": {
+            "label": "Dharmapuri Joint I"
+          },
+          "20335:1": {
+            "label": "Dharmapuri Joint II"
+          },
+          "20334:1": {
+            "label": "Dharmapuri(West)"
+          },
+          "20333:1": {
+            "label": "Harur"
+          },
+          "20336:1": {
+            "label": "Kadathur"
+          },
+          "20337:1": {
+            "label": "Karimangalam"
+          },
+          "20344:1": {
+            "label": "Marandahalli"
+          },
+          "20338:1": {
+            "label": "Morapur"
+          },
+          "20340:1": {
+            "label": "Palacode"
+          },
+          "22609:1": {
+            "label": "Papparappatti"
+          },
+          "20341:1": {
+            "label": "Pappireddypatti"
+          },
+          "20342:1": {
+            "label": "Pennagaram"
+          }
+        }
+      },
+      "20027": {
+        "label": "Krishnagiri",
+        "sros": {
+          "22599:1": {
+            "label": "Bagalur"
+          },
+          "20345:1": {
+            "label": "Bargur"
+          },
+          "20349:1": {
+            "label": "Hozur"
+          },
+          "20347:1": {
+            "label": "Kaveripattinam"
+          },
+          "20348:1": {
+            "label": "Kelamangalam"
+          },
+          "20356:1": {
+            "label": "Krishnagiri Joint I"
+          },
+          "20346:1": {
+            "label": "Krishnagiri Joint II"
+          },
+          "20354:1": {
+            "label": "Oothangarai"
+          },
+          "20350:1": {
+            "label": "Pochampalli"
+          },
+          "20351:1": {
+            "label": "Rayakottai"
+          },
+          "20352:1": {
+            "label": "Soolagiri"
+          },
+          "20353:1": {
+            "label": "Thenkanikottai"
+          },
+          "20355:1": {
+            "label": "Veppannapalli"
+          }
+        }
+      },
+      "20028": {
+        "label": "Namakkal",
+        "sros": {
+          "20357:1": {
+            "label": "Erumaipatti"
+          },
+          "20373:0": {
+            "label": "Kolli Hills(Camp)"
+          },
+          "20359:1": {
+            "label": "Kumarapalayam"
+          },
+          "20360:1": {
+            "label": "Mallasamuthiram"
+          },
+          "20361:1": {
+            "label": "Moganur"
+          },
+          "20362:0": {
+            "label": "Nallur_Namakkal_Closed"
+          },
+          "20363:1": {
+            "label": "Namagiripettai"
+          },
+          "20364:1": {
+            "label": "Namakkal Joint I"
+          },
+          "20358:1": {
+            "label": "Namakkal Joint II"
+          },
+          "20367:1": {
+            "label": "Pallipalayam"
+          },
+          "20365:1": {
+            "label": "Paramathi"
+          },
+          "20366:1": {
+            "label": "Puduchathiram_Namakkal"
+          },
+          "20368:1": {
+            "label": "Rasipuram"
+          },
+          "20369:1": {
+            "label": "Senthamangalam"
+          },
+          "20370:1": {
+            "label": "Thiruchengode"
+          },
+          "20372:1": {
+            "label": "Velagoundampatti"
+          },
+          "20371:1": {
+            "label": "Velur"
+          }
+        }
+      },
+      "20029": {
+        "label": "Salem East",
+        "sros": {
+          "20375:1": {
+            "label": "Aathur_Salem East"
+          },
+          "20382:1": {
+            "label": "Ayothiyapattinam"
+          },
+          "20377:1": {
+            "label": "Dadagapatti"
+          },
+          "20376:1": {
+            "label": "Gangavalli"
+          },
+          "20379:1": {
+            "label": "Pethanayakanpalayam"
+          },
+          "20374:1": {
+            "label": "Salem East Joint I"
+          },
+          "20381:1": {
+            "label": "Thalaivasal"
+          },
+          "20380:1": {
+            "label": "Thammampatti"
+          },
+          "20378:1": {
+            "label": "Vazhapadi"
+          },
+          "20383:1": {
+            "label": "Verapandi"
+          },
+          "20384:1": {
+            "label": "Yercaud"
+          }
+        }
+      },
+      "20030": {
+        "label": "Salem West",
+        "sros": {
+          "20393:1": {
+            "label": "Edapadi"
+          },
+          "20392:1": {
+            "label": "Jalakandapuram"
+          },
+          "22602:1": {
+            "label": "Kadaiyampatty"
+          },
+          "20396:0": {
+            "label": "Kolathur(camp)"
+          },
+          "20394:1": {
+            "label": "Magudanchavadi"
+          },
+          "20391:1": {
+            "label": "Mecheri"
+          },
+          "20390:1": {
+            "label": "Mettur"
+          },
+          "20387:1": {
+            "label": "Omalur"
+          },
+          "20385:1": {
+            "label": "Salem West Joint I"
+          },
+          "20386:1": {
+            "label": "Salem West Joint III"
+          },
+          "20395:1": {
+            "label": "Sangagiri"
+          },
+          "20388:1": {
+            "label": "Suramangalam"
+          },
+          "20389:1": {
+            "label": "Tharamangalam"
+          }
+        }
+      }
+    }
+  },
+  "7": {
+    "label": "Tanjore",
+    "districts": {
+      "20039": {
+        "label": "Kumbakonam",
+        "sros": {
+          "20504:1": {
+            "label": "Kumbakonam Joint I"
+          },
+          "20508:1": {
+            "label": "Nachiyarkovil"
+          },
+          "20509:1": {
+            "label": "Papanasam"
+          },
+          "20505:1": {
+            "label": "Swamimalai"
+          },
+          "20507:1": {
+            "label": "Thiruppanandhal"
+          },
+          "20506:1": {
+            "label": "Thiruvidaimarudhur"
+          }
+        }
+      },
+      "20035": {
+        "label": "Maiyaladuthurai",
+        "sros": {
+          "20452:1": {
+            "label": "Chembanarkovil"
+          },
+          "20454:1": {
+            "label": "Kollidam"
+          },
+          "20453:1": {
+            "label": "Kuthalam"
+          },
+          "20456:0": {
+            "label": "Manalmedu_Closed"
+          },
+          "20459:1": {
+            "label": "Mayiladuthurai Joint I"
+          },
+          "20457:1": {
+            "label": "Mayiladuthurai Joint II"
+          },
+          "20460:0": {
+            "label": "Poompuhar_Closed"
+          },
+          "20462:1": {
+            "label": "Seerkazhi"
+          },
+          "20463:1": {
+            "label": "Tharangampadi"
+          }
+        }
+      },
+      "20036": {
+        "label": "Nagapattinam",
+        "sros": {
+          "20464:0": {
+            "label": "Ammapettai_Nagapattinam_Closed"
+          },
+          "20470:1": {
+            "label": "Nagapatinam Joint I"
+          },
+          "20469:1": {
+            "label": "Nagoor"
+          },
+          "20476:1": {
+            "label": "Thakkattur"
+          },
+          "20471:0": {
+            "label": "Thalaignayiru_Closed"
+          },
+          "20479:1": {
+            "label": "Thirukuvalai"
+          },
+          "20475:0": {
+            "label": "Thirumarugal_Closed"
+          },
+          "20472:1": {
+            "label": "Thirupoondi"
+          },
+          "20477:0": {
+            "label": "Vaduvur_Closed"
+          },
+          "20478:1": {
+            "label": "Vedharanyam"
+          }
+        }
+      },
+      "20037": {
+        "label": "Pattukkottai",
+        "sros": {
+          "20480:1": {
+            "label": "Adhiramapattinam"
+          },
+          "20481:1": {
+            "label": "Erandampulikadu"
+          },
+          "20483:1": {
+            "label": "Keeramangalam"
+          },
+          "20484:1": {
+            "label": "Madukkur"
+          },
+          "20485:0": {
+            "label": "Melauzhavur_Closed"
+          },
+          "20487:1": {
+            "label": "Orathanadu"
+          },
+          "20488:1": {
+            "label": "Pappanadu"
+          },
+          "20486:1": {
+            "label": "Pattukottai Joint I"
+          },
+          "20482:1": {
+            "label": "Pattukottai Joint II"
+          },
+          "20490:1": {
+            "label": "Peravoorani"
+          },
+          "20489:0": {
+            "label": "Perumagalur_Closed"
+          },
+          "20491:1": {
+            "label": "Subbramaniyapuram"
+          },
+          "20493:0": {
+            "label": "Thiruchitrambalam_Closed"
+          },
+          "20492:1": {
+            "label": "Thiruvonam"
+          }
+        }
+      },
+      "20038": {
+        "label": "Thanjavur",
+        "sros": {
+          "22597:1": {
+            "label": "Ammapettai-Thanjavur"
+          },
+          "20495:1": {
+            "label": "Ayyampettai"
+          },
+          "20496:1": {
+            "label": "Boothalur"
+          },
+          "20498:1": {
+            "label": "Karunthattankudi"
+          },
+          "20499:1": {
+            "label": "Makarnonbuchavadi"
+          },
+          "20500:0": {
+            "label": "Melattur_Closed"
+          },
+          "20497:1": {
+            "label": "Thanjavur Joint I"
+          },
+          "20501:1": {
+            "label": "Thirukattupalli"
+          },
+          "20502:1": {
+            "label": "Thiruvaiyaru"
+          },
+          "20503:1": {
+            "label": "Vallam_Thanjavur"
+          }
+        }
+      },
+      "50004": {
+        "label": "Thiruvarur",
+        "sros": {
+          "20455:1": {
+            "label": "Kodavasal"
+          },
+          "20465:1": {
+            "label": "Koothanalur"
+          },
+          "20466:1": {
+            "label": "Mannarkudi"
+          },
+          "20467:1": {
+            "label": "Muthupettai"
+          },
+          "20458:1": {
+            "label": "Nannilam"
+          },
+          "20468:1": {
+            "label": "Needamangalam"
+          },
+          "20461:1": {
+            "label": "Peralam"
+          },
+          "20473:1": {
+            "label": "Thiruthuraipoondi"
+          },
+          "20474:1": {
+            "label": "Thiruvarur Joint 1"
+          },
+          "20494:1": {
+            "label": "Ullikottai"
+          },
+          "20510:1": {
+            "label": "Valankaiman"
+          }
+        }
+      }
+    }
+  },
+  "8": {
+    "label": "Thirunelveli",
+    "districts": {
+      "20040": {
+        "label": "Cheranmahadevi",
+        "sros": {
+          "20511:1": {
+            "label": "Ambasamudhiram"
+          },
+          "20517:1": {
+            "label": "Cheranmahadevi Joint I"
+          },
+          "20512:1": {
+            "label": "Cheranmahadevi Joint II"
+          },
+          "20513:1": {
+            "label": "Kadayam"
+          },
+          "20514:1": {
+            "label": "Kalakkadu"
+          },
+          "20515:1": {
+            "label": "Kallidaikurichi"
+          },
+          "20516:1": {
+            "label": "Mukkoodal"
+          },
+          "20518:1": {
+            "label": "Vadakkuveeravanallur"
+          },
+          "20519:1": {
+            "label": "Vickramasingapuram"
+          }
+        }
+      },
+      "20041": {
+        "label": "Kaniyakumari",
+        "sros": {
+          "20520:1": {
+            "label": "Boothapandi"
+          },
+          "20521:1": {
+            "label": "Eranial"
+          },
+          "20522:1": {
+            "label": "Idalagudi"
+          },
+          "20526:1": {
+            "label": "Kanyakumari Joint I"
+          },
+          "20523:1": {
+            "label": "Kottaram"
+          },
+          "20524:1": {
+            "label": "Kulatchal"
+          },
+          "20525:1": {
+            "label": "Manavalakurichi"
+          },
+          "20527:1": {
+            "label": "Palliyadi"
+          },
+          "20528:1": {
+            "label": "Rajackamangalam"
+          },
+          "20529:1": {
+            "label": "Thackalai"
+          },
+          "20531:1": {
+            "label": "Thovalai"
+          },
+          "20530:1": {
+            "label": "Vadaseri"
+          }
+        }
+      },
+      "20042": {
+        "label": "Marthandam",
+        "sros": {
+          "20532:1": {
+            "label": "Arumanai"
+          },
+          "20535:1": {
+            "label": "Karungal"
+          },
+          "20534:1": {
+            "label": "Kollankodu"
+          },
+          "20537:1": {
+            "label": "Marthandam Joint I"
+          },
+          "20533:1": {
+            "label": "Marthandam Joint II"
+          },
+          "20536:1": {
+            "label": "Munchirai"
+          },
+          "20538:1": {
+            "label": "Palugal"
+          },
+          "20539:1": {
+            "label": "Thiruvattar"
+          },
+          "20540:1": {
+            "label": "Verkilambi"
+          }
+        }
+      },
+      "20043": {
+        "label": "Palayankottai",
+        "sros": {
+          "20541:1": {
+            "label": "Alwarthirunagari"
+          },
+          "20542:1": {
+            "label": "Burkitmanagaram"
+          },
+          "20543:1": {
+            "label": "Ettayapuram"
+          },
+          "20544:1": {
+            "label": "Kadambur"
+          },
+          "20549:0": {
+            "label": "Kalingappatti(camp)_Closed"
+          },
+          "20545:1": {
+            "label": "Kalugumalai"
+          },
+          "20548:1": {
+            "label": "Kayathar"
+          },
+          "20547:1": {
+            "label": "Kommadikottai"
+          },
+          "20546:1": {
+            "label": "Kovilpatii"
+          },
+          "20550:1": {
+            "label": "Melapapalayam"
+          },
+          "20551:1": {
+            "label": "Murapanadu"
+          },
+          "20552:1": {
+            "label": "Nazareth"
+          },
+          "20554:0": {
+            "label": "Padukapathu (camp)_Closed"
+          },
+          "20553:1": {
+            "label": "Palayankottai joint I"
+          },
+          "20555:1": {
+            "label": "Sathankulam"
+          },
+          "20556:1": {
+            "label": "Srivaikundam"
+          },
+          "20557:0": {
+            "label": "Thiruvenkadam_Closed"
+          },
+          "20558:1": {
+            "label": "Thisaiyanvilai"
+          }
+        }
+      },
+      "20046": {
+        "label": "Tenkasi",
+        "sros": {
+          "20585:1": {
+            "label": "Alangulam"
+          },
+          "20586:1": {
+            "label": "Idaikkal"
+          },
+          "20588:1": {
+            "label": "Kadayanallur"
+          },
+          "20589:1": {
+            "label": "Karivalamvandanallur"
+          },
+          "20590:1": {
+            "label": "Melaneelithanallur"
+          },
+          "20591:1": {
+            "label": "Panpozhi"
+          },
+          "20592:1": {
+            "label": "Pavoorchathram"
+          },
+          "20593:1": {
+            "label": "Puliyangudi"
+          },
+          "20594:1": {
+            "label": "Sankaranainarkoil"
+          },
+          "20597:1": {
+            "label": "Senkottai"
+          },
+          "20595:1": {
+            "label": "Sivagiri_Tenkasi"
+          },
+          "20596:1": {
+            "label": "Surandai"
+          },
+          "20599:1": {
+            "label": "Tenkasi Joint I"
+          },
+          "20587:1": {
+            "label": "Tenkasi Joint II"
+          },
+          "20598:1": {
+            "label": "Uthumalai"
+          },
+          "20600:1": {
+            "label": "Vasudevanallur"
+          },
+          "20601:1": {
+            "label": "Veerasigamani"
+          }
+        }
+      },
+      "20044": {
+        "label": "Tirunelveli",
+        "sros": {
+          "20559:1": {
+            "label": "Gangaikondan"
+          },
+          "20561:1": {
+            "label": "Moolakaraipatti"
+          },
+          "20562:1": {
+            "label": "Nanguneri"
+          },
+          "20564:1": {
+            "label": "Panagudi"
+          },
+          "20565:1": {
+            "label": "Pettai"
+          },
+          "20566:1": {
+            "label": "Radhapuram"
+          },
+          "20567:1": {
+            "label": "Thirukurungudi"
+          },
+          "20563:1": {
+            "label": "Tirunelveli Joint I"
+          },
+          "20560:1": {
+            "label": "Tirunelveli Joint II"
+          },
+          "20568:1": {
+            "label": "Valliyur"
+          }
+        }
+      },
+      "20045": {
+        "label": "Tuticorin",
+        "sros": {
+          "20569:1": {
+            "label": "Eral"
+          },
+          "20571:1": {
+            "label": "Kayalpattinam"
+          },
+          "20573:1": {
+            "label": "Keezhur"
+          },
+          "20572:0": {
+            "label": "Kurumbur_Closed"
+          },
+          "20575:0": {
+            "label": "Meignanapuram_Closed"
+          },
+          "20574:1": {
+            "label": "Melur_Tuticorin"
+          },
+          "20576:0": {
+            "label": "Nagalapuram_Closed"
+          },
+          "20578:1": {
+            "label": "Ottapidaram"
+          },
+          "20581:1": {
+            "label": "Perungulam"
+          },
+          "20580:1": {
+            "label": "Pudukkottai"
+          },
+          "20579:1": {
+            "label": "Pudur"
+          },
+          "20582:1": {
+            "label": "Tiruchendur"
+          },
+          "20577:1": {
+            "label": "Tuticorin Joint I"
+          },
+          "20570:1": {
+            "label": "Tuticorin Joint II"
+          },
+          "20583:1": {
+            "label": "Udankudi"
+          },
+          "20584:1": {
+            "label": "Vilathikulam"
+          }
+        }
+      }
+    }
+  },
+  "6": {
+    "label": "Trichy",
+    "districts": {
+      "20031": {
+        "label": "Ariyalur",
+        "sros": {
+          "20397:1": {
+            "label": "Aandimadam"
+          },
+          "20404:1": {
+            "label": "Ariyalur Joint I"
+          },
+          "20398:0": {
+            "label": "Ariyalur Joint II Closed"
+          },
+          "20416:1": {
+            "label": "Erumbulikurichi"
+          },
+          "20400:1": {
+            "label": "Jayakondam"
+          },
+          "20401:1": {
+            "label": "Keezhaapazhur"
+          },
+          "20402:1": {
+            "label": "Lalkudi"
+          },
+          "20403:1": {
+            "label": "Meensurutti"
+          },
+          "20406:1": {
+            "label": "Pullampadi"
+          },
+          "20407:1": {
+            "label": "Sendhurai_Ariyalur"
+          },
+          "20408:1": {
+            "label": "Tha.Pazhur"
+          },
+          "20409:1": {
+            "label": "Thuraiyur"
+          },
+          "20410:1": {
+            "label": "Udayarpalayam"
+          },
+          "20411:1": {
+            "label": "Uppiliyapuram"
+          },
+          "20413:1": {
+            "label": "Vikramangalam"
+          }
+        }
+      },
+      "20032": {
+        "label": "Karur",
+        "sros": {
+          "20417:1": {
+            "label": "Aravakurichi"
+          },
+          "20418:1": {
+            "label": "Chinnadarapuram"
+          },
+          "20420:1": {
+            "label": "Karur Joint I"
+          },
+          "20419:1": {
+            "label": "Karur Joint II"
+          },
+          "20422:1": {
+            "label": "Krishnarayapuram"
+          },
+          "20421:1": {
+            "label": "Kulithalai"
+          },
+          "20423:1": {
+            "label": "Melakarur"
+          },
+          "20424:1": {
+            "label": "Nangavaram"
+          },
+          "20425:1": {
+            "label": "Tharagampatti"
+          },
+          "20427:1": {
+            "label": "Velayuthampalayam"
+          },
+          "20426:1": {
+            "label": "Velliyanai"
+          }
+        }
+      },
+      "50001": {
+        "label": "Perambalur",
+        "sros": {
+          "20399:1": {
+            "label": "Chettikulam"
+          },
+          "22580:1": {
+            "label": "Kolakkanatham"
+          },
+          "20405:1": {
+            "label": "Perambalur Joint 1"
+          },
+          "20412:1": {
+            "label": "Valighandapuram"
+          },
+          "20415:1": {
+            "label": "Veppanthattai"
+          },
+          "20414:1": {
+            "label": "Veppur_Perambalur"
+          }
+        }
+      },
+      "20033": {
+        "label": "Pudukottai",
+        "sros": {
+          "20428:1": {
+            "label": "Alangudi"
+          },
+          "20429:1": {
+            "label": "Annavasal"
+          },
+          "20430:1": {
+            "label": "Iluppur"
+          },
+          "20433:1": {
+            "label": "Kantharvakottai"
+          },
+          "20431:1": {
+            "label": "Karambakudi"
+          },
+          "20432:1": {
+            "label": "Keelanilai"
+          },
+          "20434:1": {
+            "label": "Kolathur"
+          },
+          "20435:1": {
+            "label": "Manamelkudi"
+          },
+          "20437:1": {
+            "label": "Perungalur"
+          },
+          "20436:1": {
+            "label": "Pudukkottai Joint I"
+          },
+          "20438:1": {
+            "label": "Thirumayam"
+          },
+          "20439:1": {
+            "label": "Viralimalai"
+          }
+        }
+      },
+      "20034": {
+        "label": "Trichy",
+        "sros": {
+          "22596:1": {
+            "label": "Kanakiliyanallur"
+          },
+          "20441:1": {
+            "label": "Kattuputhur"
+          },
+          "20442:1": {
+            "label": "Keezhsathanur"
+          },
+          "20443:1": {
+            "label": "Manaparai"
+          },
+          "20451:1": {
+            "label": "Mannachanallur"
+          },
+          "20444:1": {
+            "label": "Musiri"
+          },
+          "20446:1": {
+            "label": "Srirangam"
+          },
+          "20447:1": {
+            "label": "Thathaiyangarpettai"
+          },
+          "22594:1": {
+            "label": "Thillai Nagar"
+          },
+          "20448:1": {
+            "label": "Thiruvarumpur"
+          },
+          "20449:1": {
+            "label": "Thuvarankurichi"
+          },
+          "20440:1": {
+            "label": "Trichi Joint III"
+          },
+          "20445:1": {
+            "label": "Trichy Joint 1"
+          },
+          "20450:1": {
+            "label": "Urayur"
+          }
+        }
+      }
+    }
+  },
+  "9": {
+    "label": "Vellore",
+    "districts": {
+      "20048": {
+        "label": "Cheyyar",
+        "sros": {
+          "20614:1": {
+            "label": "Arani_Cheyyar"
+          },
+          "20621:1": {
+            "label": "Cheyyar Joint I"
+          },
+          "20617:1": {
+            "label": "Cheyyar Joint II"
+          },
+          "20615:0": {
+            "label": "Desur_Closed"
+          },
+          "20616:1": {
+            "label": "Dusi"
+          },
+          "20618:1": {
+            "label": "Kalampur"
+          },
+          "20619:1": {
+            "label": "Kannamangalam"
+          },
+          "20620:1": {
+            "label": "Kilkodungalur"
+          },
+          "20622:1": {
+            "label": "Peranamallur"
+          },
+          "20623:1": {
+            "label": "Thellar"
+          },
+          "20624:1": {
+            "label": "Vandavasi"
+          },
+          "20625:1": {
+            "label": "Vembakkam"
+          }
+        }
+      },
+      "20047": {
+        "label": "Ranipet",
+        "sros": {
+          "22585:1": {
+            "label": "Arakkonam"
+          },
+          "20609:0": {
+            "label": "Arakonam Joint I Closed"
+          },
+          "20605:0": {
+            "label": "Arakonam Joint II closed"
+          },
+          "20602:1": {
+            "label": "Arcot"
+          },
+          "20603:0": {
+            "label": "Brahmadesam_Closed"
+          },
+          "20604:0": {
+            "label": "Guruvarajapettai_Closed"
+          },
+          "20606:1": {
+            "label": "Kalavai"
+          },
+          "20607:1": {
+            "label": "Kaveripakkam"
+          },
+          "20608:1": {
+            "label": "Nemili"
+          },
+          "20610:0": {
+            "label": "Panapakkam_Closed"
+          },
+          "22583:1": {
+            "label": "Ranipet Joint I"
+          },
+          "20611:1": {
+            "label": "Sholingar"
+          },
+          "20612:0": {
+            "label": "Timiri_Closed"
+          },
+          "20613:1": {
+            "label": "Walaja"
+          }
+        }
+      },
+      "20049": {
+        "label": "Thiruvannamalai",
+        "sros": {
+          "20626:1": {
+            "label": "Chengam"
+          },
+          "20627:1": {
+            "label": "Chetput"
+          },
+          "20628:0": {
+            "label": "Devigapuram_Closed"
+          },
+          "20630:1": {
+            "label": "Kadaladi_Thiruvannamalai"
+          },
+          "20631:1": {
+            "label": "Kalasapakkam"
+          },
+          "20632:1": {
+            "label": "Kilpennathur"
+          },
+          "20633:1": {
+            "label": "Mangalam"
+          },
+          "20635:1": {
+            "label": "Polur"
+          },
+          "20637:1": {
+            "label": "Thaanipadi"
+          },
+          "20636:1": {
+            "label": "Thandarampattu"
+          },
+          "20634:1": {
+            "label": "Thiruvannamalai Joint I"
+          },
+          "20629:1": {
+            "label": "Thiruvannamalai Joint II"
+          },
+          "20638:1": {
+            "label": "Vettavalam"
+          }
+        }
+      },
+      "50002": {
+        "label": "Tirupathur",
+        "sros": {
+          "20639:1": {
+            "label": "Ambur"
+          },
+          "20640:1": {
+            "label": "Jolarpettai"
+          },
+          "20644:1": {
+            "label": "Natrampalli"
+          },
+          "20649:0": {
+            "label": "Thirupathur_closed"
+          },
+          "22581:1": {
+            "label": "Thirupathur Joint 1"
+          },
+          "22582:1": {
+            "label": "Thirupathur Joint 2"
+          },
+          "20650:1": {
+            "label": "Vaniyampadi"
+          }
+        }
+      },
+      "20050": {
+        "label": "Vellore",
+        "sros": {
+          "20642:1": {
+            "label": "Kaniyampadi"
+          },
+          "20641:1": {
+            "label": "Katpadi"
+          },
+          "20651:1": {
+            "label": "Keezh Vazhi ThunaiyanKuppam"
+          },
+          "20643:1": {
+            "label": "Kudiyatham"
+          },
+          "20646:1": {
+            "label": "Odugathur"
+          },
+          "20647:1": {
+            "label": "Pallikonda"
+          },
+          "20648:1": {
+            "label": "Pernampattu"
+          },
+          "20645:1": {
+            "label": "Vellore Joint I"
+          }
+        }
+      }
+    }
+  }
+}

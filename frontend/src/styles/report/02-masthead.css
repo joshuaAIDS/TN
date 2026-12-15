@@ -1,0 +1,74 @@
+#landReport .rbar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 80px;
+  padding: 0 clamp(20px, 4.2vw, 72px);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+#landReport .brand {
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  margin-right: auto;
+}
+#landReport .slash {
+  color: var(--blue);
+}
+#landReport .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 13px 21px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 14px/1.4 var(--sans);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+#landReport .btn:hover {
+  transform: translateY(-2px);
+}
+#landReport .btn .ic {
+  width: 16px;
+  height: 16px;
+}
+#landReport .btn-blue {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-blue);
+}
+#landReport .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+#landReport .text-link:hover {
+  color: var(--blue-text);
+  border-color: var(--blue-text);
+}
+
+/* page */
+#landReport .paper {
+  width: calc(100% - clamp(20px, 4.2vw, 72px) * 2);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 0 88px;
+  display: flex;
+  flex-direction: column;
+}

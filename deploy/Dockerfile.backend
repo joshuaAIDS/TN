@@ -1,0 +1,5 @@
+# Map API (port 8000) and document fetcher (port 8001) share one image; compose picks the command.
+FROM mcr.microsoft.com/playwright/python:v1.49.0-jammy
+WORKDIR /app/backend
+COPY backend/ ./
+RUN pip install --no-cache-dir -r requirements.txt -r fetcher/requirements.txt && playwright install --with-deps chromium

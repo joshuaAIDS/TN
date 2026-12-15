@@ -1,0 +1,239 @@
+/* document dialogs (Patta / FMB / EC) */
+#docModal {
+  position: fixed;
+  inset: 0;
+  background: #0c1420bf;
+  backdrop-filter: blur(5px);
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+#docModal .box {
+  background: var(--paper);
+  width: 760px;
+  max-width: calc(100vw - 36px);
+  max-height: 90svh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 100px #0005;
+}
+#docModal .hd {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 16px 22px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+#docModal .hd b {
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.09;
+}
+#docClose {
+  margin-left: auto;
+  flex: none;
+  padding: 0;
+  background: none;
+  font: inherit;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+#docClose:hover {
+  background: var(--soft);
+}
+#docClose .ico {
+  width: 16px;
+  height: 16px;
+}
+#docBody {
+  padding: 20px 22px 24px;
+  font-size: 14px;
+}
+#docBody label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+#docBody label.inl {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px;
+  font-size: 13px;
+}
+#docBody select,
+#docBody input:not([type="radio"]):not([type="checkbox"]) {
+  min-height: 47px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 14px var(--sans);
+  min-width: 0;
+  width: 100%;
+}
+#docBody input[type="radio"] {
+  accent-color: var(--blue);
+}
+#docBody select.auto {
+  border-color: var(--blue-text);
+  background: var(--tint);
+}
+.dgrid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 16px 0;
+}
+.dgrid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.drow {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.drow b {
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.dparcel,
+.xloc {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--blue-text);
+  padding: 12px 16px;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.dparcel b,
+.xloc b {
+  font-weight: 600;
+}
+.xloc .dhint {
+  display: block;
+  margin-top: 2px;
+}
+.dhint {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 6px 0;
+  line-height: 1.6;
+}
+.dhint a,
+.linkbtn {
+  color: var(--blue-text);
+}
+.linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.linkbtn:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.dbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px 21px;
+  margin-top: 8px;
+  border: 1px solid var(--blue);
+  border-radius: 0;
+  background: var(--blue);
+  color: #fff;
+  font: 400 12px/1.5 var(--sans);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.dbtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.dbtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.dbtn.link {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  margin: 12px 0 4px;
+}
+.dstatus {
+  margin: 14px 0;
+  min-height: 20px;
+  font-size: 13px;
+}
+.derr {
+  color: var(--err);
+}
+.dok {
+  color: var(--blue-text);
+}
+.dstatus.err {
+  color: var(--err);
+}
+.dtab {
+  border-collapse: collapse;
+  margin: 12px 0;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.dtab th,
+.dtab td {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 10px;
+  text-align: left;
+  font-size: 13px;
+  vertical-align: top;
+}
+.dtab th {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.dframe {
+  width: 100%;
+  height: 220px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+details summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--blue-text);
+  margin: 10px 0;
+}

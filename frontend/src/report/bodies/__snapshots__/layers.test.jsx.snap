@@ -1,0 +1,69 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FacilitiesBody > adds OSM colleges after schools 1`] = `
+"High SchoolHS · 0.5 km
+HS2 · 0.9 kmColleges / universities (OpenStreetMap)Eng College · 1.2 km
+(name not mapped) · 2 kmHospitalGH · 4 kmPrimary Health CentrePHC · 1.0 km
+PHC 2 · 3.0 kmPolice StationPS 1 · 2.1 kmNone listed for: Post Office.Source: TNGIS GI Viewer (N-Facility), checked 2 Jan 2025. Distances as shown by TNGIS."
+`;
+
+exports[`FacilitiesBody > not checked 1`] = `"Not checked: government facilities are read from the TNGIS GI Viewer with the patta and FMB sketch, and that step was not run."`;
+
+exports[`FacilitiesBody > only empty categories 1`] = `"FacilitiesNone listedNone listed for: A.Source: TNGIS GI Viewer (N-Facility), checked time not recorded. Distances as shown by TNGIS."`;
+
+exports[`FacilitiesBody > sorted, with empty categories 1`] = `
+"High SchoolHS · 0.5 km
+HS2 · 0.9 kmHospitalGH · 4 kmPrimary Health CentrePHC · 1.0 km
+PHC 2 · 3.0 kmPolice StationPS 1 · 2.1 kmNone listed for: Post Office.Source: TNGIS GI Viewer (N-Facility), checked 2 Jan 2025. Distances as shown by TNGIS."
+`;
+
+exports[`NearbyBody / NuisanceBody > nearby emptyPlaces 1`] = `"NearbyNothing mapped within the search radiusSource: OSM. Straight-line distances, not road distances; OpenStreetMap can miss small or new places."`;
+
+exports[`NearbyBody / NuisanceBody > nearby notLoaded 1`] = `"Not checked: the OpenStreetMap places layer is not available for this area."`;
+
+exports[`NearbyBody / NuisanceBody > nearby ok 1`] = `
+"School350 m · GHSS
+1.2 kmCollege1.2 km · Eng CollegeHospital2.5 km · City <Hosp>Source: OpenStreetMap. Straight-line distances, not road distances; OpenStreetMap can miss small or new places."
+`;
+
+exports[`NearbyBody / NuisanceBody > nearby undefinedP 1`] = `"Not checked: the OpenStreetMap places layer is not available for this area."`;
+
+exports[`NearbyBody / NuisanceBody > nuisance emptyPlaces 1`] = `"Nearest landfill / dump yardNone within 3 kmNearest industrial areaNone within 2 kmSource: OSM. A mapped industrial area is not a measure of pollution; ask TNPCB about specific industries."`;
+
+exports[`NearbyBody / NuisanceBody > nuisance notLoaded 1`] = `"Not checked: landfills and industrial areas, because the OpenStreetMap layer is not available for this area."`;
+
+exports[`NearbyBody / NuisanceBody > nuisance ok 1`] = `"Landfill 800 m away; Quarry touches the plot. Expect smell, dust, traffic or noise; check on site.Nearest landfill / dump yard800 m · DumpNearest industrial area1.9 kmSource: OpenStreetMap. A mapped industrial area is not a measure of pollution; ask TNPCB about specific industries."`;
+
+exports[`NearbyBody / NuisanceBody > nuisance undefinedP 1`] = `"Not checked: landfills and industrial areas, because the OpenStreetMap layer is not available for this area."`;
+
+exports[`PowerBody / BurialBody > burial clear 1`] = `"OverlapsNoneWithin 100 mNoneSource: S. Small village burial grounds can be missing from this map; the A-Register (மயானம் / சுடுகாடு) is the official record."`;
+
+exports[`PowerBody / BurialBody > burial inside 1`] = `
+"The plot overlaps a burial ground.OverlapsGround (cemetery): 1,500 m² (4%)Within 100 mcrematorium: touches the plot
+Other (cemetery): 55 mSource: OSM. Small village burial grounds can be missing from this map; the A-Register (மயானம் / சுடுகாடு) is the official record."
+`;
+
+exports[`PowerBody / BurialBody > burial notLoaded 1`] = `"Not checked: the burial ground map is not available for this area."`;
+
+exports[`PowerBody / BurialBody > burial undefinedP 1`] = `"Not checked: the burial ground map is not available for this area."`;
+
+exports[`PowerBody / BurialBody > power clear 1`] = `"Over the plotNoneTowers on the plotNoneInside safety corridorNoneWithin 200 mNoneSource: OSM. Corridor widths are typical values by voltage; smaller 11 kV lines are often not mapped. Confirm with TANGEDCO or TANTRANSCO and on site."`;
+
+exports[`PowerBody / BurialBody > power crosses 1`] = `
+"An HT power line passes over the plot. No building under the line or inside its safety corridor.Over the plot110 kV line, Line A: about 150 m
+cable: about 20 mTowers on the plot2Inside safety corridor33 kV line: 12 m (corridor about 15 m each side)Within 200 mminor line, N: 90 mSource: OSM power. Corridor widths are typical values by voltage; smaller 11 kV lines are often not mapped. Confirm with TANGEDCO or TANTRANSCO and on site."
+`;
+
+exports[`PowerBody / BurialBody > power notLoadedOffMap 1`] = `"Not checked: the power line map is not available for this area, and this plot is not on the map."`;
+
+exports[`PowerBody / BurialBody > power undefinedOnMap 1`] = `"Not checked: the power line map is not available for this area."`;
+
+exports[`WaterBody > clear 1`] = `"OverlapsNoneWithin 100 mNoneNearestNone within 500 mSource: S. This is a map check, not a government record: small, dry or filled-in tanks can be missing and edges can be 5–20 m off. The A-Register or TSLR classification is the official answer."`;
+
+exports[`WaterBody > inside 1`] = `"The plot overlaps a water body. Water bodies cannot be bought or built on.OverlapsBig Lake (lake): 12,346 m² (55%)Within 100 mtank: 40 mNearestBig Lake (lake), 0 mSource: OSM <water>. This is a map check, not a government record: small, dry or filled-in tanks can be missing and edges can be 5–20 m off. The A-Register or TSLR classification is the official answer."`;
+
+exports[`WaterBody > notLoadedOffMap 1`] = `"Not checked: the water bodies map is not available for this area, and this plot is not on the map."`;
+
+exports[`WaterBody > smallOverlap 1`] = `"The plot overlaps a water body. Water bodies cannot be bought or built on.Overlapspond: 20 m² (2%)Within 100 mNoneNearestNone within 500 mThe overlap is small; it can be the water map and the survey map not lining up. Check on the ground.Source: S. This is a map check, not a government record: small, dry or filled-in tanks can be missing and edges can be 5–20 m off. The A-Register or TSLR classification is the official answer."`;
+
+exports[`WaterBody > undefinedOnMap 1`] = `"Not checked: the water bodies map is not available for this area."`;

@@ -1,0 +1,1117 @@
+/* PlotChoice land report – Form / Field design system (DESIGN.md v1.0)
+   Warm ivory, cobalt, editorial type (Helvetica Neue + Georgia italic), fine rules, square cards.
+   Everything is scoped to #landReport so the map's own styles are untouched. */
+#landReport {
+  --paper: #f5f3ee;
+  --surface: #fffefa;
+  --soft: #eae8e1;
+  --ink: #20221f;
+  --muted: #64655f;
+  --line: #d6d5cd;
+  --blue: #304be0;
+  --blue-text: #304be0;
+  --tint: #e8ecff;
+  --err: #b1342b;
+  --shadow: 0 18px 55px #20212012;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  color-scheme: light;
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+#landReport[data-theme="dark"] {
+  --paper: #171a20;
+  --surface: #20252e;
+  --soft: #272d37;
+  --ink: #f4f2ea;
+  --muted: #b4b8c1;
+  --line: #3c424e;
+  --blue-text: #afbdff;
+  --tint: #293554;
+  --err: #ffada8;
+  --shadow: 0 18px 55px #0003;
+  color-scheme: dark;
+}
+#landReport * {
+  box-sizing: border-box;
+}
+#landReport ::selection {
+  background: #c4d0ff;
+  color: #171a20;
+}
+#landReport h1,
+#landReport h2,
+#landReport h3 {
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.09;
+  margin: 0;
+}
+#landReport em {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  color: var(--blue-text);
+}
+#landReport p {
+  color: var(--muted);
+}
+#landReport .eyebrow {
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#landReport .ic {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+#landReport :focus-visible {
+  outline: 3px solid var(--blue-text);
+  outline-offset: 4px;
+}
+
+/* masthead bar */
+#landReport .rbar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 80px;
+  padding: 0 clamp(20px, 4.2vw, 72px);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+#landReport .brand {
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -1.6px;
+  font-weight: 600;
+  margin-right: auto;
+}
+#landReport .slash {
+  color: var(--blue);
+}
+#landReport .ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 6px;
+}
+#landReport .ai .ic {
+  width: 16px;
+  height: 16px;
+  color: var(--blue-text);
+}
+#landReport .ai.off .ic {
+  color: var(--muted);
+}
+#landReport .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 13px 21px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 12px/1.5 var(--sans);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+#landReport .btn:hover {
+  transform: translateY(-2px);
+}
+#landReport .btn .ic {
+  width: 16px;
+  height: 16px;
+}
+#landReport .btn-blue {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+#landReport .btn-line {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+#landReport .circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+#landReport .circle:hover {
+  background: var(--soft);
+}
+#landReport .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+#landReport .text-link:hover {
+  color: var(--blue-text);
+  border-color: var(--blue-text);
+}
+
+/* page */
+#landReport .paper {
+  width: calc(100% - clamp(20px, 4.2vw, 72px) * 2);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 0 88px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* editorial header */
+#landReport .hero {
+  display: grid;
+  grid-template-columns: 1.6fr 0.62fr;
+  gap: 55px;
+  align-items: end;
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--line);
+}
+#landReport .hero h1 {
+  font-size: clamp(44px, 4.8vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+  margin: 14px 0 18px;
+}
+#landReport .intro {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 560px;
+  margin: 0 0 30px;
+}
+#landReport .facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+#landReport .facts span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#landReport .facts b {
+  display: block;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  margin-top: 4px;
+}
+#landReport .facts i {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--muted);
+}
+#landReport .score {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+#landReport .score .sn {
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  margin: 10px 0 4px;
+}
+#landReport .score .sn small {
+  font-size: 15px;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-left: 4px;
+}
+#landReport .score .sl {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+#landReport .score.medium .sl,
+#landReport .score.medium .sn {
+  color: var(--blue-text);
+}
+#landReport .score.high .sl,
+#landReport .score.high .sn {
+  color: var(--err);
+}
+#landReport .sbar {
+  height: 2px;
+  background: var(--line);
+  margin-top: 16px;
+}
+#landReport .sbar span {
+  display: block;
+  height: 2px;
+  background: currentColor;
+}
+#landReport .score.low .sbar span {
+  background: var(--ink);
+}
+#landReport .score.medium .sbar span {
+  background: var(--blue-text);
+}
+#landReport .score.high .sbar span {
+  background: var(--err);
+}
+
+/* score breakdown */
+#landReport .bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+}
+#landReport .bar {
+  padding: 20px 18px 22px 0;
+}
+#landReport .bar + .bar {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+#landReport .bt {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 2px;
+  font-size: 12px;
+}
+#landReport .bt span {
+  font-weight: 600;
+}
+#landReport .bt i {
+  grid-row: 2;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--muted);
+}
+#landReport .bt b {
+  grid-row: 1/3;
+  grid-column: 2;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  align-self: center;
+}
+#landReport .bt b small {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+#landReport .bk {
+  height: 2px;
+  background: var(--line);
+  margin-top: 12px;
+}
+#landReport .bk div {
+  height: 2px;
+  background: var(--blue-text);
+  min-width: 2px;
+}
+#landReport .bk div.h {
+  background: var(--err);
+}
+#landReport .bk div.z {
+  background: var(--ink);
+}
+
+/* verdict: quiet tint panel with the 2px accent rule */
+#landReport .verdict {
+  display: flex;
+  gap: 22px;
+  margin-top: 42px;
+  padding: 30px 34px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--blue-text);
+}
+#landReport .verdict.bad {
+  border-left-color: var(--err);
+}
+#landReport .verdict.good {
+  background: var(--surface);
+  border-left-color: var(--ink);
+}
+#landReport .verdict .vi {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: grid;
+  place-items: center;
+  color: var(--blue-text);
+}
+#landReport .verdict.bad .vi {
+  color: var(--err);
+}
+#landReport .verdict.good .vi {
+  color: var(--ink);
+}
+#landReport .verdict h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin: 8px 0 14px;
+}
+#landReport .verdict p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 760px;
+}
+
+/* sections */
+#landReport .rsec {
+  padding: 42px 0;
+  border-bottom: 1px solid var(--line);
+}
+#landReport .sh {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 27px;
+}
+#landReport .si {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--blue-text);
+}
+#landReport .st h2 {
+  font-size: clamp(30px, 3.2vw, 44px);
+  margin-top: 4px;
+}
+#landReport .sb {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding-top: 6px;
+}
+#landReport h4 {
+  margin: 0 0 14px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#landReport .cnt {
+  border: 1px solid var(--line);
+  padding: 0 7px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+#landReport .tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink);
+  background: var(--surface);
+  white-space: nowrap;
+}
+#landReport .tag.warn,
+#landReport .tag.tint {
+  background: var(--tint);
+  border-color: var(--blue-text);
+  color: var(--blue-text);
+}
+#landReport .tag.bad {
+  border-color: var(--err);
+  color: var(--err);
+}
+#landReport .tag.ok {
+  border-color: var(--ink);
+}
+#landReport .tag.grey {
+  color: var(--muted);
+  border-style: dashed;
+}
+#landReport .toc {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 19px 20px;
+  margin-bottom: 12px;
+}
+#landReport .toc .tt {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+#landReport .toc b {
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+#landReport .toc p {
+  margin: 6px 0 4px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+#landReport .src {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0;
+}
+#landReport .m {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+#landReport .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 60px);
+}
+#landReport ul.ok,
+#landReport ul.no {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+#landReport ul li {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+#landReport ul li .ic {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+#landReport ul.ok .ic {
+  color: var(--ink);
+}
+#landReport ul.no .ic {
+  color: var(--blue-text);
+}
+#landReport ul li b {
+  font-weight: 400;
+  display: block;
+}
+#landReport ul li span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* key/value list */
+#landReport .kv {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+#landReport .kv div {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+#landReport .kv dt {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 3px;
+}
+#landReport .kv dd {
+  margin: 0;
+  font-size: 14px;
+}
+#landReport .kv small {
+  color: var(--muted);
+}
+
+/* tables */
+#landReport .tb {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 4px 0 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+#landReport .tb th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+}
+#landReport .tb td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+#landReport .tb tr:last-child td {
+  border-bottom: 0;
+}
+#landReport .stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 18px 0 22px;
+}
+#landReport .stats div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+}
+#landReport .stats b {
+  display: block;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+#landReport .stats span {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#landReport .stats .sbad b {
+  color: var(--err);
+}
+#landReport .lead {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+  color: var(--ink);
+}
+#landReport .alert {
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--blue-text);
+  background: var(--tint);
+}
+#landReport .alert.good {
+  background: var(--surface);
+  border-left-color: var(--ink);
+}
+#landReport .alert.bad {
+  border-left-color: var(--err);
+  background: var(--surface);
+  color: var(--err);
+}
+#landReport .alert b {
+  font-weight: 400;
+}
+#landReport .row {
+  font-size: 14px;
+  margin: 6px 0;
+}
+#landReport .nc {
+  background: var(--soft);
+  border: 1px dashed var(--line);
+  padding: 16px 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+#landReport .nc b {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 6px;
+}
+#landReport .steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+  border-top: 1px solid var(--line);
+}
+#landReport .steps li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+#landReport .steps li::before {
+  content: counter(s, decimal-leading-zero);
+  font-family: var(--serif);
+  color: var(--blue-text);
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+
+/* sketch */
+#landReport .sk {
+  margin: 0;
+}
+#landReport .sk > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-height: 200px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+#landReport .sk figcaption {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+#landReport .sketch {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#landReport .sketch .bg {
+  fill: var(--surface);
+}
+#landReport .sketch .nb {
+  fill: var(--paper);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+#landReport .sketch .me {
+  fill: color-mix(in srgb, var(--blue) 18%, transparent);
+  stroke: var(--blue-text);
+  stroke-width: 2;
+}
+#landReport .sketch .lnb {
+  font: 10px var(--sans);
+  fill: var(--muted);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+#landReport .sketch .lme {
+  font: 600 14px var(--sans);
+  fill: var(--blue-text);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+#landReport .sketch .na {
+  fill: var(--ink);
+}
+#landReport .sketch .nt {
+  font: 600 10px var(--sans);
+  text-anchor: middle;
+  fill: var(--ink);
+}
+
+/* footer */
+#landReport .disc {
+  padding-top: 30px;
+}
+#landReport .disc .wm {
+  font-size: clamp(58px, 13vw, 150px);
+  line-height: 1.15;
+  letter-spacing: -0.075em;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+#landReport .disc p {
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 760px;
+  margin: 0;
+}
+#landReport .disc p b {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  #landReport .rbar {
+    height: 72px;
+  }
+  #landReport .hero,
+  #landReport .two {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  #landReport .bars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #landReport .bar,
+  #landReport .bar + .bar {
+    padding: 16px 14px 16px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 620px) {
+  #landReport .rbar {
+    height: 69px;
+    gap: 8px;
+  }
+  #landReport .ai {
+    display: none;
+  }
+  #landReport .btn {
+    padding: 9px 14px;
+    min-height: 40px;
+    font-size: 11px;
+  }
+  #landReport .facts,
+  #landReport .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #landReport .sh {
+    flex-wrap: wrap;
+  }
+  #landReport .sb {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  #landReport .tb {
+    display: block;
+    overflow-x: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #landReport * {
+    transition: none !important;
+  }
+}
+
+/* print / Save as PDF: only the report, always the light theme */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body.reportOpen > *:not(#landReport) {
+    display: none !important;
+  }
+  body.reportOpen #landReport {
+    position: static;
+    overflow: visible;
+    --paper: #f5f3ee;
+    --surface: #fffefa;
+    --soft: #eae8e1;
+    --ink: #20221f;
+    --muted: #64655f;
+    --line: #d6d5cd;
+    --blue-text: #304be0;
+    --tint: #e8ecff;
+    --err: #b1342b;
+  }
+  #landReport .noprint {
+    display: none !important;
+  }
+  #landReport .paper {
+    width: auto;
+    padding: 0;
+  }
+  #landReport .verdict,
+  #landReport .hero,
+  #landReport .toc,
+  #landReport tr,
+  #landReport li,
+  #landReport .stats,
+  #landReport .sh,
+  #landReport .sk {
+    break-inside: avoid;
+  }
+  #landReport .sh {
+    break-after: avoid;
+  }
+  /* A4 is narrow: keep the desktop layout instead of the mobile one */
+  #landReport .hero {
+    grid-template-columns: 1.6fr 0.62fr !important;
+    gap: 28px !important;
+    padding-bottom: 22px;
+  }
+  #landReport .hero h1 {
+    font-size: 40px;
+    margin: 8px 0 10px;
+  }
+  #landReport .intro {
+    margin-bottom: 16px;
+    font-size: 12px;
+  }
+  #landReport .facts {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+  #landReport .facts b {
+    font-size: 15px;
+  }
+  #landReport .score {
+    padding: 16px;
+  }
+  #landReport .score .sn {
+    font-size: 52px;
+  }
+  #landReport .bars {
+    grid-template-columns: repeat(5, 1fr) !important;
+  }
+  #landReport .bar {
+    padding: 12px 10px 14px 0 !important;
+    border-bottom: 0 !important;
+  }
+  #landReport .bar + .bar {
+    padding-left: 10px !important;
+    border-left: 1px solid var(--line) !important;
+  }
+  #landReport .bt b {
+    font-size: 18px;
+  }
+  #landReport .two {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px !important;
+  }
+  #landReport .stats {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+  #landReport .stats b {
+    font-size: 30px;
+  }
+  #landReport .verdict {
+    margin-top: 22px;
+    padding: 20px 22px;
+  }
+  #landReport .verdict h2 {
+    font-size: 26px;
+  }
+  #landReport .rsec {
+    padding: 24px 0;
+  }
+  #landReport .sh {
+    margin-bottom: 16px;
+  }
+  #landReport .st h2 {
+    font-size: 28px;
+  }
+  #landReport .tb {
+    font-size: 11px;
+  }
+  #landReport .tb td,
+  #landReport .tb th {
+    padding: 7px 8px;
+  }
+  #landReport .disc .wm {
+    font-size: 72px;
+  }
+  body {
+    font-size: 13px;
+  }
+  #landReport * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ---------- preview modal on the map page (Form / Field dialog) ---------- */
+#rModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  align-items: center;
+  justify-content: center;
+  background: #0c1420bf;
+  backdrop-filter: blur(5px);
+  font:
+    400 15px/1.65 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: #20221f;
+}
+#rModal .rm-box {
+  width: min(1070px, calc(100% - 36px));
+  height: 90svh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f3ee;
+  border: 1px solid #d6d5cd;
+  box-shadow: 0 30px 100px #0005;
+}
+#rModal .rm-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #d6d5cd;
+  background: #fffefa;
+}
+#rModal .rm-t {
+  margin-right: auto;
+  min-width: 0;
+}
+#rModal .rm-brand {
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -1.4px;
+  font-weight: 600;
+}
+#rModal .rm-brand span {
+  color: #304be0;
+}
+#rModal .rm-sub {
+  font-size: 12px;
+  color: #64655f;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#rModal .rm-eb {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+#rModal .rm-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #64655f;
+}
+#rModal .rm-ai.done {
+  color: #304be0;
+}
+#rModal .ic {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+#rModal .rm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid;
+  border-radius: 0;
+  font:
+    400 12px/1.5 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s;
+  white-space: nowrap;
+}
+#rModal .rm-btn:hover {
+  transform: translateY(-2px);
+}
+#rModal .rm-btn.blue {
+  background: #304be0;
+  border-color: #304be0;
+  color: #fff;
+}
+#rModal .rm-btn.line {
+  background: transparent;
+  border-color: #d6d5cd;
+  color: #20221f;
+}
+#rModal .rm-x {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #d6d5cd;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #20221f;
+}
+#rModal .rm-x:hover {
+  background: #eae8e1;
+}
+#rModal button:focus-visible {
+  outline: 3px solid #304be0;
+  outline-offset: 4px;
+}
+#rModal iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #f5f3ee;
+}
+body.rmOpen {
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  #rModal .rm-box {
+    width: 100%;
+    height: 100svh;
+    border: 0;
+  }
+  #rModal .rm-head {
+    flex-wrap: wrap;
+  }
+  #rModal .rm-ai {
+    display: none;
+  }
+  #rModal .rm-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rModal .rm-btn {
+    transition: none;
+  }
+}

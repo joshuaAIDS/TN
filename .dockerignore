@@ -1,0 +1,12 @@
+**/node_modules
+**/__pycache__
+**/.env
+backend/data
+backend/downloads
+backend/fetcher/downloads
+backend/fetcher/debug
+backend/.mock_downloads
+frontend/dist
+legacy
+*.zip
+.git

@@ -1,0 +1,2583 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PlotChoice — Land check by survey number (Tamil Nadu)</title>
+    <link
+      href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+      rel="stylesheet"
+    />
+    <link href="report.css" rel="stylesheet" />
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <style>
+      /* PlotChoice map – Form / Field design system (DESIGN.md v1.0) */
+      :root {
+        --paper: #f5f3ee;
+        --surface: #fffefa;
+        --soft: #eae8e1;
+        --ink: #20221f;
+        --muted: #64655f;
+        --line: #d6d5cd;
+        --blue: #304be0;
+        --blue-text: #304be0;
+        --tint: #e8ecff;
+        --err: #b1342b;
+        --header: rgba(245, 243, 238, 0.96);
+        --shadow: 0 18px 55px #20212012;
+        --sans: "Helvetica Neue", Arial, sans-serif;
+        --serif: Georgia, "Times New Roman", serif;
+        --hh: 64px;
+        --fh: 30px;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 15px/1.65 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection {
+        background: #c4d0ff;
+        color: #171a20;
+      }
+      em {
+        font-family: var(--serif);
+        font-weight: 400;
+        letter-spacing: -0.065em;
+        color: var(--blue-text);
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue-text);
+        outline-offset: 4px;
+      }
+      .ico {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .k,
+      .eyebrow {
+        font-size: 10px;
+        line-height: 1.6;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      #map {
+        position: absolute;
+        inset: var(--hh) 0 var(--fh) 0;
+      }
+
+      /* masthead */
+      header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--hh);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 clamp(16px, 2.2vw, 32px);
+        background: var(--header);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+        z-index: 5;
+      }
+      header h1 {
+        font-size: 26px;
+        line-height: 1;
+        letter-spacing: -1.6px;
+        font-weight: 600;
+        margin: 0;
+        white-space: nowrap;
+      }
+      header h1 span {
+        color: var(--blue);
+      }
+      header .tag {
+        min-height: 30px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 12px;
+        border-radius: 30px;
+        border: 1px solid var(--blue-text);
+        background: var(--tint);
+        color: var(--blue-text);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      header select,
+      header input {
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 0;
+        background: var(--surface);
+        color: var(--ink);
+        font: 400 14px var(--sans);
+      }
+      header select {
+        min-width: 170px;
+        cursor: pointer;
+      }
+      header .search {
+        margin-left: auto;
+        display: flex;
+        gap: 8px;
+        position: relative;
+      }
+      header button {
+        height: 42px;
+        padding: 0 21px;
+        border: 1px solid var(--blue);
+        border-radius: 0;
+        background: var(--blue);
+        color: #fff;
+        font: 400 12px var(--sans);
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      header button:hover {
+        transform: translateY(-2px);
+      }
+      header .hd-up {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+      }
+      header .hd-up .ico {
+        width: 16px;
+        height: 16px;
+      }
+      #vList {
+        position: absolute;
+        top: 48px;
+        left: 0;
+        width: 300px;
+        max-height: 320px;
+        overflow: auto;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        display: none;
+        font-size: 13px;
+        z-index: 6;
+      }
+      #vList div {
+        padding: 10px 12px;
+        cursor: pointer;
+        border-bottom: 1px solid var(--line);
+      }
+      #vList div:hover {
+        background: var(--tint);
+      }
+      #vList small {
+        color: var(--muted);
+      }
+
+      footer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: var(--fh);
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 0 clamp(16px, 2.2vw, 32px);
+        font-size: 11px;
+        color: var(--muted);
+        background: var(--paper);
+        border-top: 1px solid var(--line);
+        z-index: 5;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      footer #coords {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hint {
+        position: absolute;
+        top: calc(var(--hh) + 14px);
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: var(--paper);
+        padding: 9px 18px;
+        font-size: 12px;
+        z-index: 4;
+        box-shadow: 0 12px 50px #0005;
+        white-space: nowrap;
+      }
+
+      /* layers & tools */
+      #tools {
+        position: absolute;
+        top: calc(var(--hh) + 14px);
+        right: 14px;
+        width: 262px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        z-index: 4;
+        padding: 20px;
+        font-size: 13px;
+      }
+      #tools h3 {
+        margin: 0 0 14px;
+        font-size: 23px;
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 1.09;
+      }
+      .sec {
+        margin: 16px 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--line);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 0 13px;
+        line-height: 1;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: var(--surface);
+        color: var(--ink);
+        font: 400 11px var(--sans);
+        cursor: pointer;
+      }
+      .chip:hover {
+        background: var(--soft);
+      }
+      .chip.on {
+        background: var(--tint);
+        border-color: var(--blue-text);
+        color: var(--blue-text);
+      }
+      label.l {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 0;
+        cursor: pointer;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      label.l:last-child {
+        border-bottom: 0;
+      }
+      label.l input {
+        accent-color: var(--blue);
+        margin: 0;
+      }
+      .sw {
+        width: 18px;
+        height: 3px;
+        display: inline-block;
+        flex: none;
+      }
+
+      /* plot panel */
+      #info {
+        position: absolute;
+        top: calc(var(--hh) + 14px);
+        left: 14px;
+        bottom: calc(var(--fh) + 14px);
+        width: 440px;
+        max-width: calc(100vw - 28px);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        z-index: 4;
+        display: none;
+        overflow: auto;
+      }
+      #info .hd {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding: 16px 20px 14px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      #info .hd b {
+        font-size: 23px;
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 1.09;
+        white-space: nowrap;
+      }
+      #info .hd small {
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #info .hd .x {
+        margin-left: auto;
+        align-self: center;
+        width: 36px;
+        height: 36px;
+        flex: none;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      #info .hd .x:hover {
+        background: var(--soft);
+      }
+      #info .hd .x .ico {
+        width: 16px;
+        height: 16px;
+      }
+      #info .bd {
+        padding: 18px 20px 20px;
+        font-size: 13px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        border: 1px solid var(--line);
+        margin-bottom: 0;
+      }
+      .card {
+        padding: 12px 14px;
+      }
+      .card + .card {
+        border-left: 1px solid var(--line);
+      }
+      .card .v {
+        margin-top: 4px;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+      }
+      .card .c {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr 1fr;
+        gap: 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .grid .v {
+        margin-top: 4px;
+      }
+      .big {
+        font-size: 44px;
+        line-height: 1;
+        letter-spacing: -0.06em;
+        color: var(--blue-text);
+      }
+      .row {
+        margin: 0;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .row b {
+        font-weight: 400;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-right: 6px;
+      }
+      .nb span[data-s] {
+        display: inline-flex;
+        align-items: center;
+        min-height: 26px;
+        padding: 0 10px;
+        margin: 4px 4px 0 0;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        font-size: 12px;
+        cursor: pointer;
+        background: var(--surface);
+      }
+      .nb span[data-s]:hover {
+        background: var(--tint);
+        border-color: var(--blue-text);
+        color: var(--blue-text);
+      }
+      .rw {
+        margin-top: 16px;
+        padding: 14px 16px;
+        font-size: 13px;
+        line-height: 1.6;
+        border: 1px solid var(--line);
+        border-left: 2px solid var(--ink);
+        background: var(--surface);
+      }
+      .rw.corridor {
+        background: var(--tint);
+        border-left-color: var(--blue-text);
+      }
+      .rw.notified {
+        border-left-color: var(--err);
+      }
+      .rw b.t {
+        display: block;
+        font-weight: 400;
+        font-size: 17px;
+        letter-spacing: -0.03em;
+        line-height: 1.35;
+        margin-bottom: 4px;
+      }
+      .rw.corridor b.t {
+        color: var(--blue-text);
+      }
+      .rw.notified b.t {
+        color: var(--err);
+      }
+      .rw .m {
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 6px;
+      }
+      .rw.inside {
+        border-left-color: var(--err);
+      }
+      .rw.inside b.t {
+        color: var(--err);
+      }
+      .rw.near {
+        background: var(--tint);
+        border-left-color: var(--blue-text);
+      }
+      .rw.near b.t {
+        color: var(--blue-text);
+      }
+      .rw.small b.t {
+        font-size: 15px;
+      }
+      .actions-title {
+        margin: 22px 0 12px;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+      .act {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 96px;
+        padding: 14px 6px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+        opacity: 0.55;
+      }
+      .act .ic {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        color: var(--ink);
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .act.ready {
+        opacity: 1;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .act.ready:hover {
+        background: var(--soft);
+      }
+      .act.ready:hover .ic {
+        transform: translateY(-2px);
+      }
+      .act.on {
+        opacity: 1;
+        color: var(--ink);
+      }
+      .act.on.warn .ic {
+        background: var(--tint);
+        border-color: var(--blue-text);
+        color: var(--blue-text);
+      }
+      .act.on.bad .ic {
+        border-color: var(--err);
+        color: var(--err);
+      }
+      .act.on.good .ic {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+      }
+      .act#actReport .ic {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+      }
+      .note {
+        margin-top: 16px;
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .maplibregl-ctrl-attrib {
+        font-size: 10px;
+      }
+      .maplibregl-ctrl-group {
+        border-radius: 0 !important;
+        box-shadow: var(--shadow) !important;
+        border: 1px solid var(--line);
+      }
+
+      /* document dialogs (Patta / FMB / EC) */
+      #docModal {
+        position: fixed;
+        inset: 0;
+        background: #0c1420bf;
+        backdrop-filter: blur(5px);
+        z-index: 20;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      #docModal .box {
+        background: var(--paper);
+        width: 760px;
+        max-width: calc(100vw - 36px);
+        max-height: 90svh;
+        overflow: auto;
+        border: 1px solid var(--line);
+        box-shadow: 0 30px 100px #0005;
+      }
+      #docModal .hd {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        padding: 16px 22px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      #docModal .hd b {
+        font-size: 23px;
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 1.09;
+      }
+      #docClose {
+        margin-left: auto;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      #docClose:hover {
+        background: var(--soft);
+      }
+      #docClose .ico {
+        width: 16px;
+        height: 16px;
+      }
+      #docBody {
+        padding: 20px 22px 24px;
+        font-size: 14px;
+      }
+      #docBody label {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 11px;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+      #docBody label.inl {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        margin-left: 16px;
+        font-size: 13px;
+      }
+      #docBody select,
+      #docBody input:not([type="radio"]):not([type="checkbox"]) {
+        min-height: 47px;
+        padding: 12px 13px;
+        border: 1px solid var(--line);
+        border-radius: 0;
+        background: var(--surface);
+        color: var(--ink);
+        font: 400 14px var(--sans);
+        min-width: 0;
+        width: 100%;
+      }
+      #docBody input[type="radio"] {
+        accent-color: var(--blue);
+      }
+      #docBody select.auto {
+        border-color: var(--blue-text);
+        background: var(--tint);
+      }
+      .dgrid3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin: 16px 0;
+      }
+      .dgrid4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin: 16px 0;
+      }
+      .drow {
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+        margin: 16px 0;
+        flex-wrap: wrap;
+      }
+      .drow b {
+        font-weight: 400;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .dparcel,
+      .xloc {
+        background: var(--tint);
+        border: 1px solid var(--line);
+        border-left: 2px solid var(--blue-text);
+        padding: 12px 16px;
+        margin: 0 0 6px;
+        font-size: 14px;
+      }
+      .dparcel b,
+      .xloc b {
+        font-weight: 600;
+      }
+      .xloc .dhint {
+        display: block;
+        margin-top: 2px;
+      }
+      .dhint {
+        color: var(--muted);
+        font-size: 11px;
+        margin: 6px 0;
+        line-height: 1.6;
+      }
+      .dhint a {
+        color: var(--blue-text);
+      }
+      .dbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 13px 21px;
+        margin-top: 8px;
+        border: 1px solid var(--blue);
+        border-radius: 0;
+        background: var(--blue);
+        color: #fff;
+        font: 400 12px/1.5 var(--sans);
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.2s;
+      }
+      .dbtn:hover:not(:disabled) {
+        transform: translateY(-2px);
+      }
+      .dbtn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .dbtn.link {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+        margin: 12px 0 4px;
+      }
+      .dstatus {
+        margin: 14px 0;
+        min-height: 20px;
+        font-size: 13px;
+      }
+      .derr {
+        color: var(--err);
+      }
+      .dok {
+        color: var(--blue-text);
+      }
+      .dstatus.err {
+        color: var(--err);
+      }
+      .dtab {
+        border-collapse: collapse;
+        margin: 12px 0;
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+      .dtab th,
+      .dtab td {
+        border-bottom: 1px solid var(--line);
+        padding: 9px 10px;
+        text-align: left;
+        font-size: 13px;
+        vertical-align: top;
+      }
+      .dtab th {
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .dframe {
+        width: 100%;
+        height: 220px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      details summary {
+        cursor: pointer;
+        font-size: 12px;
+        color: var(--blue-text);
+        margin: 10px 0;
+      }
+      #eCap {
+        height: 48px;
+        border: 1px solid var(--line);
+      }
+      .spin {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border: 1.6px solid var(--muted);
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: sp 0.8s linear infinite;
+        vertical-align: -1px;
+        margin-right: 6px;
+      }
+      @keyframes sp {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .ecnil,
+      .loanbox {
+        margin: 14px 0;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-left: 2px solid var(--ink);
+        background: var(--surface);
+        line-height: 1.6;
+      }
+      .loanbox.bad {
+        border-left-color: var(--err);
+      }
+      .loanbox.bad > b {
+        color: var(--err);
+      }
+      .loanbox > b,
+      .ecnil > b {
+        font-weight: 400;
+        font-size: 17px;
+        letter-spacing: -0.03em;
+      }
+      .loanbox .m {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .ltab td.open {
+        color: var(--err);
+      }
+      .ltab td.closed {
+        color: var(--ink);
+      }
+      .ecbtns {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .rprun {
+        background: var(--tint);
+        border: 1px solid var(--line);
+        border-left: 2px solid var(--blue-text);
+        padding: 12px 16px;
+        margin: 10px 0;
+        font-size: 13px;
+      }
+      .rprun b {
+        display: block;
+        font-weight: 600;
+      }
+      .rprun a {
+        color: var(--blue-text);
+        font-size: 12px;
+      }
+      .ecview {
+        width: 100%;
+        height: 60vh;
+        border: 1px solid var(--line);
+        margin: 12px 0;
+        background: var(--surface);
+      }
+      .ecshot {
+        width: 100%;
+        border: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      .ectext {
+        white-space: pre-wrap;
+        max-height: 50vh;
+        overflow: auto;
+        font-size: 12px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 12px;
+      }
+
+      .udrop {
+        display: flex;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 14px !important;
+        flex-wrap: wrap;
+        margin: 14px 0 6px;
+        padding: 22px;
+        border: 1px dashed var(--line);
+        background: var(--soft);
+        cursor: pointer;
+        font-size: 14px !important;
+      }
+      .udrop.over {
+        border-color: var(--blue-text);
+        background: var(--tint);
+      }
+      .udrop .ico {
+        color: var(--blue-text);
+      }
+      .udrop b {
+        font-weight: 600;
+      }
+      .udrop small {
+        flex-basis: 100%;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .udrop input[type="file"] {
+        flex-basis: 100%;
+        min-height: 0 !important;
+        padding: 6px 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        font-size: 12px !important;
+      }
+      @media (max-width: 900px) {
+        header .tag,
+        header select {
+          display: none;
+        }
+        #tools {
+          display: none;
+        }
+        #info {
+          width: auto;
+          right: 14px;
+        }
+      }
+      @media (max-width: 620px) {
+        :root {
+          --hh: auto;
+        }
+        header .hd-up {
+          width: 100%;
+          justify-content: center;
+        }
+        header {
+          position: static;
+          flex-wrap: wrap;
+          height: auto;
+          padding: 10px 16px;
+        }
+        header .search {
+          margin-left: 0;
+          width: 100%;
+        }
+        header input {
+          font-size: 16px;
+          flex: 1;
+          min-width: 0;
+        }
+        #map {
+          top: 112px;
+        }
+        #info {
+          top: auto;
+          left: 0;
+          right: 0;
+          bottom: var(--fh);
+          max-height: 62vh;
+          max-width: none;
+        }
+        .dgrid3,
+        .dgrid4 {
+          grid-template-columns: 1fr;
+        }
+        #docBody select,
+        #docBody input:not([type="radio"]):not([type="checkbox"]) {
+          font-size: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Plot<span>Choice</span></h1>
+      <span class="tag" id="dTag">DEMO</span>
+      <select
+        id="dSel"
+        title="Go to district"
+        aria-label="Go to district"
+      ></select>
+      <form class="search" id="searchForm" autocomplete="off">
+        <input
+          id="qVillage"
+          placeholder="Village (type to search)"
+          aria-label="Village"
+          style="width: 250px"
+        />
+        <div id="vList"></div>
+        <input
+          id="qSurvey"
+          placeholder="Survey no."
+          aria-label="Survey number"
+          style="width: 120px"
+        />
+        <button type="submit">Find</button>
+      </form>
+      <button
+        type="button"
+        class="hd-up"
+        id="hdUpload"
+        title="Upload an EC or Patta: PlotChoice finds the plot and prepares the report"
+      >
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 16V4M6 9l6-6 6 6M5 20h14" /></svg
+        >Upload EC / Patta
+      </button>
+    </header>
+
+    <div id="map"></div>
+    <div class="hint" id="hint">Click on the map to know more details</div>
+
+    <div id="tools">
+      <h3>Layers and <em>tools</em></h3>
+      <div class="sec">Basemaps</div>
+      <div class="chips" id="basemaps"></div>
+      <div class="sec">Layers</div>
+      <label class="l"
+        ><input type="checkbox" data-layer="village" checked /><span
+          class="sw"
+          style="background: #c6ff00"
+        ></span
+        >Village boundary</label
+      >
+      <label class="l"
+        ><input type="checkbox" data-layer="survey" checked /><span
+          class="sw"
+          style="background: #ff1493"
+        ></span
+        >Survey boundary</label
+      >
+      <label class="l"
+        ><input type="checkbox" data-layer="roads" checked /><span
+          class="sw"
+          style="background: #ff6d00; height: 8px; opacity: 0.6"
+        ></span
+        >Road widening (NH 60 m corridor)</label
+      >
+      <label class="l"
+        ><input type="checkbox" data-layer="tasmac" checked /><span
+          class="sw"
+          style="
+            background: #7b1fa2;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin: 0 4px;
+          "
+        ></span
+        >TASMAC shops (zoom in)</label
+      >
+      <label class="l"
+        ><input type="checkbox" data-layer="labels" checked /><span
+          class="sw"
+          style="background: #ff6d00"
+        ></span
+        >Survey numbers / village names</label
+      >
+    </div>
+
+    <div id="info">
+      <div class="hd">
+        <b>Land <em>parcel</em></b
+        ><small id="iCoord"></small
+        ><span
+          class="x"
+          id="iClose"
+          role="button"
+          tabindex="0"
+          aria-label="Close"
+          ><svg class="ico" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6 6 18" /></svg
+        ></span>
+      </div>
+      <div class="bd">
+        <div class="cards">
+          <div class="card">
+            <div class="k">District</div>
+            <div class="v" id="iDist"></div>
+            <div class="c" id="iDistC"></div>
+          </div>
+          <div class="card">
+            <div class="k">Taluk</div>
+            <div class="v" id="iTaluk"></div>
+            <div class="c" id="iTalukC"></div>
+          </div>
+          <div class="card">
+            <div class="k">Village</div>
+            <div class="v" id="iVill"></div>
+            <div class="c" id="iVillC"></div>
+          </div>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="k">Survey Number</div>
+            <div class="v big" id="iSurvey"></div>
+          </div>
+          <div>
+            <div class="k">Sub div</div>
+            <div class="v" id="iSub"></div>
+          </div>
+          <div>
+            <div class="k">Centroid</div>
+            <div class="v" id="iCen" style="font-size: 12px"></div>
+          </div>
+        </div>
+        <div class="row">
+          <b>Area (from boundary)</b> <span id="iArea"></span>
+        </div>
+        <div class="row nb">
+          <b>Adjoining surveys</b> <span id="iNb"></span>
+        </div>
+        <div class="rw" id="iRW"></div>
+        <div class="rw small" id="iWater" style="display: none"></div>
+        <div class="rw small" id="iGW" style="display: none"></div>
+        <div class="rw small" id="iPower" style="display: none"></div>
+        <div class="rw small" id="iBurial" style="display: none"></div>
+<<<<<<< HEAD
+        <div class="rw small" id="iNearby" style="display: none"></div>
+=======
+        <div class="rw small" id="iTasmac" style="display: none"></div>
+>>>>>>> f0c3deb719364452b4295dc2df01226e6fd09b10
+        <div class="actions-title">Documents and checks</div>
+        <div class="actions">
+          <div
+            class="act ready"
+            id="actTngis"
+            title="Patta, FMB, ULPIN and guideline value from your TNGIS GI Viewer login (no OTP)"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" />
+                <path d="M9 3v15M15 6v15" />
+              </svg>
+            </div>
+            Patta + FMB (TNGIS)
+          </div>
+          <div
+            class="act ready"
+            id="actGV"
+            title="Guideline value from tnreginet (no captcha)"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 4h10M7 9h10M9 4c5 0 5 10-1 10l7 6" />
+              </svg>
+            </div>
+            Guideline value
+          </div>
+          <div
+            class="act ready"
+            id="actPatta"
+            title="Fetch Patta / Chitta (OTP)"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 3h7l4 4v14H7z" />
+                <path d="M14 3v4h4M10 12h5M10 16h5" />
+              </svg>
+            </div>
+            Patta / Chitta
+          </div>
+          <div class="act ready" id="actFMB" title="Fetch FMB sketch (OTP)">
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 16 16 4l4 4L8 20z" />
+                <path d="M8 12l2 2M11 9l2 2M14 6l2 2" />
+              </svg>
+            </div>
+            FMB sketch
+          </div>
+          <div
+            class="act ready"
+            id="actAReg"
+            title="A-Register: private, government, temple or water-body land (OTP)"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5h16v14H4z" />
+                <path d="M4 9h16M9 9v10M12 13h5M12 16h5" />
+              </svg>
+            </div>
+            <span id="actARegTxt">Land type</span>
+          </div>
+          <div
+            class="act ready"
+            id="actTslr"
+            title="TSLR extract for town / city land: Chennai, municipalities (OTP)"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 21h18M5 21V9l4-3v15M9 21V4h6v17M15 21V10h4v11" />
+                <path d="M11 8h2M11 12h2M11 16h2" />
+              </svg>
+            </div>
+            TSLR (town)
+          </div>
+          <div
+            class="act ready"
+            id="actWaqf"
+            title="Is this survey in the Tamil Nadu Waqf Board's lands list? (captcha)"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 21h16M6 21V11a6 6 0 0 1 12 0v10M12 5V2M10 21v-5h4v5"
+                />
+              </svg>
+            </div>
+            <span id="actWaqfTxt">Waqf land</span>
+          </div>
+          <div class="act ready" id="actEC" title="Fetch EC (captcha)">
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 3h14v18H5z" />
+                <path d="M9 8h6M9 12h6M9 16h3" />
+              </svg>
+            </div>
+            EC
+          </div>
+          <div
+            class="act ready"
+            id="actLoan"
+            title="Fetch the EC and check it for loans"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M9 9h6M9 12h6M11 9c3 0 3 6-2 6l5 3" />
+              </svg>
+            </div>
+            <span id="actLoanTxt">Loans in EC</span>
+          </div>
+          <div class="act" id="actRW">
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 3 5 21M16 3l3 18M12 4v3M12 10v3M12 16v3" />
+              </svg>
+            </div>
+            Road widening
+          </div>
+          <div
+            class="act"
+            id="actWater"
+            title="Water bodies on or next to this survey (map check)"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" />
+              </svg>
+            </div>
+            Water body
+          </div>
+          <div
+            class="act"
+            id="actGW"
+            title="Groundwater depth from the nearest CGWB wells"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 8h16M12 8v12M9 17l3 3 3-3M7 4h10" />
+              </svg>
+            </div>
+            Groundwater
+          </div>
+          <div
+            class="act"
+            id="actPower"
+            title="HT power lines over or near this survey (map check)"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2 8 22M12 2l4 20M7 7h10M6 12h12M9.5 17h5" />
+              </svg>
+            </div>
+            HT power line
+          </div>
+          <div
+            class="act"
+            id="actBurial"
+            title="Burial ground on or near this survey (map check)"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v18M7 8h10M5 21h14" />
+              </svg>
+            </div>
+            Burial ground
+          </div>
+          <div
+            class="act"
+<<<<<<< HEAD
+            id="actNearby"
+            title="Schools, hospitals, transport, IT parks, landfills near this survey"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="10" r="3" />
+                <path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z" />
+              </svg>
+            </div>
+            Nearby
+=======
+            id="actTasmac"
+            title="Distance from this survey to the nearest TASMAC shops (map check)"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z" />
+                <path d="M8 13h8" />
+              </svg>
+            </div>
+            TASMAC shop
+>>>>>>> f0c3deb719364452b4295dc2df01226e6fd09b10
+          </div>
+          <div
+            class="act ready"
+            id="actUpload"
+            title="Upload an EC or Patta you already have"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V4M6 9l6-6 6 6M5 20h14" />
+              </svg>
+            </div>
+            Upload EC / Patta
+          </div>
+          <div
+            class="act ready"
+            id="actReport"
+            title="Prepare the full land report"
+            onclick="LandReport.open()"
+          >
+            <div class="ic">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"
+                />
+              </svg>
+            </div>
+            Land report
+          </div>
+        </div>
+        <div class="note">
+          Boundaries are an investigative aid, not legal proof. Area is computed
+          from the digital boundary and may differ from the recorded extent.
+        </div>
+      </div>
+    </div>
+
+    <div id="docModal">
+      <div class="box">
+        <div class="hd">
+          <b id="docTitle"></b
+          ><span id="docClose" role="button" tabindex="0" aria-label="Close"
+            ><svg class="ico" viewBox="0 0 24 24">
+              <path d="M6 6l12 12M18 6 6 18" /></svg
+          ></span>
+        </div>
+        <div id="docBody"></div>
+      </div>
+    </div>
+
+    <footer>
+      <span id="coords">—</span>
+      <span id="srcName"></span>
+      <span id="status"></span>
+    </footer>
+
+    <script src="data-source.js"></script>
+    <script src="docs.js"></script>
+    <script src="report.js"></script>
+    <script>
+      const DS = window.DATA_SOURCE;
+      const $ = (id) => document.getElementById(id);
+      const empty = { type: "FeatureCollection", features: [] };
+<<<<<<< HEAD
+      const SURVEY_MIN_ZOOM = 13; // plot outlines from here; survey numbers from 15.5
+=======
+      const SURVEY_MIN_ZOOM = 14.5;
+      const TASMAC_MIN_ZOOM = 11; // TASMAC shop points are drawn from this zoom
+>>>>>>> f0c3deb719364452b4295dc2df01226e6fd09b10
+
+      const BASEMAPS = {
+        "Street Map": {
+          tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+          attribution: "© OpenStreetMap contributors",
+          maxzoom: 19,
+        },
+        Satellite: {
+          tiles: [
+            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          ],
+          attribution: "Imagery © Esri, Maxar, Earthstar Geographics",
+          maxzoom: 19,
+        },
+        Terrain: {
+          tiles: ["https://a.tile.opentopomap.org/{z}/{x}/{y}.png"],
+          attribution: "© OpenTopoMap (CC-BY-SA)",
+          maxzoom: 17,
+        },
+        "No Map": null,
+      };
+
+      const map = new maplibregl.Map({
+        container: "map",
+        center: [78.4, 10.85], // whole of Tamil Nadu; refined from the server's data once it answers
+        zoom: 6.3,
+        maxZoom: 20,
+        style: {
+          version: 8,
+          glyphs: "https://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
+          sources: {},
+          layers: [
+            {
+              id: "bg",
+              type: "background",
+              paint: { "background-color": "#e9ece8" },
+            },
+          ],
+        },
+      });
+      map.addControl(
+        new maplibregl.NavigationControl({ visualizePitch: true }),
+        "bottom-left",
+      );
+      map.addControl(
+        new maplibregl.ScaleControl({ unit: "metric" }),
+        "bottom-right",
+      );
+
+      function setBasemap(name) {
+        if (map.getLayer("basemap")) map.removeLayer("basemap");
+        if (map.getSource("basemap")) map.removeSource("basemap");
+        const b = BASEMAPS[name];
+        if (b) {
+          map.addSource("basemap", { type: "raster", tileSize: 256, ...b });
+          map.addLayer(
+            { id: "basemap", type: "raster", source: "basemap" },
+            "village-fill",
+          );
+        }
+        document
+          .querySelectorAll("#basemaps .chip")
+          .forEach((c) => c.classList.toggle("on", c.dataset.name === name));
+      }
+      Object.keys(BASEMAPS).forEach((n) => {
+        const c = document.createElement("span");
+        c.className = "chip";
+        c.textContent = n;
+        c.dataset.name = n;
+        c.onclick = () => setBasemap(n);
+        $("basemaps").appendChild(c);
+      });
+
+      const LAYER_GROUPS = {
+        village: ["village-line"],
+        survey: ["survey-line"],
+        labels: ["survey-label", "village-label", "highway-label"],
+        tasmac: ["tasmac-dot", "tasmac-label"],
+        roads: [
+          "corridor-fill",
+          "corridor-line",
+          "highway-line",
+          "rw-parcel-fill",
+        ],
+      };
+
+      map.on("load", async () => {
+        map.addSource("villages", { type: "geojson", data: empty }); // filled for the view by loadVillages()
+        map.addSource("surveys", { type: "geojson", data: empty });
+        // labels use separate sources so a font/CDN failure can never hide the boundaries
+        map.addSource("survey-labels", { type: "geojson", data: empty });
+        map.addSource("village-labels", { type: "geojson", data: empty });
+        map.addSource("selected", { type: "geojson", data: empty });
+
+        map.addLayer({
+          id: "village-fill",
+          type: "fill",
+          source: "villages",
+          paint: { "fill-color": "#000", "fill-opacity": 0.01 },
+        });
+        map.addLayer({
+          id: "survey-line",
+          type: "line",
+          source: "surveys",
+          minzoom: SURVEY_MIN_ZOOM,
+          paint: {
+            "line-color": "#ff1493",
+            "line-width": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              13,
+              0.4,
+              14.5,
+              0.8,
+              18,
+              2.2,
+            ],
+          },
+        });
+        map.addLayer({
+          id: "village-line",
+          type: "line",
+          source: "villages",
+          paint: {
+            "line-color": [
+              "case",
+              ["==", ["get", "kind"], "district"],
+              "#b71c1c",
+              "#c6ff00",
+            ], // districts red, villages green
+            "line-width": [
+              "case",
+              ["==", ["get", "kind"], "district"],
+              2.6,
+              ["interpolate", ["linear"], ["zoom"], 9, 1, 14, 2.5, 18, 4.5],
+            ],
+          },
+        });
+        map.addLayer({
+          id: "selected-fill",
+          type: "fill",
+          source: "selected",
+          paint: { "fill-color": "#00e5ff", "fill-opacity": 0.18 },
+        });
+        map.addLayer({
+          id: "selected-line",
+          type: "line",
+          source: "selected",
+          paint: { "line-color": "#00e5ff", "line-width": 4 },
+        });
+        map.addLayer({
+          id: "survey-label",
+          type: "symbol",
+          source: "survey-labels",
+          minzoom: 15.5,
+          layout: {
+            "text-field": ["get", "s"],
+            "text-font": ["Open Sans Bold"],
+            "text-size": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              15.5,
+              11,
+              19,
+              18,
+            ],
+          },
+          paint: {
+            "text-color": "#d50000",
+            "text-halo-color": "#ffeb3b",
+            "text-halo-width": 1.4,
+          },
+        });
+        map.addLayer({
+          id: "village-label",
+          type: "symbol",
+          source: "village-labels",
+          maxzoom: 15.5,
+          layout: {
+            "text-field": ["get", "name"],
+            "text-font": ["Open Sans Bold"],
+            "text-size": 13,
+          },
+          paint: {
+            "text-color": "#ffffff",
+            "text-halo-color": "#1b5e20",
+            "text-halo-width": 1.6,
+          },
+        });
+
+        // road widening layers
+        try {
+          const rd = await fetch("/api/roads").then((r) => r.json());
+          map.addSource("corridors", { type: "geojson", data: rd.corridors });
+          map.addSource("highways", { type: "geojson", data: rd.highways });
+          map.addSource("highway-labels", {
+            type: "geojson",
+            data: rd.highways,
+          });
+          map.addLayer(
+            {
+              id: "corridor-fill",
+              type: "fill",
+              source: "corridors",
+              paint: { "fill-color": "#ff6d00", "fill-opacity": 0.18 },
+            },
+            "survey-line",
+          );
+          map.addLayer(
+            {
+              id: "corridor-line",
+              type: "line",
+              source: "corridors",
+              paint: {
+                "line-color": "#ff6d00",
+                "line-width": 1.2,
+                "line-dasharray": [2, 2],
+              },
+            },
+            "survey-line",
+          );
+          map.addLayer(
+            {
+              id: "rw-parcel-fill",
+              type: "fill",
+              source: "surveys",
+              filter: [">=", ["get", "rw"], 1],
+              paint: {
+                "fill-color": ["match", ["get", "rw"], 2, "#c62828", "#ef6c00"],
+                "fill-opacity": 0.35,
+              },
+            },
+            "survey-line",
+          );
+          map.addLayer(
+            {
+              id: "highway-line",
+              type: "line",
+              source: "highways",
+              paint: {
+                "line-color": "#ffab00",
+                "line-width": [
+                  "interpolate",
+                  ["linear"],
+                  ["zoom"],
+                  9,
+                  2,
+                  16,
+                  4,
+                ],
+              },
+            },
+            "village-line",
+          );
+          map.addLayer({
+            id: "highway-label",
+            type: "symbol",
+            source: "highway-labels",
+            layout: {
+              "symbol-placement": "line",
+              "text-field": ["get", "name"],
+              "text-font": ["Open Sans Bold"],
+              "text-size": 12,
+            },
+            paint: {
+              "text-color": "#4e2600",
+              "text-halo-color": "#ffd180",
+              "text-halo-width": 2,
+            },
+          });
+        } catch (e) {
+          console.warn("roads layer", e);
+        }
+
+        // TASMAC shops: points in view, and the line from the selected plot to its nearest operating shop. They sit just under the text labels. A failure here must never stop the map.
+        try {
+          // Text labels get their own copy of the data, as the survey labels do: when the font server cannot be reached, a source that feeds a text layer fails to load, and the dots and lines must not depend on that.
+          map.addSource("tasmac", { type: "geojson", data: empty });
+          map.addSource("tasmac-labels", { type: "geojson", data: empty });
+          map.addSource("tasmac-link", { type: "geojson", data: empty });
+          map.addSource("tasmac-link-labels", { type: "geojson", data: empty });
+          map.addLayer(
+            {
+              id: "tasmac-dot",
+              type: "circle",
+              source: "tasmac",
+              minzoom: TASMAC_MIN_ZOOM,
+              paint: {
+                "circle-radius": [
+                  "interpolate",
+                  ["linear"],
+                  ["zoom"],
+                  11,
+                  3,
+                  15,
+                  5.5,
+                  18,
+                  8,
+                ],
+                // purple = trading, grey = closed / not trading / unknown; faded = position in doubt
+                "circle-color": [
+                  "match",
+                  ["get", "status"],
+                  "trading",
+                  "#7b1fa2",
+                  "#9e9e9e",
+                ],
+                "circle-opacity": [
+                  "case",
+                  ["==", ["get", "conf"], "ok"],
+                  0.95,
+                  0.5,
+                ],
+                "circle-stroke-color": "#ffffff",
+                "circle-stroke-width": 1.4,
+              },
+            },
+            "survey-label",
+          );
+          map.addLayer(
+            {
+              id: "tasmac-label",
+              type: "symbol",
+              source: "tasmac-labels",
+              minzoom: 15.5,
+              layout: {
+                "text-field": ["concat", "TASMAC ", ["get", "no"]],
+                "text-font": ["Open Sans Bold"],
+                "text-size": 11,
+                "text-offset": [0, 1.3],
+                "text-anchor": "top",
+              },
+              paint: {
+                "text-color": "#4a148c",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1.6,
+              },
+            },
+            "survey-label",
+          );
+          map.addLayer(
+            {
+              id: "tasmac-link-line",
+              type: "line",
+              source: "tasmac-link",
+              filter: ["==", ["geometry-type"], "LineString"],
+              paint: {
+                "line-color": "#7b1fa2",
+                "line-width": 2.5,
+                "line-dasharray": [2, 1.5],
+              },
+            },
+            "survey-label",
+          );
+          map.addLayer(
+            {
+              id: "tasmac-link-dot",
+              type: "circle",
+              source: "tasmac-link",
+              filter: ["==", ["geometry-type"], "Point"],
+              paint: {
+                "circle-radius": 8,
+                "circle-color": "#7b1fa2",
+                "circle-stroke-color": "#ffffff",
+                "circle-stroke-width": 2.5,
+              },
+            },
+            "survey-label",
+          );
+          map.addLayer(
+            {
+              id: "tasmac-link-label",
+              type: "symbol",
+              source: "tasmac-link-labels",
+              filter: ["==", ["geometry-type"], "LineString"],
+              layout: {
+                "symbol-placement": "line-center",
+                "text-field": ["get", "d"],
+                "text-font": ["Open Sans Bold"],
+                "text-size": 13,
+                "text-offset": [0, -0.8],
+              },
+              paint: {
+                "text-color": "#4a148c",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 2,
+              },
+            },
+            "survey-label",
+          );
+        } catch (e) {
+          console.warn("tasmac layer", e);
+        }
+
+        setBasemap("Satellite");
+        try {
+          const m = await DS.meta();
+          $("srcName").textContent =
+            `Data: ${m.source} · ${m.parcels.toLocaleString()} survey parcels · ${m.villages} villages`;
+          const ds = m.districts || [];
+          $("dTag").textContent =
+            "DEMO · " +
+            (ds.length > 3
+              ? `${ds.length} districts`
+              : ds.map((d) => d.name).join(", "));
+          $("dSel").innerHTML =
+            `<option value="">Go to district…</option>` +
+            ds
+              .map((d, i) => `<option value="${i}">${d.name}</option>`)
+              .join("");
+          $("dSel").onchange = () => {
+            const d = ds[$("dSel").value];
+            if (d)
+              map.fitBounds(
+                [
+                  [d.bbox[0], d.bbox[1]],
+                  [d.bbox[2], d.bbox[3]],
+                ],
+                { padding: 30 },
+              );
+          };
+          // start view: everything that is loaded (all of Tamil Nadu in statewide mode)
+          if (m.bbox)
+            map.fitBounds(
+              [
+                [m.bbox[0], m.bbox[1]],
+                [m.bbox[2], m.bbox[3]],
+              ],
+              { padding: 30, duration: 0 },
+            );
+        } catch (e) {
+          $("srcName").textContent =
+            "⚠ API not reachable — run: python3 server.py";
+        }
+        loadVillages();
+        loadSurveys();
+        loadTasmac();
+      });
+
+      // village outlines for the current view (statewide: only what's on screen; district outlines when zoomed out)
+      let vReq = 0,
+        vLoaded = null;
+      async function loadVillages() {
+        const b = map.getBounds(),
+          z = map.getZoom();
+        const view = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+        const level = z < 9 ? "district" : "village";
+        if (
+          vLoaded &&
+          vLoaded.level === level &&
+          view[0] >= vLoaded.box[0] &&
+          view[1] >= vLoaded.box[1] &&
+          view[2] <= vLoaded.box[2] &&
+          view[3] <= vLoaded.box[3]
+        )
+          return;
+        const padX = (view[2] - view[0]) * 0.6,
+          padY = (view[3] - view[1]) * 0.6;
+        const box = [
+          view[0] - padX,
+          view[1] - padY,
+          view[2] + padX,
+          view[3] + padY,
+        ];
+        const id = ++vReq;
+        try {
+          const fc = await DS.villagesInView(box, z);
+          if (id !== vReq) return;
+          vLoaded = {
+            box: level === "district" ? [-180, -90, 180, 90] : box,
+            level,
+          };
+          map.getSource("villages").setData(fc);
+          map.getSource("village-labels").setData(fc);
+        } catch (e) {
+          console.warn("villages", e);
+        }
+      }
+
+      // survey polygons for the current view
+      let reqId = 0;
+      async function loadSurveys() {
+        if (map.getZoom() < SURVEY_MIN_ZOOM) {
+          loaded = null;
+          map.getSource("surveys").setData(empty);
+          map.getSource("survey-labels").setData(empty);
+          $("hint").textContent = "Zoom in to see survey plots";
+          return;
+        }
+        const z = map.getZoom();
+        $("hint").textContent =
+          z < 15.5
+            ? "Zoom in for survey numbers · click a plot for details"
+            : "Click on the map to know more details";
+        const b = map.getBounds();
+        const view = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+        // already have parcels for this view (we load a margin around it): no new request
+        // (zoomed-out data has lighter outlines, so reload when crossing into the detailed zoom)
+        const detail = z >= 14.5;
+        if (
+          loaded &&
+          !loaded.truncated &&
+          loaded.detail === detail &&
+          view[0] >= loaded.box[0] &&
+          view[1] >= loaded.box[1] &&
+          view[2] <= loaded.box[2] &&
+          view[3] <= loaded.box[3]
+        )
+          return;
+        const pad = detail ? 0.5 : 0.12; // smaller margin when zoomed out: far more plots per screen
+        const padX = (view[2] - view[0]) * pad,
+          padY = (view[3] - view[1]) * pad;
+        const box = [
+          view[0] - padX,
+          view[1] - padY,
+          view[2] + padX,
+          view[3] + padY,
+        ];
+        const id = ++reqId;
+        $("status").textContent = "loading…";
+        try {
+          const fc = await DS.parcelsInView(box, z);
+          if (id !== reqId) return;
+          loaded = { box, truncated: fc.truncated, detail };
+          map.getSource("surveys").setData(fc);
+          map.getSource("survey-labels").setData(fc);
+          $("status").textContent =
+            `${fc.features.length.toLocaleString()} parcels in view${fc.truncated ? " (zoom in for all)" : ""}`;
+        } catch (e) {
+          $("status").textContent = "⚠ " + e.message;
+        }
+      }
+      // TASMAC shop points for the current view (a few hundred at most), loaded the same way as the surveys
+      let tasmacReq = 0,
+        tasmacBox = null;
+      const setTasmac = (fc) => {
+        map.getSource("tasmac").setData(fc);
+        map.getSource("tasmac-labels").setData(fc);
+      };
+      async function loadTasmac() {
+        if (!map.getSource("tasmac-link-labels")) return; // the layers failed to build: leave the map as it is
+        if (map.getZoom() < TASMAC_MIN_ZOOM) {
+          if (tasmacBox) {
+            tasmacBox = null;
+            setTasmac(empty);
+          }
+          return;
+        }
+        const b = map.getBounds();
+        const view = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+        if (
+          tasmacBox &&
+          view[0] >= tasmacBox[0] &&
+          view[1] >= tasmacBox[1] &&
+          view[2] <= tasmacBox[2] &&
+          view[3] <= tasmacBox[3]
+        )
+          return;
+        const padX = (view[2] - view[0]) * 0.5,
+          padY = (view[3] - view[1]) * 0.5;
+        const box = [
+          view[0] - padX,
+          view[1] - padY,
+          view[2] + padX,
+          view[3] + padY,
+        ];
+        const id = ++tasmacReq;
+        try {
+          const fc = await DS.tasmacInView(box);
+          if (id !== tasmacReq) return;
+          tasmacBox = fc.truncated ? null : box; // too many for one request: ask again after the next move
+          setTasmac(fc);
+        } catch (e) {
+          console.warn("tasmac layer", e);
+        }
+      }
+      let loaded = null,
+        moveTimer = null;
+      map.on("moveend", () => {
+        clearTimeout(moveTimer);
+        moveTimer = setTimeout(() => {
+<<<<<<< HEAD
+          loadVillages();
+          loadSurveys();
+=======
+          loadSurveys();
+          loadTasmac();
+>>>>>>> f0c3deb719364452b4295dc2df01226e6fd09b10
+        }, 250);
+      }); // wait until the map settles
+
+      Object.entries(LAYER_GROUPS).forEach(([k, ids]) => {
+        document.querySelector(`[data-layer=${k}]`).onchange = (ev) =>
+          ids.forEach((id) =>
+            map.setLayoutProperty(
+              id,
+              "visibility",
+              ev.target.checked ? "visible" : "none",
+            ),
+          );
+      });
+
+      map.on("mousemove", (e) => {
+        $("coords").textContent =
+          `${e.lngLat.lat.toFixed(6)}, ${e.lngLat.lng.toFixed(6)}`;
+      });
+
+      let marker = null,
+        current = null;
+      function show(p, lng, lat) {
+        if (marker) {
+          marker.remove();
+          marker = null;
+        }
+        if (!p) {
+          $("info").style.display = "none";
+          map.getSource("selected").setData(empty);
+          drawTasmacLink(null);
+          return;
+        }
+        current = p;
+        $("iCoord").textContent = `(${lat.toFixed(6)}, ${lng.toFixed(6)})`;
+        $("iDist").textContent = p.district;
+        $("iDistC").textContent = "LGD " + p.lgd_district;
+        $("iTaluk").textContent = p.taluk;
+        $("iTalukC").textContent = "LGD " + p.lgd_taluk;
+        $("iVill").textContent = p.village;
+        $("iVillC").textContent = "LGD " + p.lgd;
+        $("iSurvey").textContent = p.survey_no;
+        $("iSub").textContent = p.subdiv || "—";
+        $("iCen").textContent = p.centroid.join(", ");
+        const acres = p.area_sqm / 4046.86;
+        $("iArea").textContent =
+          `${Math.round(p.area_sqm).toLocaleString()} m² · ${acres.toFixed(2)} acre · ${(acres * 100).toFixed(1)} cents · ${(p.area_sqm / 10000).toFixed(2)} ha`;
+        $("iNb").innerHTML = p.neighbours.length
+          ? p.neighbours.map((n) => `<span data-s="${n}">${n}</span>`).join("")
+          : "—";
+        renderRW(p.road_widening);
+        renderWater(p.water);
+        renderGW(p.groundwater);
+        renderPower(p.power);
+        renderBurial(p.burial);
+<<<<<<< HEAD
+        renderNearby(p.nearby);
+=======
+        renderTasmac(p.tasmac);
+>>>>>>> f0c3deb719364452b4295dc2df01226e6fd09b10
+        $("info").style.display = "block";
+        if ($("actLoan")) {
+          $("actLoan").className = "act ready";
+          $("actLoanTxt").textContent = "Loans in EC";
+        }
+        if (window.Docs && Docs.refreshTiles) Docs.refreshTiles(); // saved records for this survey (no new OTP)
+        map
+          .getSource("selected")
+          .setData({ type: "Feature", properties: {}, geometry: p.geometry });
+        marker = new maplibregl.Marker({ color: "#e53935" })
+          .setLngLat([lng, lat])
+          .addTo(map);
+      }
+
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      function renderRW(rw) {
+        const el = $("iRW"),
+          act = $("actRW");
+        act.className = "act";
+        if (!rw) {
+          el.style.display = "none";
+          return;
+        }
+        el.style.display = "block";
+        el.className = "rw " + rw.status;
+        const fmt = (n) => Math.round(n).toLocaleString();
+        if (rw.status === "notified") {
+          act.className = "act on bad";
+          el.innerHTML =
+            `<b class="t">Notified for road acquisition</b>` +
+            rw.notices
+              .map(
+                (n) =>
+                  `<div>Survey <b>${esc(n.survey_no)}</b>: ${esc(n.project || "")} · ${esc(n.act_section || "")} · ${esc(n.notification_no || "")} (${esc(n.date || "")})${n.area_to_acquire_m2 ? " · <b>" + fmt(n.area_to_acquire_m2) + " m²</b> to acquire" : ""}${n.source_url ? ` · <a href="${esc(n.source_url)}" target="_blank">notice</a>` : ""}</div>`,
+              )
+              .join("");
+        } else if (rw.status === "corridor") {
+          act.className = "act on warn";
+          el.innerHTML =
+            `<b class="t">Inside ${rw.corridor.map((h) => h.road).join(", ")} widening corridor</b>` +
+            rw.corridor
+              .map(
+                (h) =>
+                  `<div>${h.road}: ${h.distance_m} m from centre line · <b>${fmt(h.area_60_m2)} m²</b> (${h.pct_60}%) inside 60 m ROW · ${fmt(h.area_45_m2)} m² inside 45 m ROW</div>`,
+              )
+              .join("") +
+            `<div class="m">${rw.method} Check official 3A/3D or Sec 15 notices before buying.</div>`;
+        } else {
+          act.className = "act on";
+          el.innerHTML =
+            `<b class="t">No NH widening corridor on this survey</b>` +
+            (rw.nearest_nh
+              ? `<div>Nearest national highway: ${rw.nearest_nh.road}, ${(rw.nearest_nh.distance_m / 1000).toFixed(1)} km away</div>`
+              : "") +
+            `<div class="m">Checked: ${rw.sources_checked.join(" · ")}. State highway and master-plan widening not yet included.</div>`;
+        }
+      }
+
+      // Water bodies (map overlap) and groundwater (nearest CGWB wells) – computed by the map server
+      function renderWater(w) {
+        const el = $("iWater"),
+          act = $("actWater");
+        act.className = "act";
+        if (!w) {
+          el.style.display = "none";
+          return;
+        }
+        el.style.display = "block";
+        el.className = "rw small " + w.status;
+        if (w.status === "not_loaded") {
+          el.innerHTML = `<b class="t">Water body check: data not loaded</b><div class="m">Run <code>python tools/build_water.py</code> once, then restart the map server.</div>`;
+          return;
+        }
+        const nm = (x) =>
+          esc(x.name || x.kind) +
+          (x.name ? ` <small>(${esc(x.kind)})</small>` : "");
+        if (w.status === "inside") {
+          act.className = "act on bad";
+          el.innerHTML =
+            `<b class="t">Overlaps a water body</b>` +
+            w.inside
+              .map(
+                (x) =>
+                  `<div>${nm(x)}: ${Math.round(x.overlap_m2).toLocaleString()} m² (${x.pct}%) of the plot</div>`,
+              )
+              .join("") +
+            `<div class="m">Map check against ${esc(w.source)}.${w.inside.every((x) => x.pct < 10) ? " A small overlap can just be the two maps not lining up." : ""} Confirm with the A-Register / FMB.</div>`;
+        } else if (w.status === "near") {
+          act.className = "act on warn";
+          el.innerHTML =
+            `<b class="t">Within ${w.near_m} m of a water body</b>` +
+            w.near
+              .map((x) => `<div>${nm(x)}: ${x.distance_m} m away</div>`)
+              .join("") +
+            `<div class="m">Buffer zones around tanks and channels can limit building. ${esc(w.source)}.</div>`;
+        } else {
+          act.className = "act on";
+          el.innerHTML =
+            `<b class="t">No mapped water body on or next to this survey</b>` +
+            (w.nearest
+              ? `<div>Nearest mapped: ${nm(w.nearest)}, ${w.nearest.distance_m} m away</div>`
+              : "") +
+            `<div class="m">${esc(w.source)}. Small, dry or filled-in tanks can be missing from this map – the A-Register (Land type) is the official check.</div>`;
+        }
+      }
+      function renderGW(g) {
+        const el = $("iGW"),
+          act = $("actGW");
+        act.className = "act";
+        if (!g) {
+          el.style.display = "none";
+          return;
+        }
+        el.style.display = "block";
+        el.className = "rw small";
+        if (g.status === "not_loaded") {
+          el.innerHTML = `<b class="t">Groundwater check: data not loaded</b><div class="m">Download the CGWB well data, run <code>python tools/build_groundwater.py &lt;file&gt;</code>, then restart the map server.</div>`;
+          return;
+        }
+        if (g.status !== "ok") {
+          el.innerHTML = `<b class="t">Groundwater</b><div>${esc(g.note)}</div>`;
+          return;
+        }
+        act.className =
+          "act on " +
+          (g.band === "deep" || g.band === "very deep" ? "warn" : "good");
+        const ch = (w) =>
+          w.change_m == null
+            ? ""
+            : ` · ${w.change_m > 0 ? "fell" : "rose"} ${Math.abs(w.change_m)} m ${esc(w.change_note)}`;
+        el.innerHTML =
+          `<b class="t">Groundwater about ${g.avg_depth_m} m below ground (${esc(g.band)})</b>` +
+          g.wells
+            .map(
+              (w) =>
+                `<div>${esc(w.name || "Well")} ${w.type ? "(" + esc(w.type) + ")" : ""}: ${w.depth_m} m · ${w.distance_km} km away${w.date ? " · " + esc(w.date) : ""}${ch(w)}</div>`,
+            )
+            .join("") +
+          `<div class="m">${esc(g.source)}. Regional wells, not a reading on this plot.</div>`;
+      }
+
+      function notLoaded(el, what, cmd) {
+        el.innerHTML = `<b class="t">${what}: data not loaded</b><div class="m">Run <code>${cmd}</code> once, then restart the map server.</div>`;
+      }
+      function renderPower(w) {
+        const el = $("iPower"),
+          act = $("actPower");
+        act.className = "act";
+        if (!w) {
+          el.style.display = "none";
+          return;
+        }
+        el.style.display = "block";
+        el.className =
+          "rw small " +
+          ({ crosses: "inside", corridor: "inside", near: "near" }[w.status] ||
+            "");
+        if (w.status === "not_loaded")
+          return notLoaded(
+            el,
+            "HT power line check",
+            "python tools/build_osm_layers.py",
+          );
+        const nm = (x) =>
+          `${x.kv ? x.kv + " kV " : ""}${esc(x.kind)}${x.name ? " (" + esc(x.name) + ")" : ""}`;
+        if (w.status === "crosses") {
+          act.className = "act on bad";
+          el.innerHTML =
+            `<b class="t">An HT power line passes over this survey</b>` +
+            w.crosses
+              .map(
+                (x) =>
+                  `<div>${nm(x)}: about ${x.length_m} m of line over the plot</div>`,
+              )
+              .join("") +
+            (w.towers_on_plot
+              ? `<div>${w.towers_on_plot} tower(s) on the plot</div>`
+              : "") +
+            `<div class="m">No building is allowed under the line or inside its safety corridor. ${esc(w.source)}.</div>`;
+        } else if (w.status === "corridor") {
+          act.className = "act on bad";
+          el.innerHTML =
+            `<b class="t">Inside an HT line safety corridor</b>` +
+            w.corridor
+              .map(
+                (x) =>
+                  `<div>${nm(x)}: ${x.distance_m} m away (corridor about ${x.corridor_m} m each side)</div>`,
+              )
+              .join("") +
+            `<div class="m">Building close to the line is restricted. Corridor widths are typical values; confirm with TANGEDCO / TANTRANSCO. ${esc(w.source)}.</div>`;
+        } else if (w.status === "near") {
+          act.className = "act on warn";
+          el.innerHTML =
+            `<b class="t">Power line within ${w.look_m} m</b>` +
+            w.near
+              .map((x) => `<div>${nm(x)}: ${x.distance_m} m away</div>`)
+              .join("") +
+            `<div class="m">Outside the usual safety corridor. ${esc(w.source)}.</div>`;
+        } else {
+          act.className = "act on";
+          el.innerHTML = `<b class="t">No mapped HT power line within ${w.look_m} m</b><div class="m">${esc(w.source)}. Smaller 11 kV lines are often not mapped – look on site.</div>`;
+        }
+      }
+      function renderBurial(b) {
+        const el = $("iBurial"),
+          act = $("actBurial");
+        act.className = "act";
+        if (!b) {
+          el.style.display = "none";
+          return;
+        }
+        el.style.display = "block";
+        el.className = "rw small " + (b.status === "clear" ? "" : b.status);
+        if (b.status === "not_loaded")
+          return notLoaded(
+            el,
+            "Burial ground check",
+            "python tools/build_osm_layers.py",
+          );
+        const nm = (x) =>
+          esc(x.name || x.kind) +
+          (x.name ? ` <small>(${esc(x.kind)})</small>` : "");
+        if (b.status === "inside") {
+          act.className = "act on bad";
+          el.innerHTML =
+            `<b class="t">Overlaps a burial ground</b>` +
+            b.inside
+              .map(
+                (x) =>
+                  `<div>${nm(x)}: ${x.overlap_m2.toLocaleString()} m² (${x.pct}%) of the plot</div>`,
+              )
+              .join("") +
+            `<div class="m">Map check (${esc(b.source)}). The A-Register (Land type) is the official record.</div>`;
+        } else if (b.status === "near") {
+          act.className = "act on warn";
+          el.innerHTML =
+            `<b class="t">Burial ground within ${b.near_m} m</b>` +
+            b.near
+              .map(
+                (x) =>
+                  `<div>${nm(x)}: ${x.distance_m ? x.distance_m + " m away" : "touches the plot"}</div>`,
+              )
+              .join("") +
+            `<div class="m">Local building rules can restrict homes near burial grounds; check with the local body. ${esc(b.source)}.</div>`;
+        } else {
+          act.className = "act on";
+          el.innerHTML = `<b class="t">No mapped burial ground within ${b.near_m} m</b><div class="m">${esc(b.source)}. Small village burial grounds can be missing – the A-Register is the official check.</div>`;
+        }
+      }
+
+<<<<<<< HEAD
+      // Nearby: nearest school / hospital / transport / IT park, and landfill / industry warnings
+      const NEAR_ORDER = [
+        "school",
+        "college",
+        "hospital",
+        "clinic",
+        "bus_stand",
+        "railway",
+        "metro",
+        "airport",
+        "junction",
+        "it_park",
+        "rail_line",
+        "metro_line",
+      ];
+      function renderNearby(n) {
+        const el = $("iNearby"),
+          act = $("actNearby");
+        act.className = "act";
+        if (!n) {
+=======
+      // TASMAC shops: how far the plot boundary is from the nearest operating shops (worked out by the map server)
+      const kmText = (m) => (m < 1000 ? `${m} m` : `${(m / 1000).toFixed(2)} km`);
+      const plural = (n, one, many) => (n === 1 ? one : many);
+      // dashed line on the map from the plot boundary to the nearest operating shop, with its distance
+      function drawTasmacLink(t) {
+        if (!map.getSource("tasmac-link-labels")) return;
+        const n = t && t.status === "ok" ? t.nearest : null;
+        const feats = [],
+          line = [];
+        if (n) {
+          feats.push({
+            type: "Feature",
+            properties: { no: n.no },
+            geometry: { type: "Point", coordinates: [n.lon, n.lat] },
+          });
+          if (n.link) {
+            const ln = {
+              type: "Feature",
+              properties: { d: kmText(n.distance_m) },
+              geometry: { type: "LineString", coordinates: n.link },
+            };
+            feats.push(ln);
+            line.push(ln);
+          }
+        }
+        map
+          .getSource("tasmac-link")
+          .setData({ type: "FeatureCollection", features: feats });
+        map
+          .getSource("tasmac-link-labels")
+          .setData({ type: "FeatureCollection", features: line });
+      }
+      function renderTasmac(t) {
+        const el = $("iTasmac"),
+          act = $("actTasmac");
+        act.className = "act";
+        drawTasmacLink(t);
+        if (!t) {
+>>>>>>> f0c3deb719364452b4295dc2df01226e6fd09b10
+          el.style.display = "none";
+          return;
+        }
+        el.style.display = "block";
+<<<<<<< HEAD
+        el.className = "rw small" + ((n.warnings || []).length ? " near" : "");
+        if (n.status === "not_loaded")
+          return notLoaded(
+            el,
+            "Nearby places",
+            "python tools/build_osm_layers.py nearby",
+          );
+        const km = (k) =>
+          k < 1 ? `${Math.round(k * 1000)} m` : `${k.toFixed(1)} km`;
+        const rows = NEAR_ORDER.filter((c) => n.places[c])
+          .map((c) => {
+            const P = n.places[c]; // every place found, nearest first
+            return (
+              `<div>${esc(P.label)}: ` +
+              P.items
+                .map(
+                  (it, i) =>
+                    `${i ? '<br><span style="padding-left:14px;color:var(--muted)">' : ""}<b>${km(it.km)}</b>${it.name ? " · " + esc(it.name) : " · (name not mapped)"}${i ? "</span>" : ""}`,
+                )
+                .join("") +
+              `</div>`
+            );
+          })
+          .join("");
+        const warn = (n.warnings || [])
+          .map(
+            (w) =>
+              `<div style="color:var(--err)">⚠ ${esc(w.label)} ${w.inside ? "touches the plot" : km(w.m / 1000) + " away"}${w.name ? " · " + esc(w.name) : ""}</div>`,
+          )
+          .join("");
+        act.className = "act on " + ((n.warnings || []).length ? "warn" : "");
+        el.innerHTML = `<b class="t">Nearby</b>${warn}${rows || "<div>Nothing mapped nearby.</div>"}<div class="m">Straight-line distances. ${esc(n.source)}; small or new places can be missing.</div>`;
+=======
+        el.className = "rw small";
+        if (t.status === "not_loaded")
+          return notLoaded(
+            el,
+            "TASMAC shop distance",
+            "python tools/build_tasmac.py",
+          );
+        const n = t.nearest;
+        const shop = (x) =>
+          `Shop ${esc(x.no)}${x.mall ? " (mall)" : ""}, ${esc(x.taluk)} taluk`;
+        const where = (x) =>
+          x.on_plot ? "on the plot" : `${kmText(x.distance_m)} ${esc(x.direction)}`;
+        let h;
+        if (n) {
+          const close = n.distance_m <= 500;
+          act.className = "act on" + (close ? " warn" : "");
+          el.className = "rw small" + (close ? " near" : "");
+          h =
+            `<b class="t">${n.on_plot ? "A TASMAC shop is mapped on this plot" : "Nearest TASMAC shop: " + where(n)}</b>` +
+            `<div>${shop(n)}${n.address ? " · " + esc(n.address) : ""}</div>` +
+            `<div>Operating shops within 500 m: <b>${t.within["500"]}</b> · 1 km: <b>${t.within["1000"]}</b> · 2 km: <b>${t.within["2000"]}</b> · 5 km: <b>${t.within["5000"]}</b></div>`;
+          if (n.conf !== "ok")
+            h += `<div class="m">Take care: the position of this shop is in doubt (${n.warn.map((w) => esc(w)).join("; ")}), so the distance to it may be wrong.</div>`;
+          h += t.nearby
+            .slice(1)
+            .map(
+              (x) =>
+                `<div>${where(x)} · ${shop(x)}${x.conf !== "ok" ? " · position in doubt" : ""}</div>`,
+            )
+            .join("");
+        } else {
+          act.className = "act on";
+          h = `<b class="t">No operating TASMAC shop within ${t.look_m / 1000} km</b>`;
+        }
+        if (n && n.link)
+          h += `<div class="m"><a href="#" id="tasmacShow">Show this plot and the nearest shop on the map</a></div>`;
+        if (t.uncertain)
+          h += `<div class="m">${t.uncertain} ${plural(t.uncertain, "shop", "shops")} within ${t.uncertain_m / 1000} km ${plural(t.uncertain, "has", "have")} a position in doubt, so the counts above may be off.</div>`;
+        const o = t.other.within_1000;
+        if (o)
+          h += `<div class="m">${o} closed, not-trading or unconfirmed TASMAC ${plural(o, "shop", "shops")} within 1 km ${plural(o, "is", "are")} not counted.</div>`;
+        const u = t.unlocated_trading_in_district;
+        if (u)
+          h += `<div class="m">${u} operating ${plural(u, "shop", "shops")} in this district ${plural(u, "has", "have")} no published position and could not be measured.</div>`;
+        h += `<div class="m">${esc(t.note)} ${esc(t.source)}.</div>`;
+        el.innerHTML = h;
+        const go = $("tasmacShow");
+        if (go)
+          go.onclick = (ev) => {
+            ev.preventDefault();
+            const b = new maplibregl.LngLatBounds();
+            n.link.forEach((pt) => b.extend(pt));
+            b.extend([current.centroid[1], current.centroid[0]]); // centroid is [lat, lng]
+            map.fitBounds(b, {
+              padding: {
+                top: 90,
+                bottom: 90,
+                left: Math.min(470, map.getContainer().clientWidth * 0.45), // clear of the plot panel
+                right: 90,
+              },
+              maxZoom: 17,
+              duration: 900,
+            });
+          };
+>>>>>>> f0c3deb719364452b4295dc2df01226e6fd09b10
+      }
+
+      // The map checks are results, not buttons: clicking one jumps to its details above
+      [
+        ["actRW", "iRW"],
+        ["actWater", "iWater"],
+        ["actGW", "iGW"],
+        ["actPower", "iPower"],
+        ["actBurial", "iBurial"],
+<<<<<<< HEAD
+        ["actNearby", "iNearby"],
+=======
+        ["actTasmac", "iTasmac"],
+>>>>>>> f0c3deb719364452b4295dc2df01226e6fd09b10
+      ].forEach(([t, box]) => {
+        $(t).style.cursor = "pointer";
+        $(t).onclick = () => {
+          const b = $(box);
+          if (b.style.display !== "none")
+            b.scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+      });
+
+      map.on("click", async (e) => {
+        const { lng, lat } = e.lngLat;
+        try {
+          show(await DS.getParcelAt(lng, lat), lng, lat);
+        } catch (err) {
+          $("status").textContent = "⚠ " + err.message;
+        }
+      });
+      $("iClose").onclick = () => show(null);
+      Docs.init(() => current);
+      LandReport.init(
+        () => current,
+        () => Docs.facts(),
+      );
+
+      async function goTo(village, survey) {
+        const p = await DS.findParcel(village, survey);
+        if (!p) {
+          $("hint").textContent = `Survey ${survey} not found in this village`;
+          return;
+        }
+        const [lat, lng] = p.centroid;
+        map.flyTo({ center: [lng, lat], zoom: 17.5 });
+        show(p, lng, lat);
+      }
+      $("iNb").onclick = (e) => {
+        const s = e.target.dataset.s;
+        if (s && current) goTo(current.lgd, s);
+      };
+
+      // village search
+      let selVillage = null,
+        t = null;
+      $("qVillage").oninput = () => {
+        selVillage = null;
+        clearTimeout(t);
+        t = setTimeout(async () => {
+          const q = $("qVillage").value.trim();
+          if (q.length < 2) {
+            $("vList").style.display = "none";
+            return;
+          }
+          const list = await DS.searchVillages(q);
+          $("vList").innerHTML =
+            list
+              .map(
+                (v) =>
+                  `<div data-code="${v.code}" data-name="${v.name}" data-lng="${v.lng}" data-lat="${v.lat}">${v.name} <small>· ${v.taluk}${v.district ? ", " + v.district : ""} · LGD ${v.code}</small></div>`,
+              )
+              .join("") || "<div><small>No village found</small></div>";
+          $("vList").style.display = "block";
+        }, 200);
+      };
+      $("vList").onclick = (e) => {
+        const d = e.target.closest("[data-code]");
+        if (!d) return;
+        selVillage = d.dataset.code;
+        $("qVillage").value = d.dataset.name;
+        $("vList").style.display = "none";
+        map.flyTo({ center: [+d.dataset.lng, +d.dataset.lat], zoom: 15.5 });
+        $("qSurvey").focus();
+      };
+      $("searchForm").onsubmit = (ev) => {
+        ev.preventDefault();
+        if (!selVillage) {
+          $("hint").textContent = "Pick a village from the list first";
+          return;
+        }
+        if ($("qSurvey").value.trim())
+          goTo(selVillage, $("qSurvey").value.trim());
+      };
+    </script>
+  </body>
+</html>

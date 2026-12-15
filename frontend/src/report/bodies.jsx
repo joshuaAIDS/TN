@@ -1,0 +1,22 @@
+// The building blocks of the land report page, one component per file under ./bodies/.
+export { Icon } from "./bodies/ui/Icon.jsx";
+export { ScoreBlock } from "./bodies/ui/ScoreBlock.jsx";
+export { Tag } from "./bodies/ui/Tag.jsx";
+export { Card } from "./bodies/ui/Card.jsx";
+export { Kv } from "./bodies/ui/Kv.jsx";
+export { NotChecked } from "./bodies/ui/NotChecked.jsx";
+export { AregBody } from "./bodies/AregBody.jsx";
+export { WaterBody } from "./bodies/WaterBody.jsx";
+export { GvBody } from "./bodies/GvBody.jsx";
+export { NearbyBody } from "./bodies/NearbyBody.jsx";
+export { FacilitiesBody } from "./bodies/FacilitiesBody.jsx";
+export { NuisanceBody } from "./bodies/NuisanceBody.jsx";
+export { WaqfBody } from "./bodies/WaqfBody.jsx";
+export { PowerBody } from "./bodies/PowerBody.jsx";
+export { BurialBody } from "./bodies/BurialBody.jsx";
+export { TasmacBody } from "./bodies/TasmacBody.jsx";
+export { GwBody } from "./bodies/GwBody.jsx";
+export { SoilBody } from "./bodies/SoilBody.jsx";
+export { ShapeBody } from "./bodies/ShapeBody.jsx";
+export { OwnershipBody } from "./bodies/OwnershipBody.jsx";
+export { PlotSketch } from "./bodies/PlotSketch.jsx";

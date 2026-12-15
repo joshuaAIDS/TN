@@ -1,0 +1,7 @@
+GET /api/docs/ec/loans/not-a-sid! -> {"detail":"bad id"} [400]
+GET /api/docs/ec/download/xx -> {"detail":"bad download id"} [400]
+GET /api/docs/fmb/results/..%2Fsecret.pdf -> {"detail":"bad file name"} [400]
+GET /api/docs/fmb/results/a.txt -> {"detail":"bad file name"} [400]
+GET /api/docs/ec/nope -> {"detail":"not allowed: GET ec/nope"} [404]
+GET /api/docs/foo/hierarchy -> {"detail":"not found"} [404]
+GET /api/docs/patta/loans/12345678 -> {"detail":"bad id"} [400]

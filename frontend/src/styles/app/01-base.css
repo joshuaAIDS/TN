@@ -1,0 +1,78 @@
+/* PlotChoice map: Form / Field design system (DESIGN.md v1.0) */
+:root {
+  --paper: #f5f3ee;
+  --surface: #fffefa;
+  --soft: #eae8e1;
+  --ink: #20221f;
+  --muted: #64655f;
+  --line: #d6d5cd;
+  --blue: #304be0;
+  --blue-text: #304be0;
+  --tint: #e8ecff;
+  --err: #b1342b;
+  /* check status: dark green clear, red adverse, pale green confirm, grey not checked (text on its bg and on --surface >= 4.5:1) */
+  --st-clear: #1e6b3a;
+  --st-clear-bg: #e2f0e6;
+  --st-adverse: var(--err);
+  --st-adverse-bg: #f8e4e1;
+  --st-confirm: #467836;
+  --st-confirm-bg: #edf7e6;
+  --st-none: var(--muted);
+  --st-none-bg: var(--soft);
+  --header: rgba(245, 243, 238, 0.96);
+  --shadow: 0 18px 55px #20212012;
+  --sans: "IBM Plex Sans Variable", "Noto Sans Tamil Variable", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --serif: var(--sans);
+  --hh: 64px;
+  --fh: 30px;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: #c4d0ff;
+  color: #171a20;
+}
+em {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--blue-text);
+}
+:focus-visible {
+  outline: 3px solid var(--blue-text);
+  outline-offset: 4px;
+}
+.ico {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.k,
+.eyebrow {
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+}
+#map {
+  position: absolute;
+  inset: var(--hh) 0 var(--fh) 0;
+}

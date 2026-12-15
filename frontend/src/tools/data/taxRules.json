@@ -1,0 +1,19 @@
+{
+  "_about": "Capital gains rules for property in India. Update every April when CBDT notifies the new Cost Inflation Index (add the year to cii and set latestCiiFy), and after each Union Budget. The calculator warns its users when the current financial year is past latestCiiFy.",
+  "checked": "November 2026",
+  "ciiSource": "CBDT Notification 85/2026 (FY 2026-27 = 384)",
+  "cii": {
+    "2001": 100, "2002": 105, "2003": 109, "2004": 113, "2005": 117, "2006": 122, "2007": 129, "2008": 137,
+    "2009": 148, "2010": 167, "2011": 184, "2012": 200, "2013": 220, "2014": 240, "2015": 254, "2016": 264,
+    "2017": 272, "2018": 280, "2019": 289, "2020": 301, "2021": 317, "2022": 331, "2023": 348, "2024": 363,
+    "2025": 376, "2026": 384
+  },
+  "latestCiiFy": 2026,
+  "ltcgRatePct": 12.5,
+  "ltcgIndexedRatePct": 20,
+  "cessPct": 4,
+  "grandfatherDate": "2024-07-23",
+  "baseDate": "2001-04-01",
+  "longTermMonths": 24,
+  "guidelineTolerance": 1.1
+}

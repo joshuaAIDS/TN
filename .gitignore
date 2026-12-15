@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+
+# Secrets and local config
+.env
+*.env.local
+
+# Runtime output and caches
+downloads/
+debug/
+backend/fetcher/downloads/
+backend/fetcher/debug/
+backend/fetcher/data/*_cache/
+# TNGIS browser profile: holds the GI Viewer login's session cookies
+backend/fetcher/tngis_profile/
+*.parquet
+
+# Build artefacts / archives
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Mock fetcher output
+.mock_downloads/
+
+# Generated map data is NOT in git. Build it on each machine / server with:  python backend/tools/build_all.py
+# (see backend/data/README.md). Only the README and the hand-curated gazette notices are tracked.
+# (TASMAC's terms ask for written permission before commercial reproduction of its shop list - docs/tasmac_findings.md.)
+backend/data/*
+!backend/data/README.md
+!backend/data/road_notifications.json
+backend/data_ap/*
+!backend/data_ap/README.md
+
+deploy/htpasswd
+
+# Server-side runtime folders (deploy/deploy.sh)
+runtime_data/
+runtime_cache/
+
+# Stray map data from the old root layout (new layout uses backend/data/)
+/data/
+
+# Claude Code personal overrides
+.claude/settings.local.json

@@ -1,0 +1,1484 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`legacy vs current: data parity on fixtures > A-register check > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > A-register private > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta read",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The A-Register shows this survey as private (ryotwari) land.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > A-register restricted (temple + water) > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "A-Register: temple land, water body",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Do not proceed",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Get the A-Register extract certified by the Village Administrative Officer or the Tahsildar.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The A-Register classifies this survey as temple land, water body.",
+    "to_confirm": [
+      {
+        "detail": "Temple, water-body and poramboke land usually cannot be sold privately. Confirm on the A-Register extract and with the Tahsildar before paying anything.",
+        "source": "A-Register (eservices.tn.gov.in)",
+        "title": "A-Register: Temple land, Water body",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > A-register restricted, plus big water > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "A-Register: poramboke",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Do not proceed",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Get the A-Register extract certified by the Village Administrative Officer or the Tahsildar.",
+      "Compare the FMB sketch with the water body edge on the ground, and check the A-Register classification.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The A-Register classifies this survey as poramboke. On the map the plot overlaps Big Eri (tank) by about 3,201 m² (35%).",
+    "to_confirm": [
+      {
+        "detail": "Temple, water-body and poramboke land usually cannot be sold privately. Confirm on the A-Register extract and with the Tahsildar before paying anything.",
+        "source": "A-Register (eservices.tn.gov.in)",
+        "title": "A-Register: Poramboke",
+      },
+      {
+        "detail": "35% of the plot lies inside a mapped tank. Water bodies cannot be bought or built on; boundaries on the map can be off by a few metres, so confirm with the FMB sketch and the A-Register.",
+        "source": "Water bodies map",
+        "title": "Plot overlaps a water body",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > A-register unknown, no land > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > EC closed loans only > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "no open loan",
+    "clear",
+    "patta not fetched",
+    "FMB not fetched",
+    "10 years searched",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 2000 to 1 Jan 2010 (10 years) lists 1 document. Every loan in the EC has a matching receipt or release. No national-highway widening corridor touches this survey. Acquisition notices are not loaded, so this is a corridor model only. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > EC with only unmatched closers > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "no open loan",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "30 years searched",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 1994 to 30 Jun 2024 (30 years) lists 0 documents. No loan (mortgage) documents were found in it. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > EC with open loans, patta match, fmb > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "2 open loans",
+    "clear",
+    "owner matches EC",
+    "FMB fetched",
+    "30 years searched",
+  ],
+  "ruleText": {
+    "headline": "Resolve before paying an advance",
+    "next_steps": [
+      "Ask the seller for the loan closure letter and the registered receipt or release for each open loan.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 1994 to 30 Jun 2024 (30 years) lists 5 documents. 2 loan documents have no matching receipt or release in the EC, so they may still be open. No national-highway widening corridor touches this survey. Acquisition notices are not loaded, so this is a corridor model only. The patta owner matches the latest buyer in the EC.",
+    "to_confirm": [
+      {
+        "detail": "Mortgage for ₹500,000 registered 11/05/2005. No receipt or release naming it was found in this EC.",
+        "source": "Encumbrance certificate",
+        "title": "Loan 200/2005 has no release",
+      },
+      {
+        "detail": "Mortgage for ₹900000 registered 11/05/2010. No receipt or release naming it was found in this EC.",
+        "source": "Encumbrance certificate",
+        "title": "Loan 300/2010 has no release",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > EC with open loans, patta mismatch > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "2 open loans",
+    "clear",
+    "owner differs from EC",
+    "FMB not fetched",
+    "30 years searched",
+  ],
+  "ruleText": {
+    "headline": "Resolve before paying an advance",
+    "next_steps": [
+      "Ask the seller for the loan closure letter and the registered receipt or release for each open loan.",
+      "Ask the seller for the patta transfer order, or apply for mutation before registration.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 1994 to 30 Jun 2024 (30 years) lists 5 documents. 2 loan documents have no matching receipt or release in the EC, so they may still be open. No national-highway widening corridor touches this survey. Acquisition notices are not loaded, so this is a corridor model only. The patta owner is not the buyer in the latest transfer shown in the EC.",
+    "to_confirm": [
+      {
+        "detail": "Mortgage for ₹500,000 registered 11/05/2005. No receipt or release naming it was found in this EC.",
+        "source": "Encumbrance certificate",
+        "title": "Loan 200/2005 has no release",
+      },
+      {
+        "detail": "Mortgage for ₹900000 registered 11/05/2010. No receipt or release naming it was found in this EC.",
+        "source": "Encumbrance certificate",
+        "title": "Loan 300/2010 has no release",
+      },
+      {
+        "detail": "The patta is in a different name from the latest buyer in the EC. The patta transfer (mutation) may be pending, or a sale may be unregistered.",
+        "source": "Patta and encumbrance certificate",
+        "title": "Patta and EC owners differ",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > EC without loan check > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "loan check not done",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "30 years searched",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 1994 to 30 Jun 2024 (30 years) lists several documents. No loan (mortgage) documents were found in it. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > TASMAC near > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read. The nearest operating TASMAC shop is 320 m NE of the plot boundary in a straight line.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > TASMAC none near > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read. No operating TASMAC shop is mapped within 5 km of the plot.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > TASMAC not loaded > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > TASMAC on plot > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read. A TASMAC shop is mapped on the plot.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > TASMAC position in doubt > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read. The nearest operating TASMAC shop is 1.5 km S of the plot boundary in a straight line (the position of that shop is in doubt).",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > Waqf check > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read.",
+    "to_confirm": [
+      {
+        "detail": "A Waqf institution lists the same survey number here with a different sub-division, or the village could not be compared. Check the entry on tnwb.tn.gov.in.",
+        "source": "tnwb.tn.gov.in",
+        "title": "Possible Waqf land entry",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > Waqf clear > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta read",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The survey is not in the Waqf Board's lands list.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > Waqf listed > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "listed in the Waqf Board lands list",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Do not proceed",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Ask the Tamil Nadu Waqf Board in writing for a clearance on this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The survey is listed in the Tamil Nadu Waqf Board's lands list.",
+    "to_confirm": [
+      {
+        "detail": "Jamia Masjid (ID W1) lists survey 123 in Ambattur. Waqf property cannot be sold; get a written clearance from the Waqf Board.",
+        "source": "tnwb.tn.gov.in",
+        "title": "Listed as Waqf land",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > burial inside big > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "plot overlaps a burial ground on the map",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Resolve before paying an advance",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. On the map the plot overlaps a burial ground.",
+    "to_confirm": [
+      {
+        "detail": "A mapped burial ground or crematorium overlaps the plot. Confirm with the A-Register classification and on site.",
+        "source": "B",
+        "title": "Plot overlaps a burial ground",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > burial inside small > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta read; burial ground overlap on the map",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. On the map the plot overlaps a burial ground.",
+    "to_confirm": [
+      {
+        "detail": "A mapped burial ground or crematorium overlaps the plot. Confirm with the A-Register classification and on site.",
+        "source": "B",
+        "title": "Plot overlaps a burial ground",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > burial inside, areg private > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta read; burial ground overlap on the map",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The A-Register shows this survey as private (ryotwari) land. On the map the plot overlaps a burial ground.",
+    "to_confirm": [
+      {
+        "detail": "A mapped burial ground or crematorium overlaps the plot. Confirm with the A-Register classification and on site.",
+        "source": "B",
+        "title": "Plot overlaps a burial ground",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > burial near > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta read",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. A burial ground is within 100 m of the plot.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > document-only plot with EC + patta > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "nil EC",
+    "not checked",
+    "patta read",
+    "FMB not fetched",
+    "10 years searched",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Check road widening and the boundary on the TNGIS GI Viewer, or add this district to PlotChoice.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 55 in Kamalapuram village, Salem district, as stated in the uploaded document. The plot is not on the PlotChoice map, so its boundary, area and road widening were not checked. The encumbrance certificate from Ambattur SRO for 1 Jan 2014 to 30 Jun 2024 (10 years) shows no registered documents.",
+    "to_confirm": [
+      {
+        "detail": "A nil EC can also mean the land is registered under another village or SRO name than “Ambattur” at Ambattur.",
+        "source": "Encumbrance certificate",
+        "title": "Nil EC: confirm the village and SRO",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > document-only plot, no facts > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check road widening and the boundary on the TNGIS GI Viewer, or add this district to PlotChoice.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 55 in Kamalapuram village, Salem district, as stated in the uploaded document. The plot is not on the PlotChoice map, so its boundary, area and road widening were not checked. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > everything bad > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "2 open loans",
+    "notified for acquisition",
+    "A-Register: temple land",
+    "FMB not fetched",
+    "30 years searched",
+  ],
+  "ruleText": {
+    "headline": "Do not proceed",
+    "next_steps": [
+      "Ask the seller for the loan closure letter and the registered receipt or release for each open loan.",
+      "Ask the seller for the patta transfer order, or apply for mutation before registration.",
+      "Get the A-Register extract certified by the Village Administrative Officer or the Tahsildar.",
+      "Compare the FMB sketch with the water body edge on the ground, and check the A-Register classification.",
+      "Ask TANGEDCO or TANTRANSCO for the line's voltage and safety corridor before planning any building.",
+      "Ask the Tamil Nadu Waqf Board in writing for a clearance on this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 1994 to 30 Jun 2024 (30 years) lists 5 documents. 2 loan documents have no matching receipt or release in the EC, so they may still be open. This survey is named in a road acquisition notice. The patta owner is not the buyer in the latest transfer shown in the EC. The A-Register classifies this survey as temple land. On the map the plot overlaps Big Eri (tank) by about 3,201 m² (35%). An HT power line (110 kV) passes over the plot. On the map the plot overlaps a burial ground. Landfill / dump yard about 800 m away. Industrial area touches the plot. Groundwater at the nearest observation wells is about 28.4 m below ground (deep). The nearest operating TASMAC shop is 320 m NE of the plot boundary in a straight line. The survey is listed in the Tamil Nadu Waqf Board's lands list.",
+    "to_confirm": [
+      {
+        "detail": "Mortgage for ₹500,000 registered 11/05/2005. No receipt or release naming it was found in this EC.",
+        "source": "Encumbrance certificate",
+        "title": "Loan 200/2005 has no release",
+      },
+      {
+        "detail": "Mortgage for ₹900000 registered 11/05/2010. No receipt or release naming it was found in this EC.",
+        "source": "Encumbrance certificate",
+        "title": "Loan 300/2010 has no release",
+      },
+      {
+        "detail": "The survey number appears in a gazette notice for road widening. Part or all of the land may be acquired.",
+        "source": "Gazette notices",
+        "title": "Road acquisition notice",
+      },
+      {
+        "detail": "The patta is in a different name from the latest buyer in the EC. The patta transfer (mutation) may be pending, or a sale may be unregistered.",
+        "source": "Patta and encumbrance certificate",
+        "title": "Patta and EC owners differ",
+      },
+      {
+        "detail": "Temple, water-body and poramboke land usually cannot be sold privately. Confirm on the A-Register extract and with the Tahsildar before paying anything.",
+        "source": "A-Register (eservices.tn.gov.in)",
+        "title": "A-Register: Temple land",
+      },
+      {
+        "detail": "35% of the plot lies inside a mapped tank. Water bodies cannot be bought or built on; boundaries on the map can be off by a few metres, so confirm with the FMB sketch and the A-Register.",
+        "source": "Water bodies map",
+        "title": "Plot overlaps a water body",
+      },
+      {
+        "detail": "About 80 m of 110 kV line crosses the plot and a tower stands on it. No construction is allowed under the line or inside its safety corridor.",
+        "source": "OSM power",
+        "title": "HT power line over the plot",
+      },
+      {
+        "detail": "A mapped burial ground or crematorium overlaps the plot. Confirm with the A-Register classification and on site.",
+        "source": "B",
+        "title": "Plot overlaps a burial ground",
+      },
+      {
+        "detail": "Landfills bring smell, flies, groundwater risk and lower resale value. Visit at different times of day.",
+        "source": "OpenStreetMap",
+        "title": "Landfill or dump yard 800 m away",
+      },
+      {
+        "detail": "Jamia Masjid (ID W1) lists survey 123 in Ambattur. Waqf property cannot be sold; get a written clearance from the Waqf Board.",
+        "source": "tnwb.tn.gov.in",
+        "title": "Listed as Waqf land",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > everything good > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "no open loan",
+    "clear",
+    "owner matches EC",
+    "FMB fetched",
+    "30 years searched",
+  ],
+  "ruleText": {
+    "headline": "No blocking issue found in the records checked",
+    "next_steps": [
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 1994 to 30 Jun 2024 (30 years) lists 1 document. Every loan in the EC has a matching receipt or release. No national-highway widening corridor touches this survey. Acquisition notices are not loaded, so this is a corridor model only. The patta owner matches the latest buyer in the EC. The A-Register shows this survey as private (ryotwari) land. No mapped water body is on or next to the plot. No operating TASMAC shop is mapped within 5 km of the plot. The survey is not in the Waqf Board's lands list.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > groundwater deep > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read. Groundwater at the nearest observation wells is about 28.4 m below ground (deep).",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > groundwater none > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > nearby clean > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > nearby with landfill + industrial > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read. Landfill / dump yard about 800 m away. Industrial area touches the plot.",
+    "to_confirm": [
+      {
+        "detail": "Landfills bring smell, flies, groundwater risk and lower resale value. Visit at different times of day.",
+        "source": "OpenStreetMap",
+        "title": "Landfill or dump yard 800 m away",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > nil EC > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "nil EC",
+    "clear",
+    "patta read",
+    "FMB not fetched",
+    "10 years searched",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 2014 to 30 Jun 2024 (10 years) shows no registered documents. No national-highway widening corridor touches this survey. Acquisition notices are not loaded, so this is a corridor model only.",
+    "to_confirm": [
+      {
+        "detail": "A nil EC can also mean the land is registered under another village or SRO name than “Ambattur” at Ambattur.",
+        "source": "Encumbrance certificate",
+        "title": "Nil EC: confirm the village and SRO",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > no facts, bare plot > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > owners: Tamil names > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "nil EC",
+    "not checked",
+    "owner matches EC",
+    "FMB not fetched",
+    "10 years searched",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 2014 to 30 Jun 2024 (10 years) shows no registered documents. The patta owner matches the latest buyer in the EC.",
+    "to_confirm": [
+      {
+        "detail": "A nil EC can also mean the land is registered under another village or SRO name than “Ambattur” at Ambattur.",
+        "source": "Encumbrance certificate",
+        "title": "Nil EC: confirm the village and SRO",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > owners: thiru/s-o prefixes match > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "no open loan",
+    "not checked",
+    "owner matches EC",
+    "FMB not fetched",
+    "30 years searched",
+  ],
+  "ruleText": {
+    "headline": "No blocking issue found in the records checked",
+    "next_steps": [
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 1994 to 30 Jun 2024 (30 years) lists 1 document. No loan (mortgage) documents were found in it. The patta owner matches the latest buyer in the EC.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > owners: transfers but no names > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "no open loan",
+    "not checked",
+    "patta read",
+    "FMB not fetched",
+    "30 years searched",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 1994 to 30 Jun 2024 (30 years) lists 1 document. No loan (mortgage) documents were found in it.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > power corridor alone > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked; inside HT line corridor",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Resolve before paying an advance",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read. The plot is 9 m from an HT power line, inside its usual safety corridor.",
+    "to_confirm": [
+      {
+        "detail": "The 33 kV line is 9 m away; its usual corridor is about 15 m each side. Building near it is restricted.",
+        "source": "OSM power",
+        "title": "Inside an HT line safety corridor",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > road clear + power crossing > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "HT power line over the plot",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Resolve before paying an advance",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Ask TANGEDCO or TANTRANSCO for the line's voltage and safety corridor before planning any building.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. No national-highway widening corridor touches this survey. Acquisition notices are not loaded, so this is a corridor model only. The patta (owner and land type) has not been read. An HT power line (110 kV) passes over the plot.",
+    "to_confirm": [
+      {
+        "detail": "About 80 m of 110 kV line crosses the plot and a tower stands on it. No construction is allowed under the line or inside its safety corridor.",
+        "source": "OSM power",
+        "title": "HT power line over the plot",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > road corridor + power corridor > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "41% inside NH corridor",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Resolve before paying an advance",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Ask NHAI or the Highways Department whether 3A, 3D or Section 15 notices cover this village.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. Part of the plot lies inside the modelled widening corridor of NH-48 (41% within a 60 m right of way). The patta (owner and land type) has not been read. The plot is 9 m from an HT power line, inside its usual safety corridor.",
+    "to_confirm": [
+      {
+        "detail": "1,501 m² of the plot is within 30 m of the highway centre line. This is a model, not a notice.",
+        "source": "NH centre lines (modelled corridor)",
+        "title": "NH-48 widening corridor",
+      },
+      {
+        "detail": "The 33 kV line is 9 m away; its usual corridor is about 15 m each side. Building near it is restricted.",
+        "source": "OSM power",
+        "title": "Inside an HT line safety corridor",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > road corridor > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "41% inside NH corridor",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Ask NHAI or the Highways Department whether 3A, 3D or Section 15 notices cover this village.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. Part of the plot lies inside the modelled widening corridor of NH-48 (41% within a 60 m right of way). The patta (owner and land type) has not been read.",
+    "to_confirm": [
+      {
+        "detail": "1,501 m² of the plot is within 30 m of the highway centre line. This is a model, not a notice.",
+        "source": "NH centre lines (modelled corridor)",
+        "title": "NH-48 widening corridor",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > road notified > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "nil EC",
+    "notified for acquisition",
+    "patta not fetched",
+    "FMB not fetched",
+    "10 years searched",
+  ],
+  "ruleText": {
+    "headline": "Do not proceed",
+    "next_steps": [
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate from Ambattur SRO for 1 Jan 2014 to 30 Jun 2024 (10 years) shows no registered documents. This survey is named in a road acquisition notice. The patta (owner and land type) has not been read.",
+    "to_confirm": [
+      {
+        "detail": "A nil EC can also mean the land is registered under another village or SRO name than “Ambattur” at Ambattur.",
+        "source": "Encumbrance certificate",
+        "title": "Nil EC: confirm the village and SRO",
+      },
+      {
+        "detail": "The survey number appears in a gazette notice for road widening. Part or all of the land may be acquired.",
+        "source": "Gazette notices",
+        "title": "Road acquisition notice",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > tngis facts with guideline + facilities > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta read",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. Landfill / dump yard about 800 m away. Industrial area touches the plot.",
+    "to_confirm": [
+      {
+        "detail": "Landfills bring smell, flies, groundwater risk and lower resale value. Visit at different times of day.",
+        "source": "OpenStreetMap",
+        "title": "Landfill or dump yard 800 m away",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > tnreginet guideline > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > water clear > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta read",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. No mapped water body is on or next to the plot.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > water inside big, areg private > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta read; water body overlap on the map, but the A-Register shows private land",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Compare the FMB sketch with the water body edge on the ground, and check the A-Register classification.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The A-Register shows this survey as private (ryotwari) land. On the map the plot overlaps Big Eri (tank) by about 3,201 m² (35%).",
+    "to_confirm": [
+      {
+        "detail": "35% of the plot lies inside a mapped tank. Water bodies cannot be bought or built on; boundaries on the map can be off by a few metres, so confirm with the FMB sketch and the A-Register.",
+        "source": "Water bodies map",
+        "title": "Plot overlaps a water body",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > water inside big, no areg > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "clear",
+    "plot overlaps a water body on the map",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Resolve before paying an advance",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Compare the FMB sketch with the water body edge on the ground, and check the A-Register classification.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. No national-highway widening corridor touches this survey. Acquisition notices are not loaded, so this is a corridor model only. On the map the plot overlaps Big Eri (tank) by about 3,201 m² (35%).",
+    "to_confirm": [
+      {
+        "detail": "35% of the plot lies inside a mapped tank. Water bodies cannot be bought or built on; boundaries on the map can be off by a few metres, so confirm with the FMB sketch and the A-Register.",
+        "source": "Water bodies map",
+        "title": "Plot overlaps a water body",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > water inside small, areg private > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta read; water body overlap on the map, but the A-Register shows private land",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Compare the FMB sketch with the water body edge on the ground, and check the A-Register classification.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The A-Register shows this survey as private (ryotwari) land. On the map the plot overlaps a pond by about 12 m² (2%).",
+    "to_confirm": [
+      {
+        "detail": "2% of the plot lies inside a mapped pond. Water bodies cannot be bought or built on; boundaries on the map can be off by a few metres, so confirm with the FMB sketch and the A-Register.",
+        "source": "W",
+        "title": "Plot overlaps a water body",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > water inside small, no areg > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta not fetched",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Read the patta and confirm the seller is the patta holder for this survey.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Compare the FMB sketch with the water body edge on the ground, and check the A-Register classification.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. The patta (owner and land type) has not been read. On the map the plot overlaps a pond by about 12 m² (2%).",
+    "to_confirm": [
+      {
+        "detail": "2% of the plot lies inside a mapped pond. Water bodies cannot be bought or built on; boundaries on the map can be off by a few metres, so confirm with the FMB sketch and the A-Register.",
+        "source": "W",
+        "title": "Plot overlaps a water body",
+      },
+    ],
+    "written_by": "",
+  },
+}
+`;
+
+exports[`legacy vs current: data parity on fixtures > water near > rule wording and score notes 1`] = `
+{
+  "notes": [
+    "EC not fetched",
+    "not checked",
+    "patta read; within 100 m of a water body",
+    "FMB not fetched",
+    "no EC",
+  ],
+  "ruleText": {
+    "headline": "Not conclusive",
+    "next_steps": [
+      "Fetch the EC for at least 30 years and check it for loans.",
+      "Check the A-Register to confirm the land is not temple, water-body or poramboke land.",
+      "Check the Tamil Nadu Waqf Board lands list for this survey.",
+      "Get the FMB sketch and compare its measurements with the plot on the ground.",
+      "Search eCourts for court cases naming the owners in the patta and the EC.",
+      "Confirm the land use and the layout or building approvals before paying an advance.",
+    ],
+    "summary": "Survey 123/2 in Ambattur village, Ambattur taluk, Chennai district, covers about 13,289 sq ft (0.31 acre) as drawn on the TNGIS map. The encumbrance certificate has not been fetched, so loans and past sales are not checked. A canal is 40 m from the plot; buffer rules around tanks and channels can limit building.",
+    "to_confirm": [],
+    "written_by": "",
+  },
+}
+`;

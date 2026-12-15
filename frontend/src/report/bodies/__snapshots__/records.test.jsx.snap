@@ -1,0 +1,33 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AregBody > noLand 1`] = `"Source: A-Register, Revenue Department (eservices.tn.gov.in) · checked time not recordedReading–Land types foundNone of the watched typesRead by matching words in the extract, for example கோவில், ஏரி, புறம்போக்கு. The irrigation source column is ignored. Confirm on the extract itself."`;
+
+exports[`AregBody > none 1`] = `"Not checked: the A-Register was not read, so it is not known whether this is private, temple, water-body or poramboke land."`;
+
+exports[`AregBody > privateLand 1`] = `"Source: A-Register, Revenue Department (eservices.tn.gov.in) · checked 4 Mar 2025ReadingPrivate (ryotwari)Land types foundNone of the watched typesRead by matching words in the extract, for example கோவில், ஏரி, புறம்போக்கு. The irrigation source column is ignored. Confirm on the extract itself."`;
+
+exports[`AregBody > restricted 1`] = `"Classified as கோவில். This kind of land usually cannot be sold privately.Source: TSLR extract (town land), Revenue Department (eservices.tn.gov.in) · checked 4 Mar 2025ReadingRestricted landLand types foundகோவில், LakeRead by matching words in the extract, for example கோவில், ஏரி, புறம்போக்கு. The irrigation source column is ignored. Confirm on the extract itself."`;
+
+exports[`AregBody > unknownVerdict 1`] = `"Source: A-Register, Revenue Department (eservices.tn.gov.in) · checked time not recordedReading–Land types foundNone of the watched typesRead by matching words in the extract, for example கோவில், ஏரி, புறம்போக்கு. The irrigation source column is ignored. Confirm on the extract itself."`;
+
+exports[`GvBody > noArea 1`] = `"Guideline valueRs.2000 per acreSource: TNGIS GI Viewer (G-Value). Duty and fee are charged on the higher of the sale price and the guideline value; the estimate uses the map area, not the recorded extent. Confirm the current fee on tnreginet.gov.in before registration."`;
+
+exports[`GvBody > none 1`] = `"Not checked: the guideline value was not read from tnreginet.gov.in or the TNGIS GI Viewer."`;
+
+exports[`GvBody > tngisOnly 1`] = `"Guideline value₹ 500/ sq ftEstimated value of the plot₹1,07,63,900 (rate × 2,000 m² map area)Stamp duty (7%)₹7,53,473Registration fee (2%)₹2,15,278Source: TNGIS GI Viewer (G-Value). Duty and fee are charged on the higher of the sale price and the guideline value; the estimate uses the map area, not the recorded extent. Confirm the current fee on tnreginet.gov.in before registration."`;
+
+exports[`GvBody > tngisUnparsable 1`] = `"Guideline valuen/aSource: TNGIS GI Viewer (G-Value). Duty and fee are charged on the higher of the sale price and the guideline value; the estimate uses the map area, not the recorded extent. Confirm the current fee on tnreginet.gov.in before registration."`;
+
+exports[`GvBody > tnreginet 1`] = `"Guideline valueRs. 1,200 per sq.ft · Rs. 12,917 per sq.mSurvey row12/3A (closest row)Land classificationDryEffective from2023-04-01Estimated value of the plot₹2,58,33,360 (rate × 2,000 m² map area)Stamp duty (5%)₹12,91,668Registration fee (1%)₹2,58,334Source: tnreginet. Duty and fee are charged on the higher of the sale price and the guideline value; the estimate uses the map area, not the recorded extent. Confirm the current fee on tnreginet.gov.in before registration."`;
+
+exports[`OwnershipBody > nothing 1`] = `"Not checked: ownership, because neither the patta (current owner) nor the EC (owner history) was read."`;
+
+exports[`WaqfBody > check 1`] = `"ResultPossible entry: check itSearchedVil · survey 12Coverage3 of 4 Waqf institutions in the taluk, 120 land entries read (list was long; not all checked)தர்காID 8 · T · survey 12 · different sub-divisionWaqf institutionID 9 · · survey 1Source: TNWB · checked 6 May 2025. Only lands the Waqf Board has published are covered."`;
+
+exports[`WaqfBody > clear 1`] = `"ResultNot in the Waqf Board lands listSearched · survey Coverage3 of 4 Waqf institutions in the taluk, 120 land entries readSource: TNWB · checked 6 May 2025. Only lands the Waqf Board has published are covered."`;
+
+exports[`WaqfBody > none 1`] = `"Not checked: the Waqf Board lands list was not searched for this survey."`;
+
+exports[`WaqfBody > odd 1`] = `"Result–SearchedVil · survey 12/3Coverage3 of 4 Waqf institutions in the taluk, 120 land entries readSource: TNWB · checked 6 May 2025. Only lands the Waqf Board has published are covered."`;
+
+exports[`WaqfBody > waqf 1`] = `"This survey is listed as Waqf land. Waqf property cannot be sold.ResultListed as Waqf landSearchedVil · survey 12/3Coverage3 of 4 Waqf institutions in the taluk, 120 land entries readMasjidID 7 · Vil · survey 12/3 · 1 acreSource: TNWB · checked 6 May 2025. Only lands the Waqf Board has published are covered."`;

@@ -1,0 +1,29 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/run.sh\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/no_coauthor.py\"",
+            "timeout": 15,
+            "statusMessage": "Checking commit message and PR description"
+          },
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/run.sh\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/secret_scan_push.py\"",
+            "timeout": 60,
+            "onFailure": "block",
+            "statusMessage": "Scanning outgoing commits for secrets"
+          }
+        ]
+      }
+    ]
+  }
+}

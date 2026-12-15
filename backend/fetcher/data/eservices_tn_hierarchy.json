@@ -1,0 +1,1101 @@
+{
+  "17": {
+    "label": "Ariyalur",
+    "taluks": {
+      "08/Y": {
+        "label": "Andimadam"
+      },
+      "01/Y": {
+        "label": "Ariyalur"
+      },
+      "04/Y": {
+        "label": "Sendurai"
+      },
+      "05/Y": {
+        "label": "Udayarpalayam"
+      }
+    }
+  },
+  "35": {
+    "label": "Chengalpattu",
+    "taluks": {
+      "04/Y": {
+        "label": "Chengalpattu"
+      },
+      "08/Y": {
+        "label": "Cheyyur"
+      },
+      "07/Y": {
+        "label": "Maduranthagam"
+      },
+      "13/Y": {
+        "label": "Pallavaram"
+      },
+      "05/Y": {
+        "label": "Tambaram"
+      },
+      "11/Y": {
+        "label": "Thiruporur"
+      },
+      "06/Y": {
+        "label": "Tirukalukundram"
+      },
+      "15/Y": {
+        "label": "Vandalur"
+      }
+    }
+  },
+  "02": {
+    "label": "Chennai",
+    "taluks": {
+      "12/Y": {
+        "label": "Alandur"
+      },
+      "15/Y": {
+        "label": "Madhavaram"
+      },
+      "13/Y": {
+        "label": "Maduravoyal"
+      },
+      "11/Y": {
+        "label": "Sholinganallur"
+      },
+      "16/Y": {
+        "label": "Thiruvottiyur"
+      }
+    }
+  },
+  "12": {
+    "label": "Coimbatore",
+    "taluks": {
+      "15/Y": {
+        "label": "Anaimalai"
+      },
+      "11/Y": {
+        "label": "Annur"
+      },
+      "02/Y": {
+        "label": "Coimbatore North"
+      },
+      "12/Y": {
+        "label": "Kinathukkdavu"
+      },
+      "14/Y": {
+        "label": "Madukkarai"
+      },
+      "04/Y": {
+        "label": "Mettupalayam"
+      },
+      "13/Y": {
+        "label": "Perur"
+      },
+      "03/Y": {
+        "label": "Pollachi"
+      },
+      "10/Y": {
+        "label": "Sulur"
+      },
+      "09/Y": {
+        "label": "Valparai"
+      }
+    }
+  },
+  "18": {
+    "label": "Cuddalore",
+    "taluks": {
+      "09/Y": {
+        "label": "Bhuvanagiri"
+      },
+      "03/Y": {
+        "label": "Chidambaram"
+      },
+      "01/Y": {
+        "label": "Cuddalore"
+      },
+      "04/Y": {
+        "label": "Kattumannarkoil"
+      },
+      "07/Y": {
+        "label": "Kurinjipadi"
+      },
+      "02/Y": {
+        "label": "Panruti"
+      },
+      "10/Y": {
+        "label": "Srimushnam"
+      },
+      "06/Y": {
+        "label": "Titagudi"
+      },
+      "08/Y": {
+        "label": "Veppur"
+      },
+      "05/Y": {
+        "label": "Vridhachalam"
+      }
+    }
+  },
+  "05": {
+    "label": "Dharmapuri",
+    "taluks": {
+      "01/Y": {
+        "label": "Dharmapuri"
+      },
+      "02/Y": {
+        "label": "Harur"
+      },
+      "07/Y": {
+        "label": "Karimangalam"
+      },
+      "08/Y": {
+        "label": "Nallampalli"
+      },
+      "06/Y": {
+        "label": "Palacode"
+      },
+      "04/Y": {
+        "label": "Pappireddipatty"
+      },
+      "03/Y": {
+        "label": "Pennagaram"
+      }
+    }
+  },
+  "13": {
+    "label": "Dindigul",
+    "taluks": {
+      "14/Y": {
+        "label": "Athoor"
+      },
+      "11/Y": {
+        "label": "Dindigul East"
+      },
+      "32/Y": {
+        "label": "Dindigul West"
+      },
+      "24/Y": {
+        "label": "Gujiliamparai"
+      },
+      "31/Y": {
+        "label": "Kodaikannal"
+      },
+      "13/Y": {
+        "label": "Natham"
+      },
+      "12/Y": {
+        "label": "Nilakottai"
+      },
+      "22/Y": {
+        "label": "Oddenchatram"
+      },
+      "21/Y": {
+        "label": "Palani"
+      },
+      "23/Y": {
+        "label": "Vedasandur"
+      }
+    }
+  },
+  "10": {
+    "label": "Erode",
+    "taluks": {
+      "34/Y": {
+        "label": "Anthiyur"
+      },
+      "33/Y": {
+        "label": "Bhavani"
+      },
+      "11/Y": {
+        "label": "Erode"
+      },
+      "31/Y": {
+        "label": "Gobichettipalayam"
+      },
+      "14/Y": {
+        "label": "Kodumudi"
+      },
+      "13/Y": {
+        "label": "Modakkurichi"
+      },
+      "36/Y": {
+        "label": "Nambiyur"
+      },
+      "12/Y": {
+        "label": "Perundurai"
+      },
+      "32/Y": {
+        "label": "Sathyamangalam"
+      },
+      "35/Y": {
+        "label": "Thalavadi"
+      }
+    }
+  },
+  "33": {
+    "label": "Kallakurichi",
+    "taluks": {
+      "09/Y": {
+        "label": "Chinnasalem"
+      },
+      "07/Y": {
+        "label": "Kallakurichi"
+      },
+      "10/Y": {
+        "label": "Kalvarayan Hills"
+      },
+      "08/Y": {
+        "label": "Sankarapuram"
+      },
+      "05/Y": {
+        "label": "Tirukkoilur"
+      },
+      "06/Y": {
+        "label": "Ulundurpet"
+      },
+      "11/Y": {
+        "label": "Vanapuram"
+      }
+    }
+  },
+  "03": {
+    "label": "Kancheepuram",
+    "taluks": {
+      "01/Y": {
+        "label": "Kancheepuram"
+      },
+      "14/Y": {
+        "label": "Kundrathur"
+      },
+      "02/Y": {
+        "label": "Sriperumbudur"
+      },
+      "03/Y": {
+        "label": "Uthiramerur"
+      },
+      "12/Y": {
+        "label": "Walajabad"
+      }
+    }
+  },
+  "30": {
+    "label": "Kanniyakumari",
+    "taluks": {
+      "01/Y": {
+        "label": "Agasteeswaram"
+      },
+      "03/Y": {
+        "label": "Kalkulam"
+      },
+      "06/Y": {
+        "label": "Killiyoor"
+      },
+      "05/Y": {
+        "label": "Thiruvattar"
+      },
+      "02/Y": {
+        "label": "Thovalai"
+      },
+      "04/Y": {
+        "label": "Vilavamcode"
+      }
+    }
+  },
+  "14": {
+    "label": "Karur",
+    "taluks": {
+      "02/Y": {
+        "label": "Arvakurichi"
+      },
+      "05/Y": {
+        "label": "Kadavur"
+      },
+      "01/Y": {
+        "label": "Karur"
+      },
+      "04/Y": {
+        "label": "Krishnarayapuram"
+      },
+      "03/Y": {
+        "label": "Kulithalai"
+      },
+      "06/Y": {
+        "label": "Manmangalam"
+      },
+      "07/Y": {
+        "label": "Pugalur"
+      }
+    }
+  },
+  "31": {
+    "label": "Krishnagiri",
+    "taluks": {
+      "12/Y": {
+        "label": "Anchetty"
+      },
+      "06/Y": {
+        "label": "Bargur"
+      },
+      "10/Y": {
+        "label": "Denkanikottai"
+      },
+      "09/Y": {
+        "label": "Hosur"
+      },
+      "05/Y": {
+        "label": "Krishnagiri"
+      },
+      "08/Y": {
+        "label": "Pochampalli"
+      },
+      "11/Y": {
+        "label": "Shoolagiri"
+      },
+      "07/Y": {
+        "label": "Uthangarai"
+      }
+    }
+  },
+  "24": {
+    "label": "Madurai",
+    "taluks": {
+      "24/Y": {
+        "label": "Kalligudi"
+      },
+      "15/Y": {
+        "label": "Madurai East"
+      },
+      "11/Y": {
+        "label": "Madurai North"
+      },
+      "12/Y": {
+        "label": "Madurai South"
+      },
+      "16/Y": {
+        "label": "Madurai West"
+      },
+      "13/Y": {
+        "label": "Melur"
+      },
+      "22/Y": {
+        "label": "Peraiyur"
+      },
+      "17/Y": {
+        "label": "Thirupparankundram"
+      },
+      "23/Y": {
+        "label": "Tirumangalam"
+      },
+      "21/Y": {
+        "label": "Usilampatti"
+      },
+      "14/Y": {
+        "label": "Vadipatti"
+      }
+    }
+  },
+  "38": {
+    "label": "Mayiladuthurai",
+    "taluks": {
+      "08/Y": {
+        "label": "Kuthalam"
+      },
+      "05/Y": {
+        "label": "Mayiladuthurai"
+      },
+      "06/Y": {
+        "label": "Sirkazhi"
+      },
+      "04/Y": {
+        "label": "Tharangambadi"
+      }
+    }
+  },
+  "19": {
+    "label": "Nagapattinam",
+    "taluks": {
+      "02/Y": {
+        "label": "Kilvelur"
+      },
+      "01/Y": {
+        "label": "Nagapattinam"
+      },
+      "03/Y": {
+        "label": "Thirukkuvalai"
+      },
+      "07/Y": {
+        "label": "Vedaranyam"
+      }
+    }
+  },
+  "09": {
+    "label": "Namakkal",
+    "taluks": {
+      "05/N": {
+        "label": "Kolli Hills"
+      },
+      "07/Y": {
+        "label": "Kumarapalayam"
+      },
+      "08/Y": {
+        "label": "Mohanur"
+      },
+      "01/Y": {
+        "label": "Namakkal"
+      },
+      "04/Y": {
+        "label": "Paramathivelur"
+      },
+      "02/Y": {
+        "label": "Rasipuram"
+      },
+      "06/Y": {
+        "label": "Sendamangalam"
+      },
+      "03/Y": {
+        "label": "Tiruchengode"
+      }
+    }
+  },
+  "16": {
+    "label": "Perambalur",
+    "taluks": {
+      "07/Y": {
+        "label": "Alathur"
+      },
+      "02/Y": {
+        "label": "Kunnam"
+      },
+      "03/Y": {
+        "label": "Perambalur"
+      },
+      "06/Y": {
+        "label": "Veppanthattai"
+      }
+    }
+  },
+  "22": {
+    "label": "Pudukkottai",
+    "taluks": {
+      "15/Y": {
+        "label": "Alangudi"
+      },
+      "02/Y": {
+        "label": "Aranthangi"
+      },
+      "22/Y": {
+        "label": "Avudaiyarkoil"
+      },
+      "13/Y": {
+        "label": "Gandarvakottai"
+      },
+      "14/Y": {
+        "label": "Illupur"
+      },
+      "16/Y": {
+        "label": "Karambakudi"
+      },
+      "11/Y": {
+        "label": "Kulathur"
+      },
+      "09/Y": {
+        "label": "Manamelkudi"
+      },
+      "05/Y": {
+        "label": "Ponnamaravathi"
+      },
+      "01/Y": {
+        "label": "Pudukkottai"
+      },
+      "04/Y": {
+        "label": "Thirumayam"
+      },
+      "12/Y": {
+        "label": "Viralimalai"
+      }
+    }
+  },
+  "27": {
+    "label": "Ramanathapuram",
+    "taluks": {
+      "21/Y": {
+        "label": "Kadaladi"
+      },
+      "22/Y": {
+        "label": "Kamuthi"
+      },
+      "14/Y": {
+        "label": "Kilakarai"
+      },
+      "23/Y": {
+        "label": "Mudukulathur"
+      },
+      "24/Y": {
+        "label": "Paramakudi"
+      },
+      "15/Y": {
+        "label": "Rajasingamangalam"
+      },
+      "11/Y": {
+        "label": "Ramanathapuram"
+      },
+      "12/Y": {
+        "label": "Rameshwaram"
+      },
+      "13/Y": {
+        "label": "Thiruvadani"
+      }
+    }
+  },
+  "37": {
+    "label": "Ranipet",
+    "taluks": {
+      "03/Y": {
+        "label": "Arakkonam"
+      },
+      "02/Y": {
+        "label": "Arcot"
+      },
+      "13/Y": {
+        "label": "Kalavai"
+      },
+      "12/Y": {
+        "label": "Nemili"
+      },
+      "14/Y": {
+        "label": "Sholinghur"
+      },
+      "04/Y": {
+        "label": "Walajah"
+      }
+    }
+  },
+  "08": {
+    "label": "Salem",
+    "taluks": {
+      "04/Y": {
+        "label": "Attur"
+      },
+      "07/Y": {
+        "label": "Edappady"
+      },
+      "03/Y": {
+        "label": "Gangavalli"
+      },
+      "14/Y": {
+        "label": "Kadayampatti"
+      },
+      "09/Y": {
+        "label": "Mettur"
+      },
+      "10/Y": {
+        "label": "Omalur"
+      },
+      "13/Y": {
+        "label": "Pethanaickenpalayam"
+      },
+      "01/Y": {
+        "label": "Salem"
+      },
+      "12/Y": {
+        "label": "Salem South"
+      },
+      "11/Y": {
+        "label": "Salem West"
+      },
+      "06/Y": {
+        "label": "Sankari"
+      },
+      "15/Y": {
+        "label": "Thalaivasal"
+      },
+      "05/Y": {
+        "label": "Valapady"
+      },
+      "02/Y": {
+        "label": "Yercaud"
+      }
+    }
+  },
+  "23": {
+    "label": "Sivagangai",
+    "taluks": {
+      "21/Y": {
+        "label": "Devakottai"
+      },
+      "13/Y": {
+        "label": "Ilayankudi"
+      },
+      "15/Y": {
+        "label": "Kalaiyarkovil"
+      },
+      "22/Y": {
+        "label": "Karaikudi"
+      },
+      "12/Y": {
+        "label": "Manamadurai"
+      },
+      "24/Y": {
+        "label": "Singampunari"
+      },
+      "11/Y": {
+        "label": "Sivaganga"
+      },
+      "23/Y": {
+        "label": "Thiruppattur"
+      },
+      "14/Y": {
+        "label": "Thiruppuvanam"
+      }
+    }
+  },
+  "34": {
+    "label": "Tenkasi",
+    "taluks": {
+      "11/Y": {
+        "label": "Alangulam"
+      },
+      "12/Y": {
+        "label": "Kadayanallur"
+      },
+      "03/Y": {
+        "label": "Sankarankovil"
+      },
+      "06/Y": {
+        "label": "Shencottai"
+      },
+      "05/Y": {
+        "label": "Sivagiri"
+      },
+      "04/Y": {
+        "label": "Tenkasi"
+      },
+      "13/Y": {
+        "label": "Thiruvengadam"
+      },
+      "10/Y": {
+        "label": "Veerakeralampudur"
+      }
+    }
+  },
+  "21": {
+    "label": "Thanjavur",
+    "taluks": {
+      "09/Y": {
+        "label": "Budalur"
+      },
+      "05/Y": {
+        "label": "Kumbakonam"
+      },
+      "03/Y": {
+        "label": "Orathanad"
+      },
+      "06/Y": {
+        "label": "Papanasam"
+      },
+      "07/Y": {
+        "label": "Pattukottai"
+      },
+      "08/Y": {
+        "label": "Peravurani"
+      },
+      "01/Y": {
+        "label": "Thanjavur"
+      },
+      "02/Y": {
+        "label": "Thiruvaiyaru"
+      },
+      "04/Y": {
+        "label": "Thiruvidaimarudur"
+      },
+      "10/Y": {
+        "label": "Thiruvonam"
+      }
+    }
+  },
+  "25": {
+    "label": "Theni",
+    "taluks": {
+      "13/Y": {
+        "label": "Aundipatti"
+      },
+      "12/Y": {
+        "label": "Bodinayakkanur"
+      },
+      "15/Y": {
+        "label": "Periyakulam"
+      },
+      "11/Y": {
+        "label": "Theni"
+      },
+      "14/Y": {
+        "label": "Uthamapalayam"
+      }
+    }
+  },
+  "11": {
+    "label": "The Nilgiris",
+    "taluks": {
+      "02/Y": {
+        "label": "Coonoor"
+      },
+      "04/Y": {
+        "label": "Gudalur"
+      },
+      "03/Y": {
+        "label": "Kotagiri"
+      },
+      "05/Y": {
+        "label": "Kundah"
+      },
+      "06/Y": {
+        "label": "Pandalur"
+      },
+      "01/Y": {
+        "label": "Udhagai"
+      }
+    }
+  },
+  "20": {
+    "label": "Thiruvarur",
+    "taluks": {
+      "08/Y": {
+        "label": "Koothanallur"
+      },
+      "03/Y": {
+        "label": "Kudavasal"
+      },
+      "06/Y": {
+        "label": "Mannargudi"
+      },
+      "09/Y": {
+        "label": "Muthupettai"
+      },
+      "02/Y": {
+        "label": "Nannilam"
+      },
+      "05/Y": {
+        "label": "Needamangalam"
+      },
+      "07/Y": {
+        "label": "Thiruthuraipoondi"
+      },
+      "01/Y": {
+        "label": "Thiruvarur"
+      },
+      "04/Y": {
+        "label": "Valangaiman"
+      }
+    }
+  },
+  "28": {
+    "label": "Thoothukkudi",
+    "taluks": {
+      "10/Y": {
+        "label": "Eral"
+      },
+      "03/Y": {
+        "label": "Ettayapuram"
+      },
+      "09/Y": {
+        "label": "Kayathar"
+      },
+      "06/Y": {
+        "label": "Kovilpatti"
+      },
+      "08/Y": {
+        "label": "Ottapidaram"
+      },
+      "04/Y": {
+        "label": "Sattankulam"
+      },
+      "05/Y": {
+        "label": "Srivaikundam"
+      },
+      "01/Y": {
+        "label": "Thoothukudi"
+      },
+      "02/Y": {
+        "label": "Tiruchendur"
+      },
+      "07/Y": {
+        "label": "Vilathikulam"
+      }
+    }
+  },
+  "15": {
+    "label": "Tiruchirappalli",
+    "taluks": {
+      "02/Y": {
+        "label": "Lalgudi"
+      },
+      "06/Y": {
+        "label": "Manachanallur"
+      },
+      "03/Y": {
+        "label": "Manapparai"
+      },
+      "10/Y": {
+        "label": "Marungapuri"
+      },
+      "04/Y": {
+        "label": "Musiri"
+      },
+      "07/Y": {
+        "label": "Srirengam"
+      },
+      "09/Y": {
+        "label": "Thiruverumbur"
+      },
+      "08/Y": {
+        "label": "Thottiam"
+      },
+      "05/Y": {
+        "label": "Thuraiyur"
+      },
+      "11/N": {
+        "label": "Tiruchirappalli East"
+      }
+    }
+  },
+  "29": {
+    "label": "Tirunelveli",
+    "taluks": {
+      "07/Y": {
+        "label": "Ambasamudram"
+      },
+      "15/Y": {
+        "label": "Cheranmahadevi"
+      },
+      "14/Y": {
+        "label": "Manur"
+      },
+      "08/Y": {
+        "label": "Nanguneri"
+      },
+      "02/Y": {
+        "label": "Palayamkottai"
+      },
+      "09/Y": {
+        "label": "Radhapuram"
+      },
+      "16/Y": {
+        "label": "Thisayanvilai"
+      },
+      "01/Y": {
+        "label": "Tirunelveli"
+      }
+    }
+  },
+  "36": {
+    "label": "Tirupathur",
+    "taluks": {
+      "09/Y": {
+        "label": "Ambur"
+      },
+      "11/Y": {
+        "label": "Natarampalli"
+      },
+      "07/Y": {
+        "label": "Tirupathur"
+      },
+      "06/Y": {
+        "label": "Vaniyambadi"
+      }
+    }
+  },
+  "32": {
+    "label": "Tiruppur",
+    "taluks": {
+      "02/Y": {
+        "label": "Avinashi"
+      },
+      "04/Y": {
+        "label": "Dharapuram"
+      },
+      "05/Y": {
+        "label": "Kangayam"
+      },
+      "07/Y": {
+        "label": "Madathukulam"
+      },
+      "03/Y": {
+        "label": "Palladam"
+      },
+      "01/Y": {
+        "label": "Tiruppur North"
+      },
+      "08/Y": {
+        "label": "Tiruppur South"
+      },
+      "06/Y": {
+        "label": "Udumalaipettai"
+      },
+      "09/Y": {
+        "label": "Uthukkuli"
+      }
+    }
+  },
+  "01": {
+    "label": "Tiruvallur",
+    "taluks": {
+      "12/Y": {
+        "label": "Avadi"
+      },
+      "02/Y": {
+        "label": "Gummidipoondi"
+      },
+      "03/Y": {
+        "label": "Pallipet"
+      },
+      "04/Y": {
+        "label": "Ponneri"
+      },
+      "05/Y": {
+        "label": "Poonamallee"
+      },
+      "13/Y": {
+        "label": "R.K. Pet"
+      },
+      "06/Y": {
+        "label": "Tiruttani"
+      },
+      "07/Y": {
+        "label": "Tiruvallur"
+      },
+      "08/Y": {
+        "label": "Uthukottai"
+      }
+    }
+  },
+  "06": {
+    "label": "Tiruvannamalai",
+    "taluks": {
+      "05/Y": {
+        "label": "Arani"
+      },
+      "03/Y": {
+        "label": "Chengam"
+      },
+      "09/Y": {
+        "label": "Chetpet"
+      },
+      "04/Y": {
+        "label": "Cheyyar"
+      },
+      "12/Y": {
+        "label": "Jamunamarathoor"
+      },
+      "08/Y": {
+        "label": "Kalasapakkam"
+      },
+      "11/Y": {
+        "label": "Kilpennathur"
+      },
+      "02/Y": {
+        "label": "Polur"
+      },
+      "07/Y": {
+        "label": "Thandarampattu"
+      },
+      "01/Y": {
+        "label": "Tiruvannamalai"
+      },
+      "06/Y": {
+        "label": "Vandavasi"
+      },
+      "10/Y": {
+        "label": "Vembakkam"
+      }
+    }
+  },
+  "04": {
+    "label": "Vellore",
+    "taluks": {
+      "10/Y": {
+        "label": "Anaicut"
+      },
+      "05/Y": {
+        "label": "Gudiyatham"
+      },
+      "08/Y": {
+        "label": "Katpadi"
+      },
+      "14/Y": {
+        "label": "K.V. Kuppam"
+      },
+      "13/Y": {
+        "label": "Pernambut"
+      },
+      "01/Y": {
+        "label": "Vellore"
+      }
+    }
+  },
+  "07": {
+    "label": "Viluppuram",
+    "taluks": {
+      "04/Y": {
+        "label": "Gingee"
+      },
+      "12/Y": {
+        "label": "Kandacheepuram"
+      },
+      "11/Y": {
+        "label": "Marakkanam"
+      },
+      "13/Y": {
+        "label": "Melmalaiyanoor"
+      },
+      "14/Y": {
+        "label": "Thiruvennainallur"
+      },
+      "03/Y": {
+        "label": "Tindivanamm"
+      },
+      "02/Y": {
+        "label": "Vanur"
+      },
+      "10/Y": {
+        "label": "Vikravandi"
+      },
+      "01/Y": {
+        "label": "Villupuram"
+      }
+    }
+  },
+  "26": {
+    "label": "Virudhunagar",
+    "taluks": {
+      "06/Y": {
+        "label": "Aruppukkottai"
+      },
+      "08/Y": {
+        "label": "Kariyapatti"
+      },
+      "01/Y": {
+        "label": "Rajapalayam"
+      },
+      "03/Y": {
+        "label": "Sattur"
+      },
+      "04/Y": {
+        "label": "Sivakasi"
+      },
+      "02/Y": {
+        "label": "Srivilliputhur"
+      },
+      "07/Y": {
+        "label": "Tiruchuli"
+      },
+      "09/Y": {
+        "label": "Vembakkottai"
+      },
+      "05/Y": {
+        "label": "Virudhunagar"
+      },
+      "10/Y": {
+        "label": "Watrap"
+      }
+    }
+  }
+}

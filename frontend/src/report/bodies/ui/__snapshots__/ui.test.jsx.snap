@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`small pieces > Card: last word italic, optional sub and badge 1`] = `"BoundaryPlot and locationTNGISbody"`;
+
+exports[`small pieces > Card: last word italic, optional sub and badge 2`] = `"Valuex"`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 1`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 2`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 3`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 4`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 5`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 6`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 7`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 8`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 9`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 10`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 11`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 12`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 13`] = `""`;
+
+exports[`small pieces > Icon: known icon (path), circle icon, unknown icon 14`] = `""`;
+
+exports[`small pieces > Kv drops rows with undefined or empty values 1`] = `"A1Dx"`;
+
+exports[`small pieces > NotChecked 1`] = `"Not checked: the thing."`;
+
+exports[`small pieces > ScoreBlock 1`] = `"Risk score72/100HIGH risk"`;
+
+exports[`small pieces > ScoreBlock 2`] = `"Risk score130/100MEDIUM risk"`;
+
+exports[`small pieces > ScoreBlock 3`] = `"Risk score0/100LOW risk"`;
+
+exports[`small pieces > Tag escapes text 1`] = `"Fetched"`;
+
+exports[`small pieces > Tag escapes text 2`] = `"TNGIS"`;
+
+exports[`small pieces > Tag escapes text 3`] = `"a<b>&c"`;

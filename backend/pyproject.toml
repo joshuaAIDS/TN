@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "live: needs the real government portals or AI keys (skipped by default)",
+    "web: drives a real browser against the map UI (needs Chromium and internet for MapLibre)",
+]

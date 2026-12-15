@@ -1,0 +1,7 @@
+{
+  "_about": "Default sale-deed rates for Tamil Nadu. The fetcher serves the live values (STAMP_DUTY_PCT and REG_FEE_PCT in fetcher/.env, GET /api/guideline/rates); the app uses these only when the fetcher cannot be reached. backend/tests/test_shared_rates.py checks that they match the fetcher's defaults.",
+  "stampDutyPct": 7,
+  "registrationFeePct": 2,
+  "checked": "November 2026",
+  "source": "TNREGINET (tnreginet.gov.in) stamp duty and registration fee details"
+}

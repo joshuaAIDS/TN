@@ -1,0 +1,54 @@
+services:
+  # Map UI + API (server.py). Proxies /api/docs/* to the fetcher over the compose network.
+  map:
+    image: ghcr.io/realestate192/re-legal-demo:${IMAGE_TAG:-latest}
+    container_name: re-legal-map
+    working_dir: /srv/map
+    command: ["python", "server.py"]
+    environment:
+      - PORT=8000
+      - FETCHER_URL=http://fetcher:8001
+      - FETCHER_TIMEOUT=150
+    # Localhost only: the shared "nginx" container is the only public entry point.
+    # 8010 on the host because ocr-legal-app already publishes 127.0.0.1:8000 there.
+    ports:
+      - "127.0.0.1:${MAP_HOST_PORT:-8010}:8000"
+    volumes:
+      # Optional TASMAC shop list (data/tasmac_shops.json symlinks into here)
+      - ./runtime_data:/srv/map/runtime_data:ro
+    depends_on:
+      - fetcher
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/meta"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 180s   # parcels load into memory before the port opens
+
+  # Document fetcher (Patta / FMB / EC via Playwright Chromium). Not published to the host.
+  fetcher:
+    image: ghcr.io/realestate192/re-legal-demo:${IMAGE_TAG:-latest}
+    container_name: re-legal-fetcher
+    working_dir: /srv/fetcher
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
+    env_file:
+      - fetcher/.env
+    environment:
+      # Forced for the server regardless of what fetcher/.env says
+      - PLAYWRIGHT_HEADLESS=true
+      - PLAYWRIGHT_CHANNEL=chromium
+    expose:
+      - "8001"
+    # Chromium crashes with Docker's default 64 MB /dev/shm
+    shm_size: "1gb"
+    volumes:
+      # Keep the EC village list cache across redeploys
+      - ./runtime_cache/ec_villages_cache:/srv/fetcher/data/ec_villages_cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

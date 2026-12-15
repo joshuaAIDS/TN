@@ -1,0 +1,7 @@
+/* The land report styles, split by part in ./report/ (imported in this order; the order is the cascade). */
+@import "./report/01-base.css";
+@import "./report/02-masthead.css";
+@import "./report/03-header-score-verdict.css";
+@import "./report/04-sections.css";
+@import "./report/05-sketch-footer-print.css";
+@import "./report/06-preview-modal.css";

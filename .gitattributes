@@ -1,0 +1,2 @@
+# Shell scripts run under sh on every OS (the Claude Code hooks too): keep LF line endings on Windows checkouts.
+*.sh text eol=lf

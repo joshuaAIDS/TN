@@ -1,0 +1,168 @@
+/* Tools dialog: menu, calculators, converters, lookups, glossary */
+header .hd-up.hd-tools {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.tl-menu section + section {
+  margin-top: 18px;
+}
+.tl-menu h4,
+.tl-gloss h4 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.tl-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  font: 400 14px var(--sans);
+  cursor: pointer;
+}
+.tl-grid button:hover,
+.tl-grid button:focus-visible {
+  border-color: var(--blue-text);
+  background: var(--tint);
+  outline: none;
+}
+.tl-grid button small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.tl-back {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue-text);
+  font: 500 13px var(--sans);
+  cursor: pointer;
+}
+.tl-tool > label,
+.tl-tool form > label {
+  margin-top: 12px;
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.tl-seg {
+  margin: 12px 0 4px;
+}
+.tl-seg label.inl:first-child {
+  margin-left: 0 !important;
+}
+.tl-sub {
+  color: var(--muted);
+  font-size: 11px;
+}
+.tl-res {
+  margin-top: 14px;
+}
+.tl-res th {
+  width: 48%;
+  font-weight: 500;
+}
+.tl-res tr.tl-sum th,
+.tl-res tr.tl-sum td {
+  border-top: 2px solid var(--ink);
+  font-size: 15px;
+}
+.tl-res tr.tl-best td,
+.tl-res tr.tl-best th {
+  background: var(--st-clear-bg);
+}
+.tl-total {
+  margin-top: 6px;
+  font-size: 15px;
+}
+.tl-note {
+  margin-top: 14px;
+}
+.tl-plot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.tl-plot .dbtn {
+  margin: 0;
+}
+.tl-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 220px;
+  overflow: auto;
+  margin: -4px 0 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.tl-list button {
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--soft);
+  background: none;
+  text-align: left;
+  font: 400 14px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+.tl-list button:hover {
+  background: var(--tint);
+}
+.tl-gloss {
+  margin-top: 14px;
+  max-height: 55vh;
+  overflow: auto;
+}
+.tl-gloss section + section {
+  margin-top: 16px;
+}
+.tl-gloss dl {
+  margin: 0;
+}
+.tl-gloss dl > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--soft);
+}
+.tl-gloss dt {
+  font-weight: 600;
+}
+.tl-gloss dt span {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.tl-gloss dd {
+  margin: 4px 0 0;
+  line-height: 1.55;
+}
+.tl-gloss dd small {
+  color: var(--muted);
+}
+@media (max-width: 620px) {
+  .tl-row {
+    grid-template-columns: 1fr;
+  }
+}

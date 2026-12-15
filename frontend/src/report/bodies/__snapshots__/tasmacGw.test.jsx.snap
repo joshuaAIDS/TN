@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GwBody > noWell 1`] = `"No well within 10 km"`;
+
+exports[`GwBody > noWellNoNote 1`] = `"No well nearby"`;
+
+exports[`GwBody > notLoaded 1`] = `"Not checked: the CGWB well data is not available for this area."`;
+
+exports[`GwBody > ok 1`] = `"Average depth to water12.5 m below ground (moderate)Well 1 · 2.1 km11 m on 2024-01 · fell 1.5 m since last yearWell 2 · 3.2 km14 m · rose 0.4 m since last yearWell 3 · 4 km9 mSource: CGWB. Regional observation wells, not a reading on this plot."`;
+
+exports[`GwBody > undefinedP 1`] = `"Not checked: the CGWB well data is not available for this area."`;
+
+exports[`TasmacBody > doubt 1`] = `
+"The mapped position of the nearest shop is in doubt: near a boundary; geocoded. Its distance may be wrong; confirm on site.Nearest operating shop850 m NE · Shop 1234 · Tal taluk
+Main Rd <1>Next nearest (2)1.3 km NE · Shop 2 (mall) · Tal taluk · position in doubtNext nearest (3)on the plot · Shop 3 · Tal talukOperating shops within500 m: 0 · 1 km: 1 · 2 km: 2 · 5 km: 3Not counted2 closed, not-trading or unconfirmed shops within 1 km
+1 operating shop in this district with no published positionPositions in doubt3 shops within 2 km have a position in doubt, so the counts above may be offSource: TASMAC list. Straight line. Confirm on site before relying on a distance."
+`;
+
+exports[`TasmacBody > full 1`] = `
+"Nearest operating shop850 m NE · Shop 1234 · Tal taluk
+Main Rd <1>Next nearest (2)1.3 km NE · Shop 2 (mall) · Tal taluk · position in doubtNext nearest (3)on the plot · Shop 3 · Tal talukOperating shops within500 m: 0 · 1 km: 1 · 2 km: 2 · 5 km: 3Not counted1 closed, not-trading or unconfirmed shop within 1 km
+2 operating shops in this district with no published positionPositions in doubt1 shop within 2 km has a position in doubt, so the counts above may be offSource: TASMAC list. Straight line. Confirm on site before relying on a distance."
+`;
+
+exports[`TasmacBody > noneNear 1`] = `"Nearest operating shopNone within 5 kmOperating shops within500 m: 0 · 1 km: 1 · 2 km: 2 · 5 km: 3Source: TASMAC list. Straight line. Confirm on site before relying on a distance."`;
+
+exports[`TasmacBody > notLoaded 1`] = `"Not checked: the TASMAC shop list is not available for this area."`;
+
+exports[`TasmacBody > undefinedP 1`] = `"Not checked: the TASMAC shop list is not available for this area."`;

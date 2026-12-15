@@ -1,0 +1,4 @@
+{
+  "_how_to": "Optional. Names for villages that have no LGD name (Chennai city). Key = the village code PlotChoice shows (TN + district 2 digits + taluk 2 digits + village 3 digits, e.g. TN0203116). Value = the name. Then run again: python tools\\add_district.py Chennai",
+  "TN9999999": "Example – replace with a real code and name"
+}

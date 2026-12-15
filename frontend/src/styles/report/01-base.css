@@ -1,0 +1,117 @@
+/* PlotChoice land report. Scoped to #landReport (the report page) and #rModal (its preview dialog on the map page),
+   so the map's own styles are untouched. Fonts: IBM Plex Sans with Noto Sans Tamil for Tamil glyphs (../reportFonts.js). */
+#landReport,
+#rModal,
+body.reportOpen {
+  --paper: #f5f3ee;
+  --surface: #fffefa;
+  --soft: #eae8e1;
+  --ink: #1c1e1b; /* headings, values */
+  --text: #353732; /* paragraphs */
+  --muted: #5a5b55; /* labels, sources, meta (about 6:1 on paper) */
+  --line: #d6d5cd;
+  --blue: #304be0;
+  --blue-text: #2b44cc;
+  --on-blue: #fff;
+  --tint: #e8ecff;
+  --selection: #c4d0ff;
+  --scrim: #0c1420bf;
+  --err: #a8302a;
+  /* status colours: text on its own tint is at least 5.5:1 (WCAG AA); every use also carries a text label */
+  --ok: #1e6b3a; /* clear */
+  --ok-bg: #e7f2ea;
+  --bad: var(--err); /* issue found */
+  --bad-bg: #fbeae8;
+  --warn: #467836; /* needs confirmation (pale green) */
+  --warn-bg: #edf7e6;
+  --na: var(--muted); /* not checked */
+  --na-bg: #eceae4;
+  --sans: "IBM Plex Sans Variable", "Noto Sans Tamil Variable", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --fs-meta: 13px; /* smallest text on the page */
+  --fs-label: 13px;
+  --fs-body: 15px;
+  --lh-body: 1.6;
+}
+/* the iframe and the new-window copy: the report is the whole page */
+body.reportOpen {
+  margin: 0;
+  background: var(--paper);
+}
+body.reportOpen #landReport {
+  display: block;
+}
+body.inModal #landReport .rbar {
+  display: none;
+}
+#landReport {
+  color-scheme: light;
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#landReport * {
+  box-sizing: border-box;
+}
+#landReport ::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+#landReport h1,
+#landReport h2,
+#landReport h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+/* accent word in headings: same font, cobalt colour */
+#landReport em {
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--blue-text);
+}
+#landReport p {
+  color: var(--text);
+  text-wrap: pretty;
+}
+#landReport b,
+#landReport strong {
+  font-weight: 600;
+}
+#landReport .eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* equal-width digits for the big figures only: in tables they widen the hyphens of dates like 2020-01-01 */
+#landReport .score .sn,
+#landReport .stats b,
+#landReport .bt b {
+  font-variant-numeric: tabular-nums;
+}
+#landReport .ic {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+#landReport :focus-visible {
+  outline: 3px solid var(--blue-text);
+  outline-offset: 4px;
+}
