@@ -6,8 +6,8 @@ import { LG } from "./testSupport.js";
 import { fixtures } from "./testFixtures.js";
 
 const withoutWording = (facts, level) => {
-  // soil and plot_shape: added after the legacy report, so legacy has no such facts
-  const { not_checked_by_this_tool, checks, verdict, soil, plot_shape, ...rest } = facts;
+  // soil, plot_shape and hrce_temple_lands: added after the legacy report, so legacy has no such facts
+  const { not_checked_by_this_tool, checks, verdict, soil, plot_shape, hrce_temple_lands, ...rest } = facts;
   return {
     ...rest,
     encumbrance_certificate: { ...rest.encumbrance_certificate, period: undefined },

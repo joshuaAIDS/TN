@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { TngisResult, GuidelineResult, WaqfResult } from "./resultViews.jsx";
+import { TngisResult, GuidelineResult, WaqfResult, HrceResult } from "./resultViews.jsx";
 
 describe("result views", () => {
   it("TngisResult shows tables, mismatch, facilities", () => {
@@ -47,6 +47,16 @@ describe("result views", () => {
     );
     expect(renderToStaticMarkup(<WaqfResult r={{ ...base, status: "check", check: [] }} />)).toContain("Possible match");
     expect(renderToStaticMarkup(<WaqfResult r={{ ...base, status: "clear", searched: { survey_no: "5", village: "V" } }} />)).toContain(
+      "No entry for survey 5 in V",
+    );
+  });
+  it("HrceResult states", () => {
+    const base = { institutions_checked: 2, institutions_found: 2, scope: "village", land_rows_read: 5 };
+    expect(renderToStaticMarkup(<HrceResult r={{ ...base, status: "hrce", matches: [{ temple_name: "Kovil", temple_id: 11 }] }} />)).toContain(
+      "listed as HR&amp;CE temple land",
+    );
+    expect(renderToStaticMarkup(<HrceResult r={{ ...base, status: "check", check: [] }} />)).toContain("Possible match");
+    expect(renderToStaticMarkup(<HrceResult r={{ ...base, status: "clear", searched: { survey_no: "5", village: "V" } }} />)).toContain(
       "No entry for survey 5 in V",
     );
   });

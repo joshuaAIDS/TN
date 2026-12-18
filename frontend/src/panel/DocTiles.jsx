@@ -3,7 +3,7 @@
 import { plotIsAP } from "../lib/stateConfig.js";
 import { useStore } from "../store/useStore.js";
 import { openReport } from "../report/openReport.js";
-import { loanTile, aregTile, waqfTile, ecourtsTile } from "../docs/tiles.js";
+import { loanTile, aregTile, waqfTile, hrceTile, ecourtsTile } from "../docs/tiles.js";
 import Tile from "./parts/Tile.jsx";
 
 const open = (kind, props) => () => useStore.getState().openDialog(kind, props);
@@ -35,6 +35,13 @@ const AP_RECORDS = [
     "Market value & prohibited properties on IGRS AP",
     <path d="M7 4h10M7 9h10M9 4c5 0 5 10-1 10l7 6" />,
     open("apPortal", { tab: "mv" }),
+  ],
+  [
+    "actApTemple",
+    hrceTile,
+    "Check temple & Section 22-A prohibited land records (registration.ap.gov.in)",
+    <path d="M3 21h18M5 21V11l7-7 7 7v10M9 21v-5h6v5M12 4V2" />,
+    open("hrce"),
   ],
   [
     "actCourts",
@@ -110,6 +117,13 @@ const RECORDS = [
     "Tamil Nadu Waqf Board lands list (captcha)",
     <path d="M4 21h16M6 21V11a6 6 0 0 1 12 0v10M12 5V2M10 21v-5h4v5" />,
     open("waqf"),
+  ],
+  [
+    "actHrce",
+    hrceTile,
+    "HR&CE temple lands register (hrce.tn.gov.in, OTP)",
+    <path d="M3 21h18M5 21V11l7-7 7 7v10M9 21v-5h6v5M12 4V2" />,
+    open("hrce"),
   ],
   [
     "actCourts",

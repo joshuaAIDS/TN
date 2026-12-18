@@ -12,6 +12,7 @@ export { NearbyBody } from "./bodies/NearbyBody.jsx";
 export { FacilitiesBody } from "./bodies/FacilitiesBody.jsx";
 export { NuisanceBody } from "./bodies/NuisanceBody.jsx";
 export { WaqfBody } from "./bodies/WaqfBody.jsx";
+export { HrceBody } from "./bodies/HrceBody.jsx";
 export { PowerBody } from "./bodies/PowerBody.jsx";
 export { BurialBody } from "./bodies/BurialBody.jsx";
 export { TasmacBody } from "./bodies/TasmacBody.jsx";

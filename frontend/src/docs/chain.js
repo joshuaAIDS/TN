@@ -24,6 +24,7 @@ export const STEP_INFO = {
   tngis: ["Patta + FMB + ULPIN (TNGIS GI Viewer)", "tngis.tn.gov.in", "login captcha once, no OTP", true],
   gv: ["Guideline value + registration cost", "tnreginet.gov.in (used if TNGIS has none)", "nothing to type", true],
   waqf: ["Waqf Board lands", "tnwb.tn.gov.in", "captcha", true],
+  hrce: ["HR&CE temple lands", "hrce.tn.gov.in", "OTP + captcha", false],
   patta: ["Patta / Chitta (owner, extent)", "eservices", "OTP", false],
   areg: ["A-Register (temple / water body / poramboke)", "eservices", "OTP", false],
   tslr: ["TSLR (town land record)", "eservices", "OTP", false],

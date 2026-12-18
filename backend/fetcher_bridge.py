@@ -12,8 +12,8 @@ import urllib.request
 
 FETCHER_URL = os.environ.get("FETCHER_URL", "http://localhost:8001").rstrip("/")
 PREFIX = {"ec": "/api/ec", "patta": "/api/view-patta", "fmb": "/api/fmb", "report": "/api/report", "upload": "/api/upload",
-          "areg": "/api/a-register", "tslr": "/api/tslr", "waqf": "/api/waqf", "tngis": "/api/tngis",
-          "guideline": "/api/guideline", "ecourts": "/api/ecourts", "ap": "/api/ap"}
+          "areg": "/api/a-register", "tslr": "/api/tslr", "waqf": "/api/waqf", "hrce": "/api/hrce",
+          "tngis": "/api/tngis", "guideline": "/api/guideline", "ecourts": "/api/ecourts", "ap": "/api/ap"}
 ALLOWED = {
     "report": {("POST", "summary")},
     "upload": {("POST", "file")},
@@ -26,11 +26,12 @@ ALLOWED = {
     "areg": {("POST", "start-search"), ("POST", "send-otp"), ("POST", "submit-otp")},
     "tslr": {("POST", "start-search"), ("POST", "choose"), ("POST", "send-otp"), ("POST", "submit-otp")},
     "waqf": {("POST", "start"), ("POST", "captcha"), ("POST", "search")},
+    "hrce": {("POST", "start"), ("POST", "captcha"), ("POST", "send-otp"), ("POST", "submit-otp")},
     "tngis": {("GET", "status"), ("POST", "login"), ("POST", "captcha"), ("POST", "submit-login"),
               ("POST", "lookup"), ("POST", "logout")},
     "guideline": {("POST", "lookup"), ("GET", "rates")},
     "ecourts": {("POST", "start"), ("POST", "captcha"), ("POST", "search"), ("POST", "close")},
-    "ap": {("GET", "links"), ("GET", "sros"), ("POST", "ec-start"), ("POST", "ec-submit")},
+    "ap": {("GET", "links"), ("GET", "sros"), ("POST", "ec-start"), ("POST", "ec-submit"), ("POST", "temple")},
 }
 SID_RE = re.compile(r"^[0-9a-fA-F-]{8,64}$")
 FILE_RE = re.compile(r"^[\w.()\-]{1,200}\.pdf$")

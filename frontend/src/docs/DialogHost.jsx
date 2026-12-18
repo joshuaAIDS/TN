@@ -18,6 +18,7 @@ export const KINDS = {
   tngis: "TngisDialog", //         Patta + FMB + ULPIN from GI Viewer  props: loginOnly, forReport
   guideline: "GuidelineDialog", // guideline value (no captcha)        props: forReport
   waqf: "WaqfDialog", //           Waqf Board lands (captcha)          props: forReport
+  hrce: "HrceDialog", //           HR&CE temple lands (OTP + captcha)  props: forReport
   ecourts: "EcourtsDialog", //     court cases by party name (captcha) props: none
   upload: "UploadDialog", //       upload an EC / Patta PDF            props: fromHeader
   apPortal: "ApPortalDialog", //   Andhra Pradesh IGRS / Meebhoomi     props: tab

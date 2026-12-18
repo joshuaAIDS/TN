@@ -4,7 +4,7 @@ from pydantic import BaseModel
 
 from core import session_store
 from core.http import run_blocking, run_step, start_flow
-from services import ap_portals
+from services import ap_portals, ap_temple_service
 
 router = APIRouter(prefix="/api/ap", tags=["ap"])
 
@@ -18,6 +18,15 @@ class ApEcStart(BaseModel):
 class ApEcSubmit(BaseModel):
     session_id: str
     captcha_text: str
+
+
+class ApTempleRequest(BaseModel):
+    district: str
+    taluk: str = ""
+    mandal: str = ""
+    village: str
+    survey_no: str
+    sub_division: str = ""
 
 
 @router.get("/links")
@@ -42,3 +51,8 @@ async def ec_submit(payload: ApEcSubmit):
     if res.get("status") == "done":
         session_store.close_session(payload.session_id)
     return res
+
+
+@router.post("/temple")
+async def temple_lookup(payload: ApTempleRequest):
+    return await run_blocking(ap_temple_service.lookup_temple_land, payload.model_dump())

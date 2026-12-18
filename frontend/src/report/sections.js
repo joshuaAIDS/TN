@@ -9,6 +9,7 @@ export const SECTIONS = [
   { id: "fmb", label: "FMB sketch", group: "records" },
   { id: "ec", label: "Encumbrance certificate", group: "records" },
   { id: "waqf", label: "Waqf Board lands", group: "records" },
+  { id: "hrce", label: "HR&CE temple lands", group: "records" },
   { id: "ecourts", label: "Court cases", group: "records" },
   { id: "guideline", label: "Guideline value", group: "records" },
   { id: "shape", label: "Plot shape and facing", group: "site" },

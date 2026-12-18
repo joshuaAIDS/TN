@@ -202,12 +202,12 @@ export function GuidelineResult({ r }) {
   );
 }
 
-function WaqfTable({ list }) {
+function InstitutionTable({ list, heading, idKey, nameKey, nameEnKey }) {
   return (
     <table className="dtab">
       <tbody>
         <tr>
-          <th>Waqf institution</th>
+          <th>{heading}</th>
           <th>Village / town</th>
           <th>Survey</th>
           <th>Extent</th>
@@ -216,9 +216,9 @@ function WaqfTable({ list }) {
         {(list || []).map((m, n) => (
           <tr key={n}>
             <td>
-              {m.waqf_name_en || m.waqf_name}
+              {m[nameEnKey] || m[nameKey]}
               <br />
-              <small>ID {m.waqf_id}</small>
+              <small>ID {m[idKey]}</small>
             </td>
             <td>{m.village || m.town}</td>
             <td>
@@ -234,35 +234,106 @@ function WaqfTable({ list }) {
   );
 }
 
-export function WaqfResult({ r }) {
-  const scope = `${r.institutions_checked} of ${r.institutions_found} Waqf ${r.institutions_found === 1 ? "institution" : "institutions"} in this ${r.scope} checked, ${r.land_rows_read} land entries read`;
-  if (r.status === "waqf")
+function InstitutionResult({
+  r,
+  kindLabel,
+  listLabel,
+  foundStatus,
+  foundHeadline,
+  foundNote,
+  confirmHeadline,
+  clearHeadline,
+  scopeOverride,
+  heading,
+  idKey,
+  nameKey,
+  nameEnKey,
+}) {
+  const scope =
+    scopeOverride ||
+    `${r.institutions_checked} of ${r.institutions_found} ${kindLabel} ${r.institutions_found === 1 ? "institution" : "institutions"} in this ${r.scope} checked, ${r.land_rows_read} land entries read`;
+  if (r.status === foundStatus)
     return (
       <>
         <div className={`loanbox ${TONE.adverse}`}>
-          <b>This survey is listed as Waqf land</b>
-          <div className="m">{scope}. Waqf land cannot be sold; confirm with the Waqf Board.</div>
+          <b>{foundHeadline}</b>
+          <div className="m">{scope}. {foundNote}</div>
         </div>
-        <WaqfTable list={r.matches} />
+        <InstitutionTable list={r.matches} heading={heading} idKey={idKey} nameKey={nameKey} nameEnKey={nameEnKey} />
       </>
     );
   if (r.status === "check")
     return (
       <>
         <div className={`loanbox ${TONE.confirm}`}>
-          <b>Possible match: confirm with the Waqf Board</b>
+          <b>{confirmHeadline || `Possible match: confirm with ${kindLabel}`}</b>
           <div className="m">{scope}.</div>
         </div>
-        <WaqfTable list={r.check} />
+        <InstitutionTable list={r.check} heading={heading} idKey={idKey} nameKey={nameKey} nameEnKey={nameEnKey} />
       </>
     );
   return (
     <div className={`loanbox ${TONE.clear}`}>
-      <b>Not in the Waqf Lands List</b>
+      <b>{clearHeadline || `Not in the ${listLabel}`}</b>
       <div className="m">
         {scope}. No entry for survey {r.searched?.survey_no} in {r.searched?.village}.
         {r.capped ? " The list was long, so only the first institutions were checked." : ""}
       </div>
     </div>
+  );
+}
+
+export function WaqfResult({ r }) {
+  return (
+    <InstitutionResult
+      r={r}
+      kindLabel="Waqf"
+      listLabel="Waqf Lands List"
+      foundStatus="waqf"
+      foundHeadline="This survey is listed as Waqf land"
+      foundNote="Waqf land cannot be sold; confirm with the Waqf Board."
+      heading="Waqf institution"
+      idKey="waqf_id"
+      nameKey="waqf_name"
+      nameEnKey="waqf_name_en"
+    />
+  );
+}
+
+export function HrceResult({ r }) {
+  const ap = r.state === "AP";
+  if (ap) {
+    const scope = `${r.institutions_found} temple ${r.institutions_found === 1 ? "entry" : "entries"} and ${r.land_rows_read} Section 22-A rows read in ${r.resolved?.village || r.searched?.village}`;
+    return (
+      <InstitutionResult
+        r={r}
+        kindLabel="temple / Section 22-A"
+        listLabel="IGRS AP Temple / Section 22-A list"
+        foundStatus="hrce"
+        foundHeadline="This survey is listed as Temple land"
+        foundNote="Temple land is prohibited from private registration under Section 22-A."
+        confirmHeadline="Not temple-listed — Section 22-A prohibited entry found"
+        clearHeadline="Not in the Temple / Section 22-A list"
+        scopeOverride={scope}
+        heading="Holder / authority"
+        idKey="temple_id"
+        nameKey="temple_name"
+        nameEnKey="temple_name_en"
+      />
+    );
+  }
+  return (
+    <InstitutionResult
+      r={r}
+      kindLabel="HR&CE temple"
+      listLabel="HR&CE Temple Lands Register"
+      foundStatus="hrce"
+      foundHeadline="This survey is listed as HR&CE temple land"
+      foundNote="HR&CE temple land cannot be bought privately without statutory sanction."
+      heading="Temple"
+      idKey="temple_id"
+      nameKey="temple_name"
+      nameEnKey="temple_name_en"
+    />
   );
 }

@@ -71,6 +71,7 @@ export default function RunReportDialog() {
   const done = {
     ec: ecDone(F, p),
     waqf: !!F.waqf,
+    hrce: !!F.hrce,
     patta: !!F.patta,
     areg: !!F.areg,
     tslr: !!(F.tslr || (urban && F.patta)),
@@ -78,8 +79,8 @@ export default function RunReportDialog() {
     gv: !!(F.guideline?.status === "success" || F.tngis?.guideline),
   };
   const offered = urban
-    ? ["ec", "tngis", "gv", "tslr", "waqf"]
-    : ["ec", "tngis", "gv", "patta", "areg", "waqf"];
+    ? ["ec", "tngis", "gv", "tslr", "waqf", "hrce"]
+    : ["ec", "tngis", "gv", "patta", "areg", "waqf", "hrce"];
   const on = (k) => (k in picks ? picks[k] : k in saved ? saved[k] : STEP_INFO[k][3]);
 
   const runNow = () => {

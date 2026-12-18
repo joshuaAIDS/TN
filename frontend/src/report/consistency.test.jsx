@@ -99,6 +99,41 @@ const extra = {
     plot(),
     { ec: { ...ecOpen, from: "2010-01-01" }, loans: loansClosed, patta: { ...patta, fields: { "Owner(s)": "B Kumar" } } },
   ],
+  "HR&CE temple land listed": [
+    plot(),
+    {
+      patta,
+      hrce: {
+        status: "hrce",
+        when: "2026-03-01T10:00:00Z",
+        scope: "village",
+        institutions_found: 1,
+        institutions_checked: 1,
+        land_rows_read: 4,
+        source: "HR&CE",
+        searched: { village: "Ambattur", survey_no: "123", sub_division: "2" },
+        matches: [{ temple_id: 101, temple_name: "Arulmigu Temple", village: "Ambattur", survey: "123", subdiv: "2", extent: "0.50" }],
+      },
+    },
+  ],
+  "HR&CE clear": [
+    plot(),
+    {
+      patta,
+      hrce: {
+        status: "clear",
+        when: "2026-03-01T10:00:00Z",
+        scope: "village",
+        institutions_found: 1,
+        institutions_checked: 1,
+        land_rows_read: 4,
+        source: "HR&CE",
+        searched: { village: "Ambattur", survey_no: "123", sub_division: "2" },
+        matches: [],
+        check: [],
+      },
+    },
+  ],
 };
 const all = { ...fixtures, ...extra };
 
@@ -167,11 +202,23 @@ describe("cross-section consistency", () => {
       it("22-A chips agree with the classification check", () => {
         const chips = landChips(C);
         for (const chip of chips.filter((c) => c.status === "adverse"))
-          expect(C.classification.status === "adverse" || (chip.id === "waqf" && C.waqf.status === "adverse")).toBe(true);
+          expect(
+            C.classification.status === "adverse" ||
+              (chip.id === "waqf" && C.waqf.status === "adverse") ||
+              (chip.id === "temple" && C.hrce.status === "adverse"),
+          ).toBe(true);
         expect(chips.find((c) => c.id === "waqf").status === "adverse").toBe(
           C.waqf.status === "adverse" || C.classification.data.classes.some((c) => c.id === "waqf" && c.hit),
         );
-        if (C.classification.status === "clear") expect(chips.filter((c) => c.id !== "bhoodan" && c.id !== "waqf").every((c) => c.status === "clear")).toBe(true);
+        expect(chips.find((c) => c.id === "temple").status === "adverse").toBe(
+          C.hrce.status === "adverse" || C.classification.data.classes.some((c) => c.id === "temple" && c.hit),
+        );
+        if (C.classification.status === "clear")
+          expect(
+            chips
+              .filter((c) => c.id !== "bhoodan" && c.id !== "waqf" && !(c.id === "temple" && C.hrce.status !== "not_checked"))
+              .every((c) => c.status === "clear"),
+          ).toBe(true);
         expect(chips.find((c) => c.id === "bhoodan").status).not.toBe("clear");
       });
 
@@ -284,5 +331,14 @@ describe("cross-section consistency", () => {
     expect(checks.at(-1)).toMatchObject({ id: "crz", status: "confirm", checkedAt: NOW.toISOString() });
     expect(L.redFlags(checks).map((c) => c.id)).toContain("crz");
     expect(() => L.registerCheck({ id: "crz", resolve: () => ({}) })).toThrow(/duplicate/);
+  });
+
+  it("HR&CE leaves Not covered once searched and temple listing triggers critical stop", () => {
+    const hasHrceGap = (f) => L.notCovered(L.resolveChecks(plot(), f)).some((n) => n.coveredBy === "hrce");
+    expect(hasHrceGap({})).toBe(true);
+    expect(hasHrceGap(all["HR&CE clear"][1])).toBe(false);
+    const sc = L.score(plot(), all["HR&CE temple land listed"][1]);
+    expect(sc.verdict.id).toBe("stop");
+    expect(sc.hardStops.map((h) => h.id)).toContain("hrce");
   });
 });

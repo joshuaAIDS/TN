@@ -39,6 +39,17 @@ export function waqfTile(F) {
   return WAQF[r.status] || { tone: TONE.clear, text: "Not Waqf-listed" };
 }
 
+const HRCE = {
+  hrce: { tone: TONE.adverse, text: "Temple land" },
+  check: { tone: TONE.confirm, text: "Temple: confirm" },
+};
+
+export function hrceTile(F) {
+  const r = F?.hrce;
+  if (!r) return { tone: "", text: "Temple land" };
+  return HRCE[r.status] || { tone: TONE.clear, text: r.state === "AP" ? "Not temple-listed" : "Not HR&CE-listed" };
+}
+
 const ECOURTS_TXT = {
   not_searched: "Court cases (eCourts)",
   pending_case: "Pending case found",

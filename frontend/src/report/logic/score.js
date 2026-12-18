@@ -27,7 +27,7 @@ function roadPart({ road, ht_line: H }) {
   return { pts, note };
 }
 
-function titlePart({ owner_match: O, patta, classification: A, water: W, waqf: Q, burial: B }) {
+function titlePart({ owner_match: O, patta, classification: A, water: W, waqf: Q, hrce: H, burial: B }) {
   const match = O.data.match;
   const read = patta.status !== NOT_CHECKED;
   let pts = match === false ? 15 : read ? 0 : 10;
@@ -46,6 +46,8 @@ function titlePart({ owner_match: O, patta, classification: A, water: W, waqf: Q
   else if (W.data.near && pts < 8) [pts, note] = [8, note + `; within ${W.data.nearM} m of a water body`];
   if (Q.status === ADVERSE && pts < 20) [pts, note] = [20, "listed in the Waqf Board lands list"];
   else if (Q.status === CONFIRM && pts < 8) [pts, note] = [8, note + "; possible Waqf land entry"];
+  if (H?.status === ADVERSE && pts < 20) [pts, note] = [20, "listed in the HR&CE temple lands register"];
+  else if (H?.status === CONFIRM && pts < 8) [pts, note] = [8, note + "; possible HR&CE temple land entry"];
   if (B.data.big && !B.data.isPrivate && pts < 20) [pts, note] = [20, "plot overlaps a burial ground on the map"];
   else if (B.data.inside && pts < 8) [pts, note] = [8, note + "; burial ground overlap on the map"];
   return { pts, note };
@@ -54,7 +56,7 @@ function titlePart({ owner_match: O, patta, classification: A, water: W, waqf: Q
 const PARTS = [
   { name: "Encumbrance", max: 30, src: "Encumbrance certificate", part: encumbrancePart, done: (C) => C.encumbrance.data.loansRead },
   { name: "Road widening / HT line", max: 30, src: "TNGIS map + NH / HT line layers", part: roadPart, done: (C) => C.road.status !== NOT_CHECKED },
-  { name: "Title / Patta", max: 20, src: "Patta / A-Register / Waqf list / map layers", part: titlePart, done: (C) => C.patta.status !== NOT_CHECKED },
+  { name: "Title / Patta", max: 20, src: "Patta / A-Register / Waqf & HR&CE lists / map layers", part: titlePart, done: (C) => C.patta.status !== NOT_CHECKED },
   {
     name: "Boundary / FMB",
     max: 10,

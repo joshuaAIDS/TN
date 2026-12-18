@@ -13,6 +13,7 @@ const RECORDS = {
   areg: { name: "A-Register", at: (p, f) => f.areg?.when },
   fmb: { name: "FMB sketch", at: (p, f) => f.fmb?.when },
   waqf: { name: "Waqf Board lands list", at: (p, f) => f.waqf?.when },
+  hrce: { name: "HR&CE temple land register", at: (p, f) => f.hrce?.when },
   guideline: { name: "Guideline value", at: (p, f) => f.guideline?.when || f.tngis?.when },
   tngis: { name: "TNGIS GI Viewer", at: (p, f) => f.tngis?.when },
   ecourts: { name: "eCourts searches", at: (p, f) => f.ecourts?.fetchedAt },

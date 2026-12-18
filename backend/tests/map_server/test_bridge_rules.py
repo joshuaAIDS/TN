@@ -53,9 +53,11 @@ def test_unknown_kind_not_handled():
 def test_whitelist_is_unchanged():
     assert bridge.PREFIX == {"ec": "/api/ec", "patta": "/api/view-patta", "fmb": "/api/fmb", "report": "/api/report",
                              "upload": "/api/upload", "areg": "/api/a-register", "tslr": "/api/tslr", "waqf": "/api/waqf",
-                             "tngis": "/api/tngis", "guideline": "/api/guideline", "ecourts": "/api/ecourts", "ap": "/api/ap"}
+                             "hrce": "/api/hrce", "tngis": "/api/tngis", "guideline": "/api/guideline",
+                             "ecourts": "/api/ecourts", "ap": "/api/ap"}
+    assert bridge.ALLOWED["hrce"] == {("POST", "start"), ("POST", "captcha"), ("POST", "send-otp"), ("POST", "submit-otp")}
     assert bridge.ALLOWED["ecourts"] == {("POST", "start"), ("POST", "captcha"), ("POST", "search"), ("POST", "close")}
-    assert bridge.ALLOWED["ap"] == {("GET", "links"), ("GET", "sros"), ("POST", "ec-start"), ("POST", "ec-submit")}
+    assert bridge.ALLOWED["ap"] == {("GET", "links"), ("GET", "sros"), ("POST", "ec-start"), ("POST", "ec-submit"), ("POST", "temple")}
     assert bridge.ALLOWED["report"] == {("POST", "summary")}
     assert bridge.ALLOWED["ec"] == {("GET", "hierarchy"), ("GET", "villages"), ("GET", "document-sros"),
                                     ("GET", "find-village"), ("POST", "start-search"), ("POST", "submit-captcha")}

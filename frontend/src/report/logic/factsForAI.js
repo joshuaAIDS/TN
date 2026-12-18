@@ -179,6 +179,15 @@ export function factsForAI(p, f, sc) {
           institutions_found: f.waqf.institutions_found,
         }
       : { checked: false },
+    hrce_temple_lands: f.hrce
+      ? {
+          status: f.hrce.status,
+          matches: (f.hrce.matches || []).length,
+          possible: (f.hrce.check || []).length,
+          institutions_checked: f.hrce.institutions_checked,
+          institutions_found: f.hrce.institutions_found,
+        }
+      : { checked: false },
     a_register: f.areg
       ? {
           read: true,

@@ -54,6 +54,8 @@ export function landChips(C) {
       return { id: c.id, label: c.label, status: CONFIRM, source: "Not in online records: confirm at the Sub-Registrar office" };
     if (c.id === "waqf" && C.waqf.status !== NOT_CHECKED)
       return { id: c.id, label: c.label, status: C.waqf.status, source: C.waqf.source };
+    if (c.id === "temple" && C.hrce?.status !== NOT_CHECKED)
+      return { id: c.id, label: c.label, status: C.hrce.status, source: C.hrce.source };
     return { id: c.id, label: c.label, status: base, source: base === NOT_CHECKED ? "A-Register not read" : aregSource };
   });
 }

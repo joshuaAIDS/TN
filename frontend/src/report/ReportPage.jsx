@@ -22,6 +22,7 @@ import { AregCard } from "./page/cards/AregCard.jsx";
 import { WaterCard } from "./page/cards/WaterCard.jsx";
 import { GvCard } from "./page/cards/GvCard.jsx";
 import { WaqfCard } from "./page/cards/WaqfCard.jsx";
+import { HrceCard } from "./page/cards/HrceCard.jsx";
 import { PowerCard } from "./page/cards/PowerCard.jsx";
 import { BurialCard } from "./page/cards/BurialCard.jsx";
 import { FacilitiesCard } from "./page/cards/FacilitiesCard.jsx";
@@ -74,6 +75,7 @@ export default function ReportPage({ parcel: p, facts, now, ai = null, onPrint }
         <Sec id="fmb"><FmbCard f={f} c={C.fmb} /></Sec>
         <Sec id="ec"><EcCard p={p} f={f} c={C.encumbrance} /></Sec>
         <Sec id="waqf"><WaqfCard f={f} c={C.waqf} /></Sec>
+        <Sec id="hrce"><HrceCard f={f} c={C.hrce} /></Sec>
         <Sec id="ecourts"><EcourtsCard f={f} c={C.ecourts} /></Sec>
         <Sec id="shape"><ShapeCard p={p} /></Sec>
         <Sec id="road"><RoadCard p={p} c={C.road} /></Sec>

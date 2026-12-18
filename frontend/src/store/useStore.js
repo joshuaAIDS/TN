@@ -16,7 +16,7 @@ const CACHE_DAYS = 30;
 export const CACHE_MAX = 300;
 const DAY = 864e5;
 /** the fact keys kept between visits (everything else is for this session only) */
-const KEEP = ["ec", "loans", "patta", "areg", "tslr", "waqf", "fmb", "ecourts", "subdiv_used"];
+const KEEP = ["ec", "loans", "patta", "areg", "tslr", "waqf", "hrce", "fmb", "ecourts", "subdiv_used"];
 
 const fresh = (entry, now) => now - entry.saved <= CACHE_DAYS * DAY;
 

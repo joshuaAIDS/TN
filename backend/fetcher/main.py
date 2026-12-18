@@ -15,6 +15,7 @@ from routes.upload_routes import router as upload_router
 from routes.a_register_routes import router as a_register_router
 from routes.tslr_routes import router as tslr_router
 from routes.waqf_routes import router as waqf_router
+from routes.hrce_routes import router as hrce_router
 from routes.tngis_routes import router as tngis_router
 from routes.guideline_routes import router as guideline_router
 from routes.ecourts_routes import router as ecourts_router
@@ -50,7 +51,7 @@ async def _tngis_ready():
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "services": ["view-patta", "fmb", "ec", "a-register", "tslr", "waqf", "tngis", "guideline", "ecourts", "ap"]}
+    return {"status": "ok", "services": ["view-patta", "fmb", "ec", "a-register", "tslr", "waqf", "hrce", "tngis", "guideline", "ecourts", "ap"]}
 
 
 app.include_router(view_patta_router)
@@ -61,6 +62,7 @@ app.include_router(upload_router)
 app.include_router(a_register_router)
 app.include_router(tslr_router)
 app.include_router(waqf_router)
+app.include_router(hrce_router)
 app.include_router(tngis_router)
 app.include_router(guideline_router)
 app.include_router(ecourts_router)

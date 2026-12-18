@@ -48,7 +48,7 @@ class TestStatesModule(unittest.TestCase):
         self.assertEqual(fetcher_bridge.PREFIX["ap"], "/api/ap")
         self.assertEqual(
             fetcher_bridge.ALLOWED["ap"],
-            {("GET", "links"), ("GET", "sros"), ("POST", "ec-start"), ("POST", "ec-submit")},
+            {("GET", "links"), ("GET", "sros"), ("POST", "ec-start"), ("POST", "ec-submit"), ("POST", "temple")},
         )
         self.assertIn("ec", fetcher_bridge.ALLOWED)
         self.assertIn("ecourts", fetcher_bridge.ALLOWED)

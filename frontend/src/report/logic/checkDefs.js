@@ -262,6 +262,54 @@ const waqf = {
   },
 };
 
+const hrce = {
+  id: "hrce",
+  label: "HR&CE temple land register",
+  record: "hrce",
+  source: (p, f) =>
+    f.hrce?.source || (p?.state === "AP" ? "IGRS AP Section 22-A register (registration.ap.gov.in)" : "HR&CE temple lands register (hrce.tn.gov.in)"),
+  deny: /\bnot (listed as |a )?(hr&?ce|temple) land\b|\bnot in the (hr&?ce|temple)\b/i,
+  resolve(p, f) {
+    const st = f.hrce?.status;
+    const ap = p?.state === "AP" || f.hrce?.state === "AP";
+    if (st === "hrce")
+      return {
+        status: ADVERSE,
+        severity: CRITICAL,
+        floor: "HIGH",
+        finding: ap ? "Listed as temple land on IGRS AP Section 22-A" : "Listed in the Tamil Nadu HR&CE temple lands register",
+        badge: "Temple land",
+        action: ap
+          ? "Do not pay. Section 22-A prohibits registration of temple land; confirm with the Sub-Registrar office."
+          : "Do not pay. Ask the HR&CE Department in writing for a clearance on this survey.",
+      };
+    if (st === "check")
+      return {
+        status: CONFIRM,
+        severity: MODERATE,
+        finding: ap
+          ? "Not temple-listed, but listed under IGRS AP Section 22-A Prohibited Properties (or another sub-division)"
+          : "Possible HR&CE temple land entry: same survey number, different sub-division or village not compared",
+        badge: "Check",
+        action: ap
+          ? "Confirm the Section 22-A prohibited entry on registration.ap.gov.in and at the Sub-Registrar office."
+          : "Check the entry on hrce.tn.gov.in and confirm with the HR&CE Department.",
+      };
+    if (st === "clear")
+      return {
+        status: CLEAR,
+        finding: ap ? "Survey not in the IGRS AP temple / Section 22-A list" : "Survey not in the HR&CE temple lands register",
+        badge: "Not listed",
+      };
+    return notChecked(
+      ap ? "Temple / Section 22-A list not searched" : "HR&CE temple land register not searched",
+      ap
+        ? "Run the Temple land check for this survey on registration.ap.gov.in."
+        : "Search the HR&CE temple lands register on hrce.tn.gov.in for this survey.",
+    );
+  },
+};
+
 const boundary = {
   id: "boundary",
   label: "Boundary on the cadastral map",
@@ -562,6 +610,7 @@ export const BUILTIN_CHECKS = [
   ownerMatch,
   classification,
   waqf,
+  hrce,
   ecourts,
   boundary,
   fmb,

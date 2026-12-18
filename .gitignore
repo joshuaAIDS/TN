@@ -36,6 +36,7 @@ Thumbs.db
 
 # Mock fetcher output
 .mock_downloads/
+.run_logs/
 
 # Generated map data is NOT in git. Build it on each machine / server with:  python backend/tools/build_all.py
 # (see backend/data/README.md). Only the README and the hand-curated gazette notices are tracked.

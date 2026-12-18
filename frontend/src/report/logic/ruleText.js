@@ -216,6 +216,35 @@ export function ruleText(p, f, sc) {
     });
   else if (Q?.status === "clear") s.push("The survey is not in the Waqf Board's lands list.");
   else if (!Q && !ap) steps.push("Check the Tamil Nadu Waqf Board lands list for this survey.");
+  const H = f.hrce;
+  if (H?.status === "hrce") {
+    s.push(ap ? "The survey is listed as temple land on IGRS AP Section 22-A." : "The survey is listed in the Tamil Nadu HR&CE temple lands register.");
+    toc.push({
+      title: ap ? "Listed as temple land (Section 22-A)" : "Listed as HR&CE temple land",
+      detail: `${(H.matches || []).map((m) => (m.temple_name_en || m.temple_name) + " (ID " + m.temple_id + ")").join(", ")} lists survey ${H.searched?.survey_no} in ${H.searched?.village}. Temple property cannot be bought privately.`,
+      source: H.source,
+    });
+    steps.push(
+      ap
+        ? "Confirm the Section 22-A temple entry at the Sub-Registrar office before paying an advance."
+        : "Ask the Tamil Nadu HR&CE Department in writing for a clearance on this survey.",
+    );
+  } else if (H?.status === "check")
+    toc.push({
+      title: ap ? "Section 22-A prohibited entry on this survey" : "Possible HR&CE temple land entry",
+      detail: ap
+        ? "IGRS AP Section 22-A lists a prohibited entry on this survey number (or another sub-division). Confirm details at the Sub-Registrar office."
+        : "A temple under HR&CE lists the same survey number here with a different sub-division, or the village could not be compared. Check the entry on hrce.tn.gov.in.",
+      source: H.source,
+    });
+  else if (H?.status === "clear")
+    s.push(ap ? "The survey is not in the IGRS AP temple / Section 22-A list." : "The survey is not in the HR&CE temple lands register.");
+  else if (!H)
+    steps.push(
+      ap
+        ? "Check temple and Section 22-A prohibited entries for this survey on registration.ap.gov.in."
+        : "Check the Tamil Nadu HR&CE temple lands register on hrce.tn.gov.in for this survey.",
+    );
   if (!f.fmb) steps.push("Get the FMB sketch and compare its measurements with the plot on the ground.");
   if (sc.checks.find((c) => c.id === "ecourts")?.status === NOT_CHECKED)
     steps.push("Search eCourts for court cases naming the owners in the patta and the EC.");

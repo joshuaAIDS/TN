@@ -21,7 +21,8 @@ import urllib.request
 
 from core.config import BROWSER_UA as UA
 from core.errors import FetchError
-from services.tamil import has_tamil, match_key, to_latin
+from services.institution_lands import match_lands, pad_code, parse_land_rows
+from services.tamil import has_tamil, to_latin
 
 BASE = "https://tnwb.tn.gov.in"
 SEARCH_PAGE = f"{BASE}/webhome/land_search.php?activity=land_search"
@@ -86,11 +87,6 @@ def _captcha(site: _Site) -> str:
     return f"data:image/{kind};base64,{base64.b64encode(img).decode()}"
 
 
-def _code(v, width):
-    v = str(v or "").strip()
-    return v.zfill(width) if v.isdigit() else ""
-
-
 def start(state: dict, payload: dict) -> dict:
     site = _Site()
     html = site.get(SEARCH_PAGE).decode("utf-8", "replace")
@@ -110,7 +106,7 @@ def search(state: dict, captcha_text: str) -> dict:
     site, want = state["site"], state["want"]
     if not captcha_text.strip():
         raise FetchError("Type the captcha shown.", 400)
-    d, t, v = _code(want.get("district_code"), 2), _code(want.get("taluk_code"), 2), _code(want.get("village_code"), 3)
+    d, t, v = pad_code(want.get("district_code"), 2), pad_code(want.get("taluk_code"), 2), pad_code(want.get("village_code"), 3)
     if not d:
         raise FetchError("This plot has no district code, so the Waqf Board list cannot be searched.", 400)
     scope = "village" if (t and v) else "taluk" if t else "district"
@@ -131,7 +127,7 @@ def search(state: dict, captcha_text: str) -> dict:
             return {"status": "captcha_wrong", "message": "The Waqf Board site did not accept the captcha. Type the new one.",
                     "captcha_image_base64": _captcha(site)}
         if "no record" in low or "not found" in low:
-            return _result(want, scope, [], 0, [])
+            return match_lands(want, scope, [], 0, [], found_status="waqf", source=SOURCE)
         raise FetchError(f"Unexpected answer from the Waqf Board site (tnwb.tn.gov.in): "
                          f"{re.sub(r'<[^>]+>', ' ', text)[:160]}", 502)
     institutions = _read_list(text.split("success~~", 1)[1])
@@ -145,10 +141,12 @@ def search(state: dict, captcha_text: str) -> dict:
         html = site.post("/webhome/landrpt_view.php", {"temple_id": tid, "action": "land_search"})
         checked += 1
         name = inst.get("temple_name") or inst.get("ttemple_name") or ""
-        for p in _parcels(html):
+        for p in parse_land_rows(html):
             lands.append({**p, "waqf_id": tid, "waqf_name": name, "waqf_name_en": to_latin(name).title() if has_tamil(name) else name})
         time.sleep(0.4)                                    # pace requests to the board's site
-    return _result(want, scope, institutions, checked, lands)
+    res = match_lands(want, scope, institutions, checked, lands, found_status="waqf", source=SOURCE)
+    print(f"[waqf] {checked} institution(s), {len(lands)} land rows read -> {res['status']}")
+    return res
 
 
 def _read_list(raw: str) -> list:
@@ -174,71 +172,3 @@ def _read_list(raw: str) -> list:
     print(f"[waqf] could not read the institution list; first 300 chars: {body[:300]!r} (saved to {path})")
     raise FetchError(f"The Waqf Board site returned its institution list in an unrecognised format. "
                      f"The reply was saved to {path}.", 502)
-
-
-def _cells(row_html):
-    return [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip()
-            for c in re.findall(r"<td[^>]*>(.*?)</td>", row_html, re.S | re.I)]
-
-
-def _blank_dash(x: str) -> str:
-    return "" if x in ("-", "–", "") else x
-
-
-def _parcels(html):
-    """Rows of landrpt_view.php: Sl, A-register, Patta details, District, Taluk, Village, Town, Ward, Block,
-    Rural/Urban, Old Sur.No, Sur.No, Sub-div, Extent[, Patta no]."""
-    out = []
-    clean = _blank_dash
-    for row in re.split(r"<tr[^>]*>", html, flags=re.I):
-        c = _cells(row)
-        if len(c) < 14 or not c[0].rstrip(".").isdigit():
-            continue
-        out.append({"district": clean(c[3]), "taluk": clean(c[4]), "village": clean(c[5]), "town": clean(c[6]),
-                    "ward": clean(c[7]), "block": clean(c[8]), "area": clean(c[9]), "old_survey": clean(c[10]),
-                    "survey": clean(c[11]), "subdiv": clean(c[12]), "extent": clean(c[13]),
-                    "patta": clean(c[14]) if len(c) > 14 else ""})
-    return out
-
-
-def _norm(s):
-    return re.sub(r"[\s.]", "", str(s or "")).upper().lstrip("0")
-
-
-def _same_place(a, b):
-    if not a or not b:
-        return None
-    ka, kb = match_key(a), match_key(b)
-    return bool(ka and kb and (ka == kb or ka in kb or kb in ka))
-
-
-def _result(want, scope, institutions, checked, lands):
-    s_no, sub = _norm(want.get("survey_no")), _norm(want.get("sub_division"))
-    sub = "" if sub in ("", "-", "0") else sub
-    village = want.get("village") or ""
-    matches, check = [], []
-    for p in lands:
-        ps, pd = _norm(p["survey"]), _norm(p["subdiv"])
-        if "/" in ps and not pd:                           # "71/6" in one cell
-            ps, pd = ps.split("/", 1)
-        if not s_no or ps != s_no:
-            continue
-        place = _same_place(village, p["village"] or p["town"])
-        if place is False:
-            continue
-        pd = "" if pd in ("", "-", "0") else pd
-        item = {**p, "village_checked": place is True}
-        if sub and pd and pd != sub:
-            check.append({**item, "why": "same survey number, different sub-division"})
-        elif place is None:
-            check.append({**item, "why": "village name could not be compared"})
-        else:
-            matches.append(item)
-    status = "waqf" if matches else "check" if check else "clear"
-    print(f"[waqf] {checked} institution(s), {len(lands)} land rows read -> {status}")
-    return {"status": status, "matches": matches[:10], "check": check[:10], "scope": scope,
-            "institutions_found": len(institutions), "institutions_checked": checked,
-            "land_rows_read": len(lands), "capped": len(institutions) > checked,
-            "source": SOURCE,
-            "searched": {"district": want.get("district"), "taluk": want.get("taluk"), "village": village,
-                         "survey_no": want.get("survey_no"), "sub_division": want.get("sub_division", "")}}
